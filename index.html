@@ -45,7 +45,6 @@ img{max-width:100%}
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, Menlo, monospace;
 
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --stage-ease: cubic-bezier(.32, .72, 0, 1);
   --out: cubic-bezier(.16, 1, .3, 1);
 
   --gx: max(18px, env(safe-area-inset-left, 0px));
@@ -64,18 +63,16 @@ img{max-width:100%}
   --hair: var(--hair-d);
   --card: var(--card-d);
   --card-b: var(--card-b-d);
-  --glow-rgb: 22, 207, 196;
   color-scheme: dark;
 }
 
 html, body { height: 100%; }
 body {
-  background: var(--bg);
+  background: var(--dark);
   color: var(--ink);
   font-family: var(--display);
   font-size: var(--t-m);
   overflow: hidden;
-  transition: background-color .55s var(--ease), color .55s var(--ease);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -88,6 +85,17 @@ body.tone-light {
   --card-b: var(--card-b-l);
   color-scheme: light;
 }
+
+/* GPU-only backdrop tone layer (zero body background-color repaint) */
+#bg-light {
+  position: fixed; inset: 0; z-index: 0;
+  background: var(--light);
+  opacity: 0; pointer-events: none;
+  transition: opacity .30s var(--ease);
+  will-change: opacity;
+}
+body.tone-light #bg-light { opacity: 1; }
+
 em.serif {
   font-family: var(--serif);
   font-style: italic;
@@ -95,22 +103,19 @@ em.serif {
   font-size: 1.12em;
   letter-spacing: -0.01em;
 }
-body.capture #nav, body.capture #wordmark, body.capture #foot,
-body.capture .navbtn, body.capture .slide, body.capture #stage-bar,
-body.capture #notes, body.capture #jump-drawer, body.capture #laser {
+body.capture #nav, body.capture #foot, body.capture .navbtn,
+body.capture .slide, body.capture #stage-bar, body.capture #notes,
+body.capture #jump-drawer, body.capture #laser {
   display: none !important;
 }
 
-/* ── navigation & living wordmark (transform-only GPU animations) ── */
+/* ── calm top navigation (zero vertical jump, zero layout reflow) ── */
 #nav {
   position: fixed; left: 0; right: 0;
-  top: env(safe-area-inset-top, 0px);
+  top: calc(env(safe-area-inset-top, 0px) + var(--u) * 1.45);
   z-index: 30;
-  transform: translate3d(0, var(--navTop, 22px), 0);
   padding-left: calc(var(--gx) + var(--side));
   padding-right: calc(var(--gr) + var(--side));
-  transition: transform .78s var(--stage-ease);
-  will-change: transform;
 }
 #nav .row { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; }
 #nav button {
@@ -119,39 +124,35 @@ body.capture #notes, body.capture #jump-drawer, body.capture #laser {
   letter-spacing: -0.012em;
   color: var(--dim);
   padding-bottom: calc(var(--u) * .72);
-  transition: color .35s var(--ease);
+  transition: color .2s ease, opacity .24s ease;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+#nav button.brand {
+  font: 600 var(--t-xs)/1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  padding-bottom: calc(var(--u) * .76);
+}
+body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
 #nav button .k { font: 400 var(--t-xs)/1 var(--mono); margin-right: .55em; opacity: .6; }
-#nav button::after {
+#nav button:not(.brand)::after {
   content: ""; position: absolute; left: 0; bottom: calc(var(--u) * .2);
   height: 1.5px; width: calc(100% - var(--u) * 1.4);
   background: var(--ink);
   transform-origin: 0 50%;
   transform: scaleX(0);
-  transition: transform .5s var(--out);
+  transition: transform .32s var(--out);
 }
 #nav button.on::after { transform: scaleX(1); }
 #nav button.on, #nav button:hover { color: var(--ink); }
 #nav button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 #nav .line { position: relative; height: 1px; background: var(--hair); overflow: hidden; }
-#nav .line b {
+#nav-prog {
   position: absolute; inset: 0; height: 1.5px;
   background: var(--ink);
   transform-origin: 0 50%;
-  transform: scaleX(var(--prog, 0.0625));
-  transition: transform .72s var(--stage-ease), background-color .55s;
-  will-change: transform;
-}
-#nav .logo-slot { min-height: var(--t-xs); }
-
-#wordmark {
-  position: fixed; z-index: 31; left: 0; top: 0;
-  transform-origin: 0 0; white-space: nowrap; pointer-events: none;
-  font: 600 var(--t-xs)/1 var(--display);
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  transition: transform .82s var(--stage-ease), color .55s;
+  transform: scaleX(0.0625);
+  transition: transform .38s var(--out);
   will-change: transform;
 }
 
@@ -167,52 +168,55 @@ body.capture #notes, body.capture #jump-drawer, body.capture #laser {
   font: 400 var(--t-xs)/1.35 var(--display);
   color: var(--dim);
 }
-#src { min-width: 0; max-width: 82ch; transition: opacity .35s; }
+#src { min-width: 0; max-width: 82ch; }
 .foot-r { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.1); pointer-events: auto; }
 #hint { font-family: var(--mono); font-size: var(--t-xs); opacity: .7; pointer-events: none; }
 #count {
   all: unset; cursor: pointer;
   font-family: var(--mono); font-size: var(--t-xs); white-space: nowrap;
   padding: 4px 10px; border-radius: 999px; border: 1px solid transparent;
-  transition: color .2s, border-color .2s, background-color .2s;
+  transition: color .18s, border-color .18s, background-color .18s;
 }
 #count:hover { color: var(--ink); border-color: var(--hair); background: var(--card); }
 #count:focus-visible { outline: 1px solid var(--ink); }
 
-/* ── persistent 3D stage (opaque WebGL + GPU-only composited transitions) ── */
+/* ── persistent 3D stage (ZERO animated clip-path, GPU opacity only!) ── */
 #stage {
-  position: fixed; z-index: 5; inset: 0;
-  opacity: var(--so, 0);
-  pointer-events: var(--spe, none);
+  position: fixed; z-index: 5;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  overflow: hidden;
   background: #080A0F;
-  clip-path: inset(var(--ct, 0px) var(--cr, 0px) var(--cb, 0px) var(--cl, 0px));
-  transition: clip-path .76s var(--stage-ease), opacity .52s var(--ease);
+  opacity: 0; pointer-events: none;
+  transition: opacity .24s var(--ease);
+  will-change: opacity;
   contain: layout style paint;
-  will-change: clip-path, opacity;
 }
-/* Dynamic drug-tinted studio halo (pure hardware alpha opacity, zero mix-blend overhead) */
+#stage.on { opacity: 1; pointer-events: auto; }
+
 #stage-glow {
   position: fixed; z-index: 6; inset: 0; pointer-events: none;
-  opacity: var(--glow-o, 0);
-  background: radial-gradient(ellipse 46% 48% at var(--gxp, 50%) var(--gyp, 50%), rgba(var(--glow-rgb), 0.11) 0%, rgba(var(--glow-rgb), 0.025) 48%, transparent 75%);
-  transition: opacity .65s var(--ease);
+  opacity: 0;
+  transition: opacity .34s var(--ease);
+  will-change: opacity;
 }
-/* Crisp gallery frame for light-slide 3D window (Slide 09) — GPU transform only */
+
 #stage-frame {
   position: fixed; z-index: 7; left: 0; top: 0;
-  width: var(--fw, 0px); height: var(--fh, 0px);
-  transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0);
+  width: 0; height: 0;
   border: 1px solid rgba(16, 18, 24, 0.18);
   box-shadow: 0 24px 54px -18px rgba(0, 0, 0, .28);
   pointer-events: none; opacity: 0;
-  transition: opacity .45s var(--ease);
+  transition: opacity .24s var(--ease);
+  will-change: opacity;
 }
-body.tone-light #stage-frame.framed { opacity: 1; }
+#stage-frame.framed { opacity: 1; }
 
 #viewer {
-  position: absolute; inset: 0;
-  transition: transform .76s var(--stage-ease), opacity .24s ease;
-  will-change: transform, opacity;
+  position: absolute; left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  opacity: 1;
+  transition: opacity .15s var(--ease);
+  will-change: opacity;
   cursor: grab;
 }
 #viewer:active { cursor: grabbing; }
@@ -225,14 +229,13 @@ body.tone-light #stage-frame.framed { opacity: 1; }
   font: 400 var(--t-xs)/1.3 var(--mono); color: var(--dim-d); pointer-events: none;
 }
 
-/* Unified bottom-left 3D control bar — pure transform positioning, NO backdrop-filter over WebGL */
+/* Unified bottom-left 3D control bar (snapped while hidden, opacity-only transition) */
 #stage-bar {
   position: fixed; z-index: 25; left: 0; top: 0;
-  transform: translate3d(var(--bx, 20px), var(--by, 20px), 0);
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
   opacity: 0; pointer-events: none;
-  transition: transform .76s var(--stage-ease), opacity .38s var(--ease);
-  will-change: transform, opacity;
+  transition: opacity .22s var(--ease);
+  will-change: opacity;
 }
 #stage-bar.on { opacity: 1; pointer-events: auto; }
 #stage-bar .tag {
@@ -245,7 +248,7 @@ body.tone-light #stage-frame.framed { opacity: 1; }
   font: 400 11.5px/1 var(--mono); color: rgba(244, 243, 238, 0.62);
   background: rgba(13, 16, 23, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  padding: 6px 10px; border-radius: 999px; transition: opacity .45s;
+  padding: 6px 10px; border-radius: 999px; transition: opacity .35s;
 }
 #stage-bar .drag-hint.gone { opacity: 0; pointer-events: none; }
 #stage-bar button {
@@ -255,46 +258,41 @@ body.tone-light #stage-frame.framed { opacity: 1; }
   border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 6px 11px; border-radius: 999px;
   display: inline-flex; align-items: center; gap: 5px;
-  transition: background-color .18s, border-color .18s, color .18s;
+  transition: background-color .16s, border-color .16s, color .16s;
 }
 #stage-bar button:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.34); }
 #stage-bar button[aria-pressed="true"] { background: #F4F3EE; color: #080A0F; border-color: #F4F3EE; }
 
-/* Scrims for crisp readability over 3D */
+/* Scrims for crisp readability over 3D (fade automatically with parent .slide!) */
 .slide[data-scrim]::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  pointer-events: none; opacity: 0; transition: opacity .55s var(--ease);
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
 }
 .slide[data-scrim="left"]::before {
-  background: linear-gradient(90deg, rgba(8,10,15,.95) 0%, rgba(8,10,15,.82) 25%, rgba(8,10,15,0) 44%);
+  background: linear-gradient(90deg, rgba(8,10,15,.95) 0%, rgba(8,10,15,.82) 25%, rgba(8,10,15,0) 45%);
 }
 .slide[data-scrim="right"]::before {
-  background: linear-gradient(270deg, rgba(8,10,15,.95) 0%, rgba(8,10,15,.82) 25%, rgba(8,10,15,0) 44%);
+  background: linear-gradient(270deg, rgba(8,10,15,.95) 0%, rgba(8,10,15,.82) 25%, rgba(8,10,15,0) 45%);
 }
-.slide[data-scrim].on::before { opacity: 1; }
 
-/* ── slide shell & snappy choreographed reveals ── */
+/* ── single-layer GPU-composited slide transitions (zero blank flash, zero stagger jank) ── */
 .slide {
   position: fixed; inset: 0; z-index: 10;
-  pointer-events: none; visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  visibility: hidden;
+  transition: opacity .20s var(--ease), transform .24s var(--ease), visibility 0s linear .20s;
+  will-change: opacity, transform;
   padding: calc(env(safe-area-inset-top, 0px) + var(--u) * 6.2) calc(var(--gr) + var(--side)) calc(env(safe-area-inset-bottom, 0px) + var(--u) * 4.2) calc(var(--gx) + var(--side));
 }
-.slide.on { visibility: visible; }
+.slide.on {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition: opacity .28s var(--ease) .04s, transform .34s var(--out) .04s, visibility 0s linear 0s;
+}
 .slide.on .i { pointer-events: auto; }
 .slide > * { min-width: 0; }
-
-.rv {
-  opacity: 0;
-  transform: translate3d(calc(var(--dir, 1) * var(--u) * .55), calc(var(--u) * .7), 0);
-  transition: opacity .5s var(--out), transform .68s var(--out);
-  transition-delay: calc(var(--d, 0) * 42ms + 70ms);
-}
-.slide.on .rv { opacity: 1; transform: none; }
-.slide.out .rv {
-  opacity: 0;
-  transform: translate3d(calc(var(--dir, 1) * var(--u) * -.45), calc(var(--u) * -.3), 0);
-  transition-delay: 0ms; transition-duration: .24s;
-}
 
 .grid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: calc(var(--u) * 1.25); height: 100%; }
 .col { display: grid; align-content: start; gap: calc(var(--u) * 1.35); }
@@ -318,7 +316,7 @@ h1, h2, h3, p { margin: 0; }
   padding: calc(var(--u) * .65) calc(var(--u) * .98);
   border: 1px solid var(--hair); border-radius: 999px;
   color: var(--dim); background: var(--card);
-  transition: color .2s, border-color .2s, background-color .2s, transform .14s;
+  transition: color .16s, border-color .16s, background-color .16s, transform .12s;
   white-space: nowrap; display: inline-flex; align-items: center; gap: .4em;
 }
 .tg:hover { color: var(--ink); border-color: var(--dim); }
@@ -326,7 +324,18 @@ h1, h2, h3, p { margin: 0; }
 .tg:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 .tg:active, .pick button:active, .sw button:active, .mol:active, .step:active { transform: scale(.985); }
 
-/* ── Slide 01 Cover ── */
+/* ── Slide 01 Cover (razor-sharp native hero typography, zero scale(10) blur) ── */
+#s-cover .cover-wrap {
+  display: grid; grid-template-rows: auto 1fr; height: 100%;
+}
+#s-cover .cover-hero {
+  font: 600 clamp(50px, calc(var(--u) * 9.8), 160px)/0.92 var(--display);
+  letter-spacing: -0.045em;
+  color: var(--ink-d);
+  white-space: nowrap; user-select: none;
+  margin-top: calc(var(--u) * -.45);
+}
+#s-cover .cover-body { min-height: 0; }
 #s-cover .meta { grid-column: 5 / span 2; align-self: end; display: grid; gap: calc(var(--u) * 1.4); padding-bottom: calc(var(--u) * .6); }
 #s-cover .meta .ttl { font-size: calc(var(--u) * 2.05); line-height: 1.24; max-width: 28ch; letter-spacing: -0.022em; }
 #s-cover .badge-kicker {
@@ -360,7 +369,7 @@ h1, h2, h3, p { margin: 0; }
   align-items: baseline; column-gap: calc(var(--u) * 1.25);
   border-top: 1px solid var(--hair);
   padding: calc(var(--u) * 1.05) 0 calc(var(--u) * 1.25);
-  transition: transform .32s var(--out);
+  transition: transform .24s var(--out);
 }
 .toc .r:last-child { border-bottom: 1px solid var(--hair); }
 .toc .r .n { font: 400 var(--t-s)/1 var(--mono); color: var(--dim); }
@@ -369,7 +378,7 @@ h1, h2, h3, p { margin: 0; }
 .toc .r:hover { transform: translateX(calc(var(--u) * .8)); }
 .toc .r:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
-/* ── Slide 03 Interactive Biochemical Pathway ── */
+/* ── Slide 03 Interactive Biochemical Pathway (auto-paused when off-slide) ── */
 .path-card {
   background: var(--card); border: 1px solid var(--card-b);
   border-radius: 14px; padding: calc(var(--u) * 1.45) calc(var(--u) * 1.6);
@@ -379,10 +388,11 @@ h1, h2, h3, p { margin: 0; }
 .path-svg { width: 100%; height: auto; display: block; overflow: visible; }
 @keyframes flowDash { to { stroke-dashoffset: -28; } }
 .flow-anim { stroke-dasharray: 6 8; animation: flowDash 1.15s linear infinite; }
-.path-mode-normal .mutant-branch { opacity: 0.22; transition: opacity .35s; }
-.path-mode-normal .normal-branch { opacity: 1; transition: opacity .35s; }
-.path-mode-mutant .normal-branch { opacity: 0.34; transition: opacity .35s; }
-.path-mode-mutant .mutant-branch { opacity: 1; transition: opacity .35s; }
+.slide:not(.on) .flow-anim { animation-play-state: paused; }
+.path-mode-normal .mutant-branch { opacity: 0.22; transition: opacity .28s; }
+.path-mode-normal .normal-branch { opacity: 1; transition: opacity .28s; }
+.path-mode-mutant .normal-branch { opacity: 0.34; transition: opacity .28s; }
+.path-mode-mutant .mutant-branch { opacity: 1; transition: opacity .28s; }
 
 /* ── Slide 04 Clinical Timeline ── */
 .tline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: calc(var(--u) * 1.2); }
@@ -425,13 +435,13 @@ h1, h2, h3, p { margin: 0; }
   border-radius: 12px;
   padding: calc(var(--u) * 1.2) calc(var(--u) * 1.35) calc(var(--u) * 1.25);
   box-shadow: 0 10px 26px -18px rgba(0, 0, 0, .15);
-  transition: transform .28s var(--out), box-shadow .28s var(--out);
+  transition: transform .22s var(--out), box-shadow .22s var(--out);
 }
 .mol:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -18px rgba(0, 0, 0, .24); }
 .mol:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .mol .pic { display: grid; place-items: center; min-height: 0; padding: calc(var(--u) * .35) 0 calc(var(--u) * .8); position: relative; }
 .mol .pic img { width: calc(var(--w) * var(--u) * 0.05); max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }
-.mol .zoom-badge { position: absolute; right: 0; top: 0; font: 500 11px/1 var(--mono); color: var(--dim); opacity: 0; transition: opacity .2s; }
+.mol .zoom-badge { position: absolute; right: 0; top: 0; font: 500 11px/1 var(--mono); color: var(--dim); opacity: 0; transition: opacity .18s; }
 .mol:hover .zoom-badge { opacity: .85; }
 .mol .cap { border-top: 1px solid var(--hair); padding-top: calc(var(--u) * .85); display: grid; gap: calc(var(--u) * .4); }
 .mol .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -470,13 +480,13 @@ h1, h2, h3, p { margin: 0; }
   padding: calc(var(--u) * .82) calc(var(--u) * 1.0);
   border: 1px solid var(--hair); border-radius: 12px;
   background: rgba(16, 19, 28, 0.85); color: var(--dim);
-  transition: color .2s, border-color .2s, background-color .2s, transform .24s var(--out);
+  transition: color .18s, border-color .18s, background-color .18s, transform .20s var(--out);
 }
 .pick button .thumb {
   background: #F6F5F0; border-radius: 8px;
   height: calc(var(--u) * 3.9); width: 100%;
   display: grid; place-items: center; padding: 5px;
-  opacity: .72; transition: opacity .2s;
+  opacity: .72; transition: opacity .18s;
 }
 .pick button .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .pick button .info { display: grid; gap: calc(var(--u) * .32); }
@@ -500,7 +510,7 @@ h1, h2, h3, p { margin: 0; }
   display: grid; gap: calc(var(--u) * .4);
   color: var(--dim); background: rgba(16, 19, 28, 0.85);
   border: 1px solid var(--hair); border-radius: 10px;
-  transition: color .2s, border-color .2s, background-color .2s;
+  transition: color .18s, border-color .18s, background-color .18s;
 }
 .sw button[aria-pressed="true"] { color: var(--ink); border-color: rgba(255, 255, 255, 0.44); background: rgba(255, 255, 255, 0.09); }
 .sw button:hover { color: var(--ink); border-color: rgba(255,255,255,0.26); }
@@ -542,7 +552,7 @@ h1, h2, h3, p { margin: 0; }
   display: grid; row-gap: calc(var(--u) * .65);
   grid-row: span 4; grid-template-rows: subgrid;
   box-shadow: 0 8px 22px -16px rgba(0, 0, 0, .10);
-  transition: transform .22s var(--out), border-color .2s, box-shadow .22s;
+  transition: transform .20s var(--out), border-color .18s, box-shadow .20s;
 }
 .step:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .18); }
 .step[aria-pressed="true"] { border-color: var(--ink); border-top-color: var(--ivo); box-shadow: 0 14px 28px -14px rgba(78, 128, 255, .24); }
@@ -643,7 +653,7 @@ td.c { color: var(--dim); }
   width: calc(var(--u) * 2.3); height: calc(var(--u) * 2.3); min-width: 32px; min-height: 32px;
   display: grid; place-items: center; color: var(--dim);
   font: 400 calc(var(--u) * 1.2)/1 var(--mono); border-radius: 999px;
-  transition: color .18s, background-color .18s;
+  transition: color .16s, background-color .16s;
 }
 .navbtn:hover { color: var(--ink); background: var(--card); }
 .navbtn:focus-visible { outline: 1px solid var(--ink); }
@@ -660,9 +670,8 @@ td.c { color: var(--dim); }
   .slide { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
   .slide.on { pointer-events: auto; }
   .slide.has3d { top: calc(env(safe-area-inset-top, 0px) + 46vh + 52px); padding-top: 18px; padding-bottom: 48px; }
-  #stage { inset: auto; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 46px); height: 46vh; clip-path: none; }
+  #s-cover .cover-hero { font-size: 40px; margin-bottom: 12px; }
   #stage-frame, #stage-bar, #stage-glow { display: none; }
-  .rv { transition-delay: 40ms; }
   .mols, .sw, .steps, .tline { grid-template-columns: minmax(0,1fr); row-gap: 16px; height: auto; }
   .step:not(:last-child)::after { display: none; }
   .mol { grid-template-rows: auto auto; }
@@ -670,7 +679,8 @@ td.c { color: var(--dim); }
   .mol .pic img { width: calc(var(--w) * 0.56px); }
   .rows .r.three, .toc .r { grid-template-columns: 40px minmax(0,1fr); row-gap: 6px; }
   .rows .r.three .sub, .toc .r .s { grid-column: 2; }
-  #nav button { visibility: hidden; }
+  #nav button:not(.brand) { visibility: hidden; }
+  body.is-cover #nav button.brand { opacity: 1; }
   .ttl { font-size: 30px; }
   .toc .r .t { font-size: 28px; }
   .big-q { font-size: 26px; }
@@ -691,19 +701,20 @@ td.c { color: var(--dim); }
 }
 </style>
 </head>
-<body>
+<body class="is-cover">
 
-<div id="wordmark" aria-hidden="true">IDH1 R132H</div>
+<div id="bg-light" aria-hidden="true"></div>
+
 <nav id="nav" aria-label="Sections">
   <div class="row">
-    <div class="logo-slot"></div>
+    <button class="brand" id="nav-home" title="Cover slide">IDH1 R132H</button>
     <button data-sec="Background"><span class="k">01</span>Background</button>
     <button data-sec="Protein"><span class="k">02</span>Protein</button>
     <button data-sec="Inhibitors"><span class="k">03</span>Inhibitors</button>
     <button data-sec="Gap"><span class="k">04</span>Gap</button>
     <button data-sec="Proposal"><span class="k">05</span>Proposal</button>
   </div>
-  <div class="line"><b></b></div>
+  <div class="line"><b id="nav-prog"></b></div>
 </nav>
 
 <div id="stage" aria-label="3D structure viewer: drag to rotate, scroll to zoom">
@@ -724,11 +735,14 @@ td.c { color: var(--dim); }
 <!-- 01 COVER -->
 <section class="slide has3d" id="s-cover" data-tone="dark" data-scene="cover" data-label="Cover"
   data-src="IDH1 R132H with vorasidenib bound (PDB 6VEI). Drag to rotate.">
-  <div class="grid6">
-    <div class="meta">
-      <div class="badge-kicker rv" style="--d:0">Literature Review &amp; Research Proposal</div>
-      <h1 class="ttl rv i" style="--d:1">Comparative structural, dynamic and <em class="serif">allosteric</em> analysis of IDH1 R132H in inhibitor-free and inhibitor-bound states</h1>
-      <div class="who rv" style="--d:2">Ilias Kubedinov · ATU · December 2026<br>Supervisor: Aaron Maguire</div>
+  <div class="cover-wrap">
+    <div class="cover-hero" aria-hidden="true">IDH1 R132H</div>
+    <div class="grid6 cover-body">
+      <div class="meta">
+        <div class="badge-kicker">Literature Review &amp; Research Proposal</div>
+        <h1 class="ttl i">Comparative structural, dynamic and <em class="serif">allosteric</em> analysis of IDH1 R132H in inhibitor-free and inhibitor-bound states</h1>
+        <div class="who">Ilias Kubedinov · ATU · December 2026<br>Supervisor: Aaron Maguire</div>
+      </div>
     </div>
   </div>
 </section>
@@ -736,13 +750,13 @@ td.c { color: var(--dim); }
 <!-- 02 OUTLINE -->
 <section class="slide" id="s-outline" data-tone="light" data-scene="" data-label="Outline">
   <div class="col stretch" style="gap:calc(var(--u)*2.0)">
-    <div class="lbl rv" style="--d:0">Outline</div>
+    <div class="lbl">Outline</div>
     <div class="rows toc i">
-      <button class="r rv" style="--d:1" data-jump="s-problem"><span class="n">01</span><span class="t">Background</span><span class="s">Why mutant IDH1 matters</span></button>
-      <button class="r rv" style="--d:2" data-jump="s-dimer"><span class="n">02</span><span class="t">Protein</span><span class="s">The dimer and its allosteric pocket</span></button>
-      <button class="r rv" style="--d:3" data-jump="s-mols"><span class="n">03</span><span class="t">Inhibitors</span><span class="s">Three approved drugs and resistance</span></button>
-      <button class="r rv" style="--d:4" data-jump="s-four"><span class="n">04</span><span class="t">Gap</span><span class="s">What is not yet explained</span></button>
-      <button class="r rv" style="--d:5" data-jump="s-question"><span class="n">05</span><span class="t">Proposal</span><span class="s">Question, plan and possible outcomes</span></button>
+      <button class="r" data-jump="s-problem"><span class="n">01</span><span class="t">Background</span><span class="s">Why mutant IDH1 matters</span></button>
+      <button class="r" data-jump="s-dimer"><span class="n">02</span><span class="t">Protein</span><span class="s">The dimer and its allosteric pocket</span></button>
+      <button class="r" data-jump="s-mols"><span class="n">03</span><span class="t">Inhibitors</span><span class="s">Three approved drugs and resistance</span></button>
+      <button class="r" data-jump="s-four"><span class="n">04</span><span class="t">Gap</span><span class="s">What is not yet explained</span></button>
+      <button class="r" data-jump="s-question"><span class="n">05</span><span class="t">Proposal</span><span class="s">Question, plan and possible outcomes</span></button>
     </div>
   </div>
 </section>
@@ -752,7 +766,7 @@ td.c { color: var(--dim); }
   data-src="Dang et al. (2009) · Xu et al. (2011) · Turcan et al. (2012) · Lu et al. (2012)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; gap:calc(var(--u)*1.2)">
-      <div class="path-card path-mode-mutant rv i" id="pathCard" style="--d:0">
+      <div class="path-card path-mode-mutant i" id="pathCard">
         <div class="ctrls" style="justify-content:space-between; align-items:center">
           <span class="lbl">Metabolic switch</span>
           <div class="ctrls" style="gap:6px">
@@ -761,7 +775,6 @@ td.c { color: var(--dim); }
           </div>
         </div>
         <svg class="path-svg" viewBox="0 0 460 280" role="img" aria-label="Metabolic pathway from isocitrate to alpha-KG and via R132H to D-2-HG">
-          <!-- Normal branch -->
           <g class="normal-branch">
             <rect x="8" y="18" width="144" height="58" rx="10" fill="#F6F5F0" stroke="#C8C5BC" stroke-width="1.2"/>
             <text x="80" y="45" text-anchor="middle" font-size="16" font-weight="500" fill="#101218">Isocitrate</text>
@@ -770,11 +783,9 @@ td.c { color: var(--dim); }
             <polygon points="286,41 298,47 286,53" fill="#16CFC4"/>
             <text x="224" y="34" text-anchor="middle" font-size="11.5" font-weight="500" fill="#0F8E86" font-family="IBM Plex Mono">Wild-type IDH1</text>
           </g>
-          <!-- Shared α-KG node -->
           <rect x="302" y="14" width="150" height="66" rx="10" fill="#FFFFFF" stroke="#101218" stroke-width="1.5"/>
           <text x="377" y="47" text-anchor="middle" font-size="24" font-weight="500" fill="#101218">α-KG</text>
           <text x="377" y="67" text-anchor="middle" font-size="11" fill="#5B5F6B" font-family="IBM Plex Mono">key cofactor</text>
-          <!-- Mutant gain-of-function branch -->
           <g class="mutant-branch">
             <path d="M377 84 V178" fill="none" stroke="#E0483E" stroke-width="2.6" class="flow-anim"/>
             <polygon points="370,174 377,188 384,174" fill="#E0483E"/>
@@ -786,13 +797,13 @@ td.c { color: var(--dim); }
           </g>
         </svg>
       </div>
-      <p class="sub rv" id="pathCaption" style="--d:2">The R132H mutant loses normal activity and instead converts α-KG into D-2-HG (Dang et al., 2009).</p>
+      <p class="sub" id="pathCaption">The R132H mutant loses normal activity and instead converts α-KG into D-2-HG (Dang et al., 2009).</p>
     </div>
     <div class="rows fill" style="grid-column:4 / span 3">
-      <div class="r rv" style="--d:1"><span class="n">01</span><span class="t">D-2-HG blocks α-KG-dependent enzymes</span></div>
-      <div class="r rv" style="--d:2"><span class="n">02</span><span class="t">DNA and histones become hypermethylated</span></div>
-      <div class="r rv" style="--d:3"><span class="n">03</span><span class="t">Cells do not differentiate normally</span></div>
-      <div class="r rv" style="--d:4"><span class="n">04</span><span class="t">Only tumour cells carry the mutant enzyme, so it is a drug target</span></div>
+      <div class="r"><span class="n">01</span><span class="t">D-2-HG blocks α-KG-dependent enzymes</span></div>
+      <div class="r"><span class="n">02</span><span class="t">DNA and histones become hypermethylated</span></div>
+      <div class="r"><span class="n">03</span><span class="t">Cells do not differentiate normally</span></div>
+      <div class="r"><span class="n">04</span><span class="t">Only tumour cells carry the mutant enzyme, so it is a drug target</span></div>
     </div>
   </div>
 </section>
@@ -801,31 +812,31 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-clinical" data-tone="light" data-sec="Background" data-scene="" data-label="Clinical & resistance"
   data-src="Rohle et al. (2013) · DiNardo et al. (2018) · Mellinghoff et al. (2023b) · Intlekofer et al. (2018) · Harding et al. (2018)">
   <div class="col" style="gap:calc(var(--u)*3.0)">
-    <h2 class="ttl rv" style="--d:0; max-width:30ch">Inhibitors help patients, but <em class="serif">resistance</em> develops</h2>
+    <h2 class="ttl" style="max-width:30ch">Inhibitors help patients, but <em class="serif">resistance</em> develops</h2>
     <div class="tline">
-      <div class="e rv" style="--d:1"><span class="y">2013</span><span class="h">Proof of concept</span><span class="sub">A selective inhibitor lowered D-2-HG and let glioma cells differentiate.</span></div>
-      <div class="e rv" style="--d:2"><span class="y">2018</span><span class="h">Ivosidenib, AML</span><span class="sub">Durable remissions in some patients with relapsed or refractory AML.</span></div>
-      <div class="e rv" style="--d:3"><span class="y">2023</span><span class="h">Vorasidenib, glioma</span><span class="sub">Longer progression-free survival in low-grade glioma (INDIGO trial).</span></div>
-      <div class="e warn rv" style="--d:4"><span class="y">Then</span><span class="h">Tumours escape</span><span class="sub">A second mutation in the enzyme, such as S280F, or a switch to mutant IDH2.</span></div>
+      <div class="e"><span class="y">2013</span><span class="h">Proof of concept</span><span class="sub">A selective inhibitor lowered D-2-HG and let glioma cells differentiate.</span></div>
+      <div class="e"><span class="y">2018</span><span class="h">Ivosidenib, AML</span><span class="sub">Durable remissions in some patients with relapsed or refractory AML.</span></div>
+      <div class="e"><span class="y">2023</span><span class="h">Vorasidenib, glioma</span><span class="sub">Longer progression-free survival in low-grade glioma (INDIGO trial).</span></div>
+      <div class="e warn"><span class="y">Then</span><span class="h">Tumours escape</span><span class="sub">A second mutation in the enzyme, such as S280F, or a switch to mutant IDH2.</span></div>
     </div>
   </div>
 </section>
 
-<!-- 05 DIMER -->
+<!-- 05 DIMER (Right stage — shared with Slide 06 for zero-jump pocket zoom!) -->
 <section class="slide has3d" id="s-dimer" data-tone="dark" data-sec="Protein" data-scene="dimer" data-scrim="left" data-label="The dimer"
   data-src="PDB 6VEI, Konteatis et al. (2020) · Yang et al. (2010) · drag to rotate, scroll to zoom">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3">
-      <h2 class="ttl rv" style="--d:0">IDH1 works as a <em class="serif">dimer</em> of two identical chains</h2>
-      <p class="sub rv" style="--d:1">Each active site sits in a cleft that closes during catalysis. The α10 segment switches between loop and helix (Yang et al., 2010).</p>
-      <div class="ctrls rv i" style="--d:2">
+      <h2 class="ttl">IDH1 works as a <em class="serif">dimer</em> of two identical chains</h2>
+      <p class="sub">Each active site sits in a cleft that closes during catalysis. The α10 segment switches between loop and helix (Yang et al., 2010).</p>
+      <div class="ctrls i">
         <button class="tg" id="t-a10" aria-pressed="true">α10 segment</button>
         <button class="tg" id="t-drug" aria-pressed="true">Inhibitor</button>
         <button class="tg" id="t-his" aria-pressed="false">Active sites (His132)</button>
         <button class="tg" id="t-spin" aria-pressed="false">Rotate</button>
       </div>
     </div>
-    <div class="legend rv" style="grid-column:5 / span 2; align-self:start; justify-self:end; --d:2">
+    <div class="legend" style="grid-column:5 / span 2; align-self:start; justify-self:end">
       <span><i class="dot" style="background:#EFECE6"></i>Chain A</span>
       <span><i class="dot" style="background:#6A7080"></i>Chain B</span>
       <span><i class="dot" style="background:var(--a10)"></i>α10 segment (residues 271–286)</span>
@@ -835,15 +846,15 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 06 POCKET -->
-<section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Protein" data-scene="pocket" data-scrim="right" data-label="The pocket"
+<!-- 06 POCKET (Shares the exact same right 3D stage as Slide 05 for seamless in-place zoom!) -->
+<section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Protein" data-scene="pocket" data-scrim="left" data-label="The pocket"
   data-src="PDB 6VEI, Konteatis et al. (2020) · McCoy et al. (2024)">
   <div class="grid6">
-    <div class="col" style="grid-column:5 / span 2">
-      <h2 class="ttl sm rv" style="--d:0">The inhibitors bind <em class="serif">between</em> the two chains, not in the active site</h2>
-      <p class="sub rv" style="--d:1">This is allosteric inhibition: binding in one place switches off activity in another.</p>
-      <p class="sub rv" style="--d:2">How that signal travels is not fully understood.</p>
-      <div class="ctrls rv i" style="--d:3">
+    <div class="col" style="grid-column:1 / span 2">
+      <h2 class="ttl sm">The inhibitors bind <em class="serif">between</em> the two chains, not in the active site</h2>
+      <p class="sub">This is allosteric inhibition: binding in one place switches off activity in another.</p>
+      <p class="sub">How that signal travels is not fully understood.</p>
+      <div class="ctrls i">
         <button class="tg" id="t-cont" aria-pressed="true">Contacts</button>
         <button class="tg" id="t-surf" aria-pressed="false">Pocket surface</button>
       </div>
@@ -855,23 +866,23 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-mols" data-tone="light" data-sec="Inhibitors" data-scene="" data-label="Three inhibitors (2D)"
   data-src="Structures from the RCSB Chemical Component Dictionary (IV3, 9UO, PWV), drawn to the same scale · click any structure to enlarge">
   <div class="col" style="gap:calc(var(--u)*1.8)">
-    <h2 class="ttl rv" style="--d:0; max-width:30ch">Three approved inhibitors of mutant IDH1</h2>
+    <h2 class="ttl" style="max-width:30ch">Three approved inhibitors of mutant IDH1</h2>
     <div class="mols i">
-      <button class="mol rv" style="--d:1; --accent:var(--ivo)" data-mol="ivo" aria-label="Enlarge ivosidenib 2D structure">
+      <button class="mol" style="--accent:var(--ivo)" data-mol="ivo" aria-label="Enlarge ivosidenib 2D structure">
         <div class="pic"><span class="zoom-badge">⊕ enlarge</span><img src="ivosidenib.svg" style="--w:582" alt="2D structure of ivosidenib"></div>
         <div class="cap">
           <div class="top-row"><span class="nm"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="pill">1 copy / dimer</span></div>
           <span class="mt">AML · PDB 8T7O</span>
         </div>
       </button>
-      <button class="mol rv" style="--d:2; --accent:var(--vor)" data-mol="vor" aria-label="Enlarge vorasidenib 2D structure">
+      <button class="mol" style="--accent:var(--vor)" data-mol="vor" aria-label="Enlarge vorasidenib 2D structure">
         <div class="pic"><span class="zoom-badge">⊕ enlarge</span><img src="vorasidenib.svg" style="--w:400" alt="2D structure of vorasidenib"></div>
         <div class="cap">
           <div class="top-row"><span class="nm"><i class="dot" style="background:var(--vor)"></i>Vorasidenib</span><span class="pill">1 copy / dimer</span></div>
           <span class="mt">Glioma, designed to enter the brain · PDB 6VEI</span>
         </div>
       </button>
-      <button class="mol rv" style="--d:3; --accent:var(--olu)" data-mol="olu" aria-label="Enlarge olutasidenib 2D structure">
+      <button class="mol" style="--accent:var(--olu)" data-mol="olu" aria-label="Enlarge olutasidenib 2D structure">
         <div class="pic"><span class="zoom-badge">⊕ enlarge</span><img src="olutasidenib.svg" style="--w:513" alt="2D structure of olutasidenib"></div>
         <div class="cap">
           <div class="top-row"><span class="nm"><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><span class="pill">2 copies / dimer</span></div>
@@ -882,14 +893,14 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 08 POSES (2D↔3D pairing + instant pre-baked swap) -->
+<!-- 08 POSES (2D↔3D pairing + instant GPU-precompiled swap) -->
 <section class="slide has3d" id="s-poses" data-tone="dark" data-sec="Inhibitors" data-scene="drug" data-scrim="right" data-label="Different contacts"
   data-src="PDB 8T7O, McCoy et al. (2024) · PDB 6VEI, Konteatis et al. (2020) · PDB 6U4J, Caravella et al. (2020)">
   <div class="grid6">
     <div class="col" style="grid-column:5 / span 2">
-      <h2 class="ttl sm rv" style="--d:0">Same pocket, <em class="serif">different</em> contacts</h2>
-      <p class="sub rv" style="--d:1">Select an inhibitor to inspect its crystal pose.</p>
-      <div class="pick rv i" style="--d:2" id="pick">
+      <h2 class="ttl sm">Same pocket, <em class="serif">different</em> contacts</h2>
+      <p class="sub">Select an inhibitor to inspect its crystal pose.</p>
+      <div class="pick i" id="pick">
         <button data-drug="ivo" aria-pressed="true" style="--accent:var(--ivo)">
           <span class="thumb"><img src="ivosidenib.svg" alt=""></span>
           <span class="info"><span class="nm"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="mt">1 copy · H-bond to Ser280</span></span>
@@ -912,9 +923,9 @@ td.c { color: var(--dim); }
   data-src="PDB 8T7O, McCoy et al. (2024) · Intlekofer et al. (2018)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; gap:calc(var(--u)*1.8)">
-      <h2 class="ttl rv" style="--d:0">Ivosidenib forms a hydrogen bond with <em class="serif">Ser280</em>, part of α10</h2>
-      <p class="sub rv" style="--d:1">Some patients who relapse on ivosidenib carry a second mutation at this exact position: serine to phenylalanine, S280F (Intlekofer et al., 2018).</p>
-      <div class="legend rv" style="--d:2">
+      <h2 class="ttl">Ivosidenib forms a hydrogen bond with <em class="serif">Ser280</em>, part of α10</h2>
+      <p class="sub">Some patients who relapse on ivosidenib carry a second mutation at this exact position: serine to phenylalanine, S280F (Intlekofer et al., 2018).</p>
+      <div class="legend">
         <span><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span>
         <span><i class="dot" style="background:var(--a10)"></i>α10 helix</span>
         <span><i class="dot" style="background:#F0EFEC; box-shadow:0 0 0 1px #BDBDBD"></i>Ser280 side chain</span>
@@ -929,14 +940,14 @@ td.c { color: var(--dim); }
   data-src="Reinbold et al. (2022): LN18 glioma cells at 5 µM, and purified enzyme">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 4; gap:calc(var(--u)*1.1)">
-      <h2 class="ttl rv" style="--d:0; max-width:24ch">S280F affects ivosidenib much more than olutasidenib</h2>
-      <p class="sub rv" style="--d:1">D-2-HG left in glioma cells, as % of untreated. Lower means the drug works better.</p>
-      <div class="rv i" style="--d:2"><svg class="chart" id="chartS280" viewBox="0 0 600 280" preserveAspectRatio="xMinYMid meet" style="height:min(42vh, calc(var(--u)*30))" role="img" aria-label="Bar chart of D-2-HG remaining for ivosidenib and olutasidenib, with and without S280F"></svg></div>
+      <h2 class="ttl" style="max-width:24ch">S280F affects ivosidenib much more than olutasidenib</h2>
+      <p class="sub">D-2-HG left in glioma cells, as % of untreated. Lower means the drug works better.</p>
+      <div class="i"><svg class="chart" id="chartS280" viewBox="0 0 600 280" preserveAspectRatio="xMinYMid meet" style="height:min(42vh, calc(var(--u)*30))" role="img" aria-label="Bar chart of D-2-HG remaining for ivosidenib and olutasidenib, with and without S280F"></svg></div>
     </div>
     <div class="col" style="grid-column:5 / span 2; align-self:end; gap:calc(var(--u)*1.0); padding-bottom:calc(var(--u)*1.6)">
-      <div class="lbl rv" style="--d:3">Purified enzyme, IC50</div>
-      <div class="stat rv" style="--d:4"><span class="mt" style="font-size:var(--t-s)"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="v">2.9 nM<small>→</small>none</span></div>
-      <div class="stat rv" style="--d:5"><span class="mt" style="font-size:var(--t-s)"><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><span class="v">10 nM<small>→</small>76 nM</span></div>
+      <div class="lbl">Purified enzyme, IC50</div>
+      <div class="stat"><span class="mt" style="font-size:var(--t-s)"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="v">2.9 nM<small>→</small>none</span></div>
+      <div class="stat"><span class="mt" style="font-size:var(--t-s)"><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><span class="v">10 nM<small>→</small>76 nM</span></div>
     </div>
   </div>
 </section>
@@ -946,9 +957,9 @@ td.c { color: var(--dim); }
   data-src="Gold = α10 where the crystal resolves it · Yang et al. (2010) · Konteatis et al. (2020) · McCoy et al. (2024) · Caravella et al. (2020)">
   <div class="grid6">
     <div class="col" style="grid-column:4 / span 3">
-      <h2 class="ttl sm rv" style="--d:0">Each inhibitor has mainly been seen in <em class="serif">one</em> crystal structure</h2>
-      <p class="sub rv" style="--d:1">Each crystal was grown under its own conditions, so the structures differ in more than the drug.</p>
-      <div class="sw rv i" style="--d:2" id="sw4">
+      <h2 class="ttl sm">Each inhibitor has mainly been seen in <em class="serif">one</em> crystal structure</h2>
+      <p class="sub">Each crystal was grown under its own conditions, so the structures differ in more than the drug.</p>
+      <div class="sw i" id="sw4">
         <button data-pdb="3mar" aria-pressed="true"><span class="id"><i class="dot" style="background:#8A8A8A"></i>3MAR</span><span class="d1">No inhibitor · 3.41 Å</span></button>
         <button data-pdb="6vei" aria-pressed="false"><span class="id"><i class="dot" style="background:var(--vor)"></i>6VEI</span><span class="d1">Vorasidenib · 2.10 Å</span></button>
         <button data-pdb="8t7o" aria-pressed="false"><span class="id"><i class="dot" style="background:var(--ivo)"></i>8T7O</span><span class="d1">Ivosidenib · 2.05 Å</span></button>
@@ -962,11 +973,11 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-gap" data-tone="light" data-sec="Gap" data-scene="" data-label="The research gap"
   data-src="Liu et al. (2023) · McCoy et al. (2024) · Reinbold et al. (2022)">
   <div class="col stretch" style="gap:calc(var(--u)*2.2)">
-    <h2 class="ttl rv" style="--d:0">What the literature does not yet explain</h2>
+    <h2 class="ttl">What the literature does not yet explain</h2>
     <div class="rows">
-      <div class="r three rv" style="--d:1"><span class="n">01</span><span class="t">Drug effect or crystal effect?</span><span class="sub">Each drug is seen mainly through one crystal structure, so the two are hard to separate.</span></div>
-      <div class="r three rv" style="--d:2"><span class="n">02</span><span class="t">How binding becomes inhibition</span><span class="sub">How the signal travels from the pocket to the active site is not established.</span></div>
-      <div class="r three rv" style="--d:3"><span class="n">03</span><span class="t">Why S280F affects the drugs differently</span><span class="sub">The effect has been measured, but not explained across all three drugs in one framework.</span></div>
+      <div class="r three"><span class="n">01</span><span class="t">Drug effect or crystal effect?</span><span class="sub">Each drug is seen mainly through one crystal structure, so the two are hard to separate.</span></div>
+      <div class="r three"><span class="n">02</span><span class="t">How binding becomes inhibition</span><span class="sub">How the signal travels from the pocket to the active site is not established.</span></div>
+      <div class="r three"><span class="n">03</span><span class="t">Why S280F affects the drugs differently</span><span class="sub">The effect has been measured, but not explained across all three drugs in one framework.</span></div>
     </div>
   </div>
 </section>
@@ -975,9 +986,9 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-question" data-tone="dark" data-sec="Proposal" data-scene="" data-label="Research question">
   <div class="grid6" style="align-content:center">
     <div style="grid-column:1 / span 5; display:grid; gap:calc(var(--u)*1.3); align-content:start; padding-top:2vh">
-      <div class="lbl rv" style="--d:0">Research question</div>
-      <h2 class="big-q rv" style="--d:1">Do ivosidenib, vorasidenib and olutasidenib change the <span class="em"><em class="serif">structure and motion</em></span> of IDH1 R132H in different ways, and can this help explain the <span class="em">S280F resistance</span> data?</h2>
-      <div class="rv" style="--d:3; border-top:1px solid var(--hair); margin-top:calc(var(--u)*1.2); padding-top:calc(var(--u)*1.2); display:grid; gap:calc(var(--u)*0.8)">
+      <div class="lbl">Research question</div>
+      <h2 class="big-q">Do ivosidenib, vorasidenib and olutasidenib change the <span class="em"><em class="serif">structure and motion</em></span> of IDH1 R132H in different ways, and can this help explain the <span class="em">S280F resistance</span> data?</h2>
+      <div style="border-top:1px solid var(--hair); margin-top:calc(var(--u)*1.2); padding-top:calc(var(--u)*1.2); display:grid; gap:calc(var(--u)*0.8)">
         <div class="lbl">Hypothesis</div>
         <p style="font-size:max(16px,calc(var(--u)*1.85)); line-height:1.4; max-width:52ch">The three inhibitors hold the enzyme in different shapes, and these differences relate to how strongly S280F affects each drug.</p>
       </div>
@@ -989,19 +1000,19 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-plan" data-tone="light" data-sec="Proposal" data-scene="" data-label="Proposed workflow"
   data-src="All tools freely available · click any stage to highlight · controls: 6ADG (2018) and 9YHA (Hu et al., 2026)">
   <div class="steps-wrap" style="display:grid; gap:calc(var(--u)*1.55); grid-template-rows:auto 1fr auto auto; height:100%; padding-bottom:calc(var(--u)*1.8)">
-    <h2 class="ttl rv" style="--d:0">Proposed workflow</h2>
+    <h2 class="ttl">Proposed workflow</h2>
     <div class="steps i" id="stepsPipe">
-      <button class="step rv" style="--d:1" data-stage="0" aria-pressed="true"><span class="ix">01</span><span class="h">Structure</span><span class="q">Compare the complexes and their pockets</span><span class="tl">ChimeraX · PLIP · CavityPlus</span></button>
-      <button class="step rv" style="--d:2" data-stage="1" aria-pressed="false"><span class="ix">02</span><span class="h">Motion</span><span class="q">Predict the large, slow motions of the dimer</span><span class="tl">DynaMut2 · iMODS</span></button>
-      <button class="step rv" style="--d:3" data-stage="2" aria-pressed="false"><span class="ix">03</span><span class="h">Network</span><span class="q">Trace residue paths to the active site</span><span class="tl">webPSN</span></button>
-      <button class="step rv" style="--d:4" data-stage="3" aria-pressed="false"><span class="ix">04</span><span class="h">Dynamics</span><span class="q">Repeated molecular dynamics runs</span><span class="tl">OpenMM or GROMACS</span></button>
-      <button class="step rv" style="--d:5" data-stage="4" aria-pressed="false"><span class="ix">05</span><span class="h">Resistance</span><span class="q">Model S280F and test against data</span><span class="tl">Benchmark: Reinbold et al. (2022)</span></button>
+      <button class="step" data-stage="0" aria-pressed="true"><span class="ix">01</span><span class="h">Structure</span><span class="q">Compare the complexes and their pockets</span><span class="tl">ChimeraX · PLIP · CavityPlus</span></button>
+      <button class="step" data-stage="1" aria-pressed="false"><span class="ix">02</span><span class="h">Motion</span><span class="q">Predict the large, slow motions of the dimer</span><span class="tl">DynaMut2 · iMODS</span></button>
+      <button class="step" data-stage="2" aria-pressed="false"><span class="ix">03</span><span class="h">Network</span><span class="q">Trace residue paths to the active site</span><span class="tl">webPSN</span></button>
+      <button class="step" data-stage="3" aria-pressed="false"><span class="ix">04</span><span class="h">Dynamics</span><span class="q">Repeated molecular dynamics runs</span><span class="tl">OpenMM or GROMACS</span></button>
+      <button class="step" data-stage="4" aria-pressed="false"><span class="ix">05</span><span class="h">Resistance</span><span class="q">Model S280F and test against data</span><span class="tl">Benchmark: Reinbold et al. (2022)</span></button>
     </div>
-    <div class="stage-note rv" id="stageNote" style="--d:5">
+    <div class="stage-note" id="stageNote">
       <span class="lbl" id="stageNoteLbl">Stage 01 goal</span>
       <span id="stageNoteTxt">Establish a clean baseline comparison of contacts, pocket geometry, and reference-free distances across all complexes.</span>
     </div>
-    <div class="ctl rv" style="--d:6">
+    <div class="ctl">
       <span class="lbl">Controls</span>
       <span style="font-size:var(--t-s)">6ADG, a second crystal with the same drug · 9YHA, an inhibitor-free structure solved without a crystal (cryo-EM)</span>
     </div>
@@ -1011,11 +1022,11 @@ td.c { color: var(--dim); }
 <!-- 15 OUTCOMES -->
 <section class="slide" id="s-outcomes" data-tone="light" data-sec="Proposal" data-scene="" data-label="Possible outcomes" data-src="Predictions to test, not results">
   <div class="col stretch" style="gap:calc(var(--u)*2.2)">
-    <h2 class="ttl rv" style="--d:0; max-width:30ch">Possible outcomes, and how each would be read</h2>
+    <h2 class="ttl" style="max-width:30ch">Possible outcomes, and how each would be read</h2>
     <div class="rows">
-      <div class="r three rv" style="--d:1"><span class="n">01</span><span class="t">Drug-specific shapes?</span><span class="sub">If the three complexes differ by more than two crystals of the same drug, that supports drug-specific states.</span></div>
-      <div class="r three rv" style="--d:2"><span class="n">02</span><span class="t">A route to the active site?</span><span class="sub">Residue paths from the pocket would give candidates for later experiments, such as mutagenesis.</span></div>
-      <div class="r three rv" style="--d:3"><span class="n">03</span><span class="t">An explanation for S280F?</span><span class="sub">If modelled S280F disturbs ivosidenib more than olutasidenib, that would agree with the measured data.</span></div>
+      <div class="r three"><span class="n">01</span><span class="t">Drug-specific shapes?</span><span class="sub">If the three complexes differ by more than two crystals of the same drug, that supports drug-specific states.</span></div>
+      <div class="r three"><span class="n">02</span><span class="t">A route to the active site?</span><span class="sub">Residue paths from the pocket would give candidates for later experiments, such as mutagenesis.</span></div>
+      <div class="r three"><span class="n">03</span><span class="t">An explanation for S280F?</span><span class="sub">If modelled S280F disturbs ivosidenib more than olutasidenib, that would agree with the measured data.</span></div>
     </div>
   </div>
 </section>
@@ -1024,13 +1035,13 @@ td.c { color: var(--dim); }
 <section class="slide has3d" id="s-summary" data-tone="dark" data-scene="summary" data-label="Summary">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; gap:calc(var(--u)*1.7)">
-      <h2 class="ttl rv" style="--d:0">Summary</h2>
+      <h2 class="ttl">Summary</h2>
       <div class="rows">
-        <div class="r three rv" style="--d:1; grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Known</span><span class="sub" style="color:var(--ink)">R132H makes D-2-HG, and three approved inhibitors bind at the dimer interface, next to α10.</span></div>
-        <div class="r three rv" style="--d:2; grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Not yet known</span><span class="sub" style="color:var(--ink)">How binding there switches the enzyme off, and why S280F affects the drugs so differently.</span></div>
-        <div class="r three rv" style="--d:3; grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Proposed</span><span class="sub" style="color:var(--ink)">A controlled comparison of the three complexes, tested against the S280F data.</span></div>
+        <div class="r three" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Known</span><span class="sub" style="color:var(--ink)">R132H makes D-2-HG, and three approved inhibitors bind at the dimer interface, next to α10.</span></div>
+        <div class="r three" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Not yet known</span><span class="sub" style="color:var(--ink)">How binding there switches the enzyme off, and why S280F affects the drugs so differently.</span></div>
+        <div class="r three" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Proposed</span><span class="sub" style="color:var(--ink)">A controlled comparison of the three complexes, tested against the S280F data.</span></div>
       </div>
-      <p class="rv" style="--d:4; font:400 calc(var(--u)*2.35)/1.2 var(--display); letter-spacing:-0.02em; margin-top:calc(var(--u)*0.6)">Thank you. <em class="serif" style="color:var(--a10)">Questions welcome.</em></p>
+      <p style="font:400 calc(var(--u)*2.35)/1.2 var(--display); letter-spacing:-0.02em; margin-top:calc(var(--u)*0.6)">Thank you. <em class="serif" style="color:var(--a10)">Questions welcome.</em></p>
     </div>
   </div>
 </section>
@@ -1038,8 +1049,8 @@ td.c { color: var(--dim); }
 <!-- B1 STRUCTURES -->
 <section class="slide" id="s-b1" data-tone="light" data-scene="" data-label="Backup: Structures" data-src="RCSB PDB entries">
   <div class="col" style="gap:calc(var(--u)*1.8)">
-    <h2 class="ttl rv" style="--d:0">Backup: the published structures</h2>
-    <div class="tbl-wrap rv i" style="--d:1">
+    <h2 class="ttl">Backup: the published structures</h2>
+    <div class="tbl-wrap i">
       <table>
         <thead><tr><th>PDB</th><th>Inhibitor (copies)</th><th>Method, resolution</th><th>Role</th><th>Reference</th></tr></thead>
         <tbody>
@@ -1058,12 +1069,12 @@ td.c { color: var(--dim); }
 <!-- B2 LIMITS -->
 <section class="slide" id="s-b2" data-tone="light" data-scene="" data-label="Backup: Scope & limits" data-src="Reinbold et al. (2022) · Harding et al. (2018)">
   <div class="col stretch" style="gap:calc(var(--u)*2.2)">
-    <h2 class="ttl rv" style="--d:0">Backup: scope and limitations</h2>
+    <h2 class="ttl">Backup: scope and limitations</h2>
     <div class="rows">
-      <div class="r three rv" style="--d:1"><span class="n">01</span><span class="t">Normal modes are a simplified model</span><span class="sub">They give fast predictions of large motions; MD is planned as a check on them.</span></div>
-      <div class="r three rv" style="--d:2"><span class="n">02</span><span class="t">The published S280F crystals carry R132C</span><span class="sub">So R132H with S280F has to be modelled rather than taken from a structure.</span></div>
-      <div class="r three rv" style="--d:3"><span class="n">03</span><span class="t">Binding is not activity</span><span class="sub">Binding constants and IC50 values measure different things and will not be compared directly.</span></div>
-      <div class="r three rv" style="--d:4"><span class="n">04</span><span class="t">Escape through IDH2</span><span class="sub">Some tumours mutate IDH2 instead; a model of one IDH1 dimer cannot show this.</span></div>
+      <div class="r three"><span class="n">01</span><span class="t">Normal modes are a simplified model</span><span class="sub">They give fast predictions of large motions; MD is planned as a check on them.</span></div>
+      <div class="r three"><span class="n">02</span><span class="t">The published S280F crystals carry R132C</span><span class="sub">So R132H with S280F has to be modelled rather than taken from a structure.</span></div>
+      <div class="r three"><span class="n">03</span><span class="t">Binding is not activity</span><span class="sub">Binding constants and IC50 values measure different things and will not be compared directly.</span></div>
+      <div class="r three"><span class="n">04</span><span class="t">Escape through IDH2</span><span class="sub">Some tumours mutate IDH2 instead; a model of one IDH1 dimer cannot show this.</span></div>
     </div>
   </div>
 </section>
@@ -1137,6 +1148,7 @@ const STAGE_NOTES = [
 ];
 const AA = { ALA:"Ala",ARG:"Arg",ASN:"Asn",ASP:"Asp",CYS:"Cys",GLN:"Gln",GLU:"Glu",GLY:"Gly",HIS:"His",ILE:"Ile",LEU:"Leu",LYS:"Lys",MET:"Met",PHE:"Phe",PRO:"Pro",SER:"Ser",THR:"Thr",TRP:"Trp",TYR:"Tyr",VAL:"Val" };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => ms > 0 ? new Promise(r => setTimeout(r, ms)) : Promise.resolve();
 const uPx = () => window.innerWidth <= 820 ? 11.5 : Math.min(window.innerWidth / 100, window.innerHeight * 0.017778);
 const CAP_MODE = new URLSearchParams(location.search).get("capture");
 if (CAP_MODE) document.body.classList.add("capture");
@@ -1158,55 +1170,144 @@ const GPU = (() => {
   } catch (e) { return { renderer: "", high: false, soft: false }; }
 })();
 
-/* ───────────────────────── slide engine ───────────────────────── */
+/* ───────────────────────── cached DOM references (zero :root thrashing) ── */
 const slides = $$(".slide"), MAIN = 16;
+const navButtons = $$("#nav button[data-sec]");
+const navProg = $("#nav-prog");
+const stageEl = $("#stage");
+const viewerEl = $("#viewer");
+const glowEl = $("#stage-glow");
+const frameEl = $("#stage-frame");
+const barEl = $("#stage-bar");
+const tagEl = $("#tag");
+const statusEl = $("#status");
+const srcEl = $("#src");
+const countEl = $("#count");
+const hintEl = $("#hint");
+const notesBodyEl = $("#notesBody");
+
 let cur = -1;
-const wm = $("#wordmark");
-function placeWordmark(cover) {
-  if (CAP_MODE) return;
-  const gx = $(".logo-slot").getBoundingClientRect().left, W = wm.scrollWidth || 90, fs = parseFloat(getComputedStyle(wm).fontSize) || 13;
-  const root = document.documentElement.style, top = Math.round(uPx() * 1.45);
-  if (cover && !isNarrow()) {
-    const s = Math.max(2, (window.innerWidth - 2 * gx) / W);
-    wm.style.transform = `translate3d(${Math.round(gx - 0.02 * fs * s)}px, 2px, 0) scale(${s})`;
-    root.setProperty("--navTop", `${Math.round(fs * s * 0.88 + uPx() * 1.0)}px`);
+let lastNavTime = performance.now();
+let s280Raf = 0;
+
+/* ───────────────────────── stage geometry (snapped while hidden!) ─────── */
+/* Note: s-dimer and s-pocket intentionally share the exact same right stage [.32, 0, .68, 1]
+   so transitioning 05 → 06 glides straight into the pocket with zero box movement! */
+const RECT = {
+  "s-cover":   [0, .28, .63, .72],
+  "s-dimer":   [.32, 0, .68, 1],
+  "s-pocket":  [.32, 0, .68, 1],
+  "s-poses":   [0, 0, .65, 1],
+  "s-ser":     [.50, .10, .47, .82],
+  "s-four":    [0, .08, .52, .90],
+  "s-summary": [.50, .10, .47, .82]
+};
+
+let curRect = null, activeRectKey = "", stageVisible = false, resizeT = 0;
+
+function computeRect(id) {
+  const W = innerWidth, H = innerHeight;
+  if (CAP_MODE) return { key: "cap", x: 0, y: 0, w: W, h: H, W, H, framed: false };
+  const r = RECT[id];
+  if (!r) return null;
+  if (isNarrow()) {
+    const sh = Math.round(H * 0.46);
+    return { key: `mob:${W}x${sh}`, x: 0, y: 46, w: W, h: sh, W, H: sh, framed: false, narrow: true };
+  }
+  const [x, y, w, h] = r;
+  let px = Math.round(x * W), py = Math.round(y * H), pw = Math.round(w * W), ph = Math.round(h * H);
+  if (id === "s-ser") {
+    const side = Math.min(pw, ph);
+    px = Math.round(W - side - Math.max(20, W * .034));
+    py = Math.round((H - side) / 2 + 8);
+    pw = ph = Math.round(side);
+  }
+  return { key: `${px},${py},${pw},${ph},${id === "s-ser" ? 1 : 0}`, x: px, y: py, w: pw, h: ph, W, H, framed: id === "s-ser", narrow: false };
+}
+
+function applyStageBox(rect) {
+  curRect = rect;
+  activeRectKey = rect ? rect.key : "";
+  if (!rect) return;
+  const u = uPx();
+  stageEl.style.left = rect.x + "px";
+  stageEl.style.top = rect.y + "px";
+  stageEl.style.width = rect.w + "px";
+  stageEl.style.height = rect.h + "px";
+
+  if (rect.narrow || CAP_MODE) {
+    viewerEl.style.width = rect.w + "px";
+    viewerEl.style.height = rect.h + "px";
+    viewerEl.style.transform = "none";
   } else {
-    root.setProperty("--navTop", `${top}px`);
-    wm.style.transform = `translate3d(${Math.round(gx)}px, ${top + 1}px, 0) scale(1)`;
+    viewerEl.style.width = rect.W + "px";
+    viewerEl.style.height = rect.H + "px";
+    const vx = Math.round(rect.w / 2 - rect.W / 2);
+    const vy = Math.round(rect.h / 2 - rect.H / 2);
+    viewerEl.style.transform = `translate3d(${vx}px, ${vy}px, 0)`;
+
+    frameEl.style.width = rect.w + "px";
+    frameEl.style.height = rect.h + "px";
+    frameEl.style.transform = `translate3d(${rect.x}px, ${rect.y}px, 0)`;
+
+    const barX = Math.round(rect.x + u * 1.4);
+    const barBottom = Math.max(rect.H - rect.y - rect.h + u * 1.2, u * 4.0);
+    const barY = Math.round(rect.H - barBottom - 30);
+    barEl.style.transform = `translate3d(${barX}px, ${barY}px, 0)`;
   }
 }
 
-function setGlow(rgb, showGlow) {
-  const root = document.documentElement.style;
-  if (rgb) root.setProperty("--glow-rgb", rgb);
-  root.setProperty("--glow-o", showGlow ? "1" : "0");
+function setGlow(rgb, showGlow, rect) {
+  if (!showGlow || !rgb || !rect || rect.narrow) {
+    glowEl.style.opacity = "0";
+    return;
+  }
+  const gx = ((rect.x + rect.w / 2) / rect.W * 100).toFixed(1) + "%";
+  const gy = ((rect.y + rect.h / 2) / rect.H * 100).toFixed(1) + "%";
+  glowEl.style.background = `radial-gradient(ellipse 46% 48% at ${gx} ${gy}, rgba(${rgb}, 0.11) 0%, rgba(${rgb}, 0.025) 48%, transparent 75%)`;
+  glowEl.style.opacity = "1";
 }
 
+function setStageVisible(on, framed = false) {
+  stageVisible = on;
+  stageEl.classList.toggle("on", on);
+  barEl.classList.toggle("on", on && !CAP_MODE);
+  frameEl.classList.toggle("framed", on && framed && !CAP_MODE);
+  if (!on) glowEl.style.opacity = "0";
+}
+
+const setTag = t => { tagEl.hidden = !t; if (t) tagEl.textContent = t; };
+
+/* ───────────────────────── slide engine (instant, zero jank) ─────────── */
 function show(i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   if (i === cur) return;
-  document.documentElement.style.setProperty("--dir", i > cur ? 1 : -1);
+  lastNavTime = performance.now();
+  if (s280Raf) { cancelAnimationFrame(s280Raf); s280Raf = 0; }
+
   const prev = slides[cur], s = slides[i];
-  if (prev) { prev.classList.remove("on"); prev.classList.add("out"); setTimeout(() => prev.classList.remove("out"), 320); }
+  if (prev) prev.classList.remove("on");
   cur = i;
   s.classList.add("on");
+
+  document.body.classList.toggle("is-cover", i === 0);
   document.body.classList.toggle("tone-light", s.dataset.tone === "light");
+
   const sec = s.dataset.sec || "";
-  $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.sec === sec));
-  document.documentElement.style.setProperty("--prog", String(Math.min(i + 1, MAIN) / MAIN));
-  $("#src").textContent = s.dataset.src || "";
-  $("#count").textContent = i < MAIN ? `${String(i + 1).padStart(2, "0")} / ${MAIN}` : `B${i - MAIN + 1}`;
-  $("#hint").style.display = i === 0 ? "" : "none";
-  placeWordmark(i === 0);
-  $("#notesBody").textContent = NOTES[i] || "";
+  for (const b of navButtons) b.classList.toggle("on", b.dataset.sec === sec);
+  navProg.style.transform = `scaleX(${Math.min(i + 1, MAIN) / MAIN})`;
+
+  srcEl.textContent = s.dataset.src || "";
+  countEl.textContent = i < MAIN ? `${String(i + 1).padStart(2, "0")} / ${MAIN}` : `B${i - MAIN + 1}`;
+  hintEl.style.display = i === 0 ? "" : "none";
+  notesBodyEl.textContent = NOTES[i] || "";
   try { if (!CAP_MODE) history.replaceState(null, "", `#slide-${i + 1}`); } catch (e) {}
-  setStage(s.id);
+
   setTag(s.dataset.tag || "");
-  $("#stage-bar").classList.toggle("on", Boolean(s.dataset.scene) && !CAP_MODE);
-  scene(s.dataset.scene, s.id);
+  scene(s.dataset.scene, s.id, false);
   if (s.id === "s-s280") drawS280(true);
+  if (!s.dataset.scene) scheduleIdlePrebake(460);
 }
-const setTag = t => { const el = $("#tag"); el.hidden = !t; if (t) el.textContent = t; };
 
 /* Slide 03 interactive pathway toggle */
 const pathCard = $("#pathCard"), pathCaption = $("#pathCaption");
@@ -1257,7 +1358,7 @@ function openJump() {
   });
   jumpDrawer.hidden = false;
 }
-$("#count").onclick = openJump;
+countEl.onclick = openJump;
 $("#jump-close").onclick = closeModals;
 jumpDrawer.onclick = e => { if (e.target === jumpDrawer) closeModals(); };
 
@@ -1303,8 +1404,9 @@ document.addEventListener("keydown", e => {
 });
 $("#prev").onclick = () => show(cur - 1);
 $("#next").onclick = () => show(cur + 1);
+$("#nav-home").onclick = () => show(0);
 const indexOfId = id => slides.findIndex(s => s.id === id);
-$$("#nav button").forEach(b => b.onclick = () => { const i = slides.findIndex(s => s.dataset.sec === b.dataset.sec); if (i >= 0) show(i); });
+navButtons.forEach(b => b.onclick = () => { const i = slides.findIndex(s => s.dataset.sec === b.dataset.sec); if (i >= 0) show(i); });
 $$(".toc .r").forEach(b => b.onclick = () => show(indexOfId(b.dataset.jump)));
 
 let tx = 0, ty = 0, tOn = false;
@@ -1319,102 +1421,50 @@ addEventListener("touchend", e => {
   tOn = false;
 }, { passive: true });
 
-/* ───────────────────────── stage framing (transform-only GPU coordinates) ───────────────────────── */
-const RECT = {
-  "s-cover": [0, .28, .64, .72], "s-dimer": [.32, 0, .68, 1], "s-pocket": [0, 0, .65, 1],
-  "s-poses": [0, 0, .65, 1], "s-ser": [.50, .10, .47, .82], "s-four": [0, .08, .52, .90], "s-summary": [.50, .10, .47, .82]
-};
-let curRect = null, resizeT = 0;
-function setStage(id) {
-  const root = document.documentElement.style, frame = $("#stage-frame");
-  if (CAP_MODE) {
-    const W = innerWidth, H = innerHeight;
-    curRect = { x: 0, y: 0, w: W, h: H, W, H };
-    $("#viewer").style.transform = "none";
-    ["--ct", "--cl", "--cr", "--cb"].forEach(p => root.setProperty(p, "0px"));
-    root.setProperty("--so", 1); root.setProperty("--spe", "auto");
-    frame.classList.remove("framed");
-    return;
-  }
-  const r = RECT[id];
-  if (!r) { root.setProperty("--so", 0); root.setProperty("--spe", "none"); setGlow(null, false); frame.classList.remove("framed"); return; }
-  const W = innerWidth, H = innerHeight, u = uPx();
-  if (isNarrow()) {
-    const sh = Math.round(H * 0.46);
-    curRect = { x: 0, y: 0, w: W, h: sh, W, H: sh };
-    $("#viewer").style.transform = "none";
-    ["--ct", "--cl", "--cr", "--cb"].forEach(p => root.setProperty(p, "0px"));
-    frame.classList.remove("framed");
-  } else {
-    const [x, y, w, h] = r; let px = Math.round(x * W), py = Math.round(y * H), pw = Math.round(w * W), ph = Math.round(h * H);
-    if (id === "s-ser") {
-      const side = Math.min(pw, ph);
-      px = Math.round(W - side - Math.max(20, W * .034));
-      py = Math.round((H - side) / 2 + 8);
-      pw = ph = Math.round(side);
-    }
-    curRect = { x: px, y: py, w: pw, h: ph, W, H };
-    const cx = Math.round(px + pw / 2 - W / 2), cy = Math.round(py + ph / 2 - H / 2);
-    $("#viewer").style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    root.setProperty("--ct", py + "px"); root.setProperty("--cl", px + "px");
-    root.setProperty("--cr", Math.max(0, W - px - pw) + "px");
-    root.setProperty("--cb", Math.max(0, H - py - ph) + "px");
-    root.setProperty("--gxp", ((px + pw / 2) / W * 100).toFixed(1) + "%");
-    root.setProperty("--gyp", ((py + ph / 2) / H * 100).toFixed(1) + "%");
-    // Frame coordinates (Slide 09) via transform
-    root.setProperty("--fx", px + "px"); root.setProperty("--fy", py + "px");
-    root.setProperty("--fw", pw + "px"); root.setProperty("--fh", ph + "px");
-    frame.classList.toggle("framed", id === "s-ser");
-    // Bar coordinates (bottom-left of visible stage, safely above footer) via transform
-    const barX = Math.round(px + u * 1.4);
-    const barBottom = Math.max(H - py - ph + u * 1.2, u * 4.0);
-    const barY = Math.round(H - barBottom - 30);
-    root.setProperty("--bx", barX + "px"); root.setProperty("--by", barY + "px");
-  }
-  root.setProperty("--so", 1); root.setProperty("--spe", "auto");
-}
 window.addEventListener("resize", () => {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
     if (cur < 0) return;
-    placeWordmark(cur === 0);
-    setStage(slides[cur].id);
+    VIEW_CACHE.clear();
+    const s = slides[cur];
+    const rect = computeRect(s.id);
+    if (rect) applyStageBox(rect);
     requestAnimationFrame(() => {
       if (V) V.resize();
-      lastScene = ""; instant = true; rescene();
+      lastScene = ""; instant = true;
+      scene(s.dataset.scene, s.id, true);
     });
   }, 150);
 });
 
-/* ───────────────────────── 60 FPS Pre-Baked 3D Viewer ───────────────────────── */
+/* ───────────────────────── 60 FPS GPU-Pre-Compiled 3D Viewer ─────────── */
 let V = null;
-const RAW = {};        // raw PDB text cache
-const RAW_P = {};      // in-flight fetch promises
-const VARIANTS = {};   // pre-styled GLModel instances: 0.1ms show/hide swaps!
-const statusEl = $("#status");
-let SHIFT = 0;
+const RAW = {};
+const RAW_P = {};
+const VARIANTS = {};
+const VIEW_CACHE = new Map();
 
 function viewer() {
   if (V || !window.$3Dmol) return V;
-  const cap = GPU.soft ? 1 : (GPU.high ? 1.5 : (innerWidth > 1600 ? 1 : 1.25));
+  const cap = GPU.soft ? 1 : (GPU.high ? 1.25 : 1);
   try { Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => Math.min(REAL_DPR, cap) }); } catch (e) {}
-  V = $3Dmol.createViewer($("#viewer"), {
-    backgroundColor: "#080A0F", // Opaque WebGL: skips full-screen alpha compositing!
+  V = $3Dmol.createViewer(viewerEl, {
+    backgroundColor: "#080A0F",
     antialias: !GPU.soft,
-    cartoonQuality: GPU.soft ? 6 : (GPU.high ? 9 : 7)
+    cartoonQuality: GPU.soft ? 5 : (GPU.high ? 7 : 6)
   });
   return V;
 }
 
-function loadRaw(pdb) {
+function loadRaw(pdb, silent = false) {
   if (RAW[pdb]) return Promise.resolve(RAW[pdb]);
   if (PDBS && PDBS[pdb]) { RAW[pdb] = PDBS[pdb]; return Promise.resolve(RAW[pdb]); }
   if (RAW_P[pdb]) return RAW_P[pdb];
-  statusEl.textContent = `Loading ${pdb.toUpperCase()}…`;
+  if (!silent) statusEl.textContent = `Loading ${pdb.toUpperCase()}…`;
   RAW_P[pdb] = fetch(`${DATA_DIR}${pdb}.txt`)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(txt => { RAW[pdb] = txt; statusEl.textContent = ""; return txt; })
-    .catch(err => { statusEl.textContent = `Could not load ${pdb} (${err.message}).`; throw err; });
+    .then(txt => { RAW[pdb] = txt; if (!silent) statusEl.textContent = ""; return txt; })
+    .catch(err => { if (!silent) statusEl.textContent = `Could not load ${pdb} (${err.message}).`; throw err; });
   return RAW_P[pdb];
 }
 
@@ -1494,12 +1544,12 @@ function applyCutawayStyle(m, ligSel, col, camDir, keepResList, o = {}) {
   }
 }
 
-/* Pre-bake each scene's model variant ONCE — subsequent scene changes are 0.1ms show/hide! */
+/* Pre-bake + immediately compile geometry & GPU VBOs once per variant! */
 let SER_INFO = null;
-async function ensureVariant(key) {
+async function ensureVariant(key, silent = false) {
   if (VARIANTS[key]) return VARIANTS[key];
   const pdb = key.split("_")[0];
-  const txt = await loadRaw(pdb);
+  const txt = await loadRaw(pdb, silent);
   if (VARIANTS[key]) return VARIANTS[key];
   const m = viewer().addModel(txt, "pdb");
   if (key === "6vei_full") applyFullStyle(m, { lig: ["9UO", COL.vor] });
@@ -1519,11 +1569,27 @@ async function ensureVariant(key) {
     applyCutawayStyle(m, { resn: "IV3" }, COL.ivo, SER_INFO.dir, [[280, "A"]], { farA: "#373C49", farB: "#252934" });
   }
   m.hide();
+  // Pre-tessellate & upload WebGL buffers NOW while hidden so later m.show() is 0.01ms!
+  try {
+    if (V.modelGroup && V.renderer) {
+      if (typeof m.globj === "function") m.globj(V.modelGroup, V.renderer.supportedExtensions());
+      if (V.scene && typeof V.renderer.initWebGLObjects === "function") V.renderer.initWebGLObjects(V.scene);
+    }
+  } catch (e) {}
   VARIANTS[key] = m;
   return m;
 }
 
-function clearDecor() { V.removeAllLabels(); V.removeAllShapes(); }
+function clearDecor() {
+  if (V.labels && V.labels.length) {
+    for (let i = 0; i < V.labels.length; i++) {
+      const lb = V.labels[i];
+      if (lb && lb.sprite && V.modelGroup) V.modelGroup.remove(lb.sprite);
+    }
+    V.labels.length = 0;
+  }
+  V.removeAllShapes();
+}
 function label(text, pos, opt = {}) {
   const fs = Math.max(12, Math.round(uPx() * (opt.fontSize || 11.2) / 12 * 0.95));
   V.addLabel(text, Object.assign({
@@ -1531,7 +1597,7 @@ function label(text, pos, opt = {}) {
     backgroundColor: "#0D1017", backgroundOpacity: 0.90,
     borderThickness: 1, borderColor: "#3D4254",
     padding: Math.round(fs * 0.34), inFront: true, alignment: "center"
-  }, opt, { fontSize: fs }));
+  }, opt, { fontSize: fs }), null, true); // 4th arg = true suppresses redundant V.show()!
 }
 function dash(a, b, col = "#F4F3EE", r = 0.065) {
   V.addCylinder({
@@ -1567,18 +1633,29 @@ function showContacts(m, list, ligCen) {
   }
 }
 
-/* ───────────────────────── Unified CameraRig + Live FPS Watchdog ───────────────────────── */
+/* ───────────────────────── Quaternion & Single-Draw CameraRig ────────── */
+function qmul(a, b) {
+  return [
+    a[3]*b[0] + a[0]*b[3] + a[1]*b[2] - a[2]*b[1],
+    a[3]*b[1] - a[0]*b[2] + a[1]*b[3] + a[2]*b[0],
+    a[3]*b[2] + a[0]*b[1] - a[1]*b[0] + a[2]*b[3],
+    a[3]*b[3] - a[0]*b[0] - a[1]*b[1] - a[2]*b[2]
+  ];
+}
+function qAxis(ax, ay, az, deg) {
+  const h = deg * Math.PI / 360, s = Math.sin(h);
+  return [ax * s, ay * s, az * s, Math.cos(h)];
+}
 function slerp(a, b, t) {
   let d = a[0]*b[0] + a[1]*b[1] + a[2]*b[2] + a[3]*b[3];
-  if (d < 0) { b = b.map(v => -v); d = -d; }
-  if (d > 0.9995) { const r = a.map((v, i) => v + (b[i] - v) * t); const n = Math.hypot(...r); return r.map(v => v / n); }
+  if (d < 0) { b = [-b[0], -b[1], -b[2], -b[3]]; d = -d; }
+  if (d > 0.9995) {
+    const r = [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t, a[3]+(b[3]-a[3])*t];
+    const n = Math.hypot(r[0], r[1], r[2], r[3]) || 1;
+    return [r[0]/n, r[1]/n, r[2]/n, r[3]/n];
+  }
   const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
-  return a.map((v, i) => wa * v + wb * b[i]);
-}
-function qrot(q, v) {
-  const [x, y, z, w] = q, [a, b, c] = v;
-  const ix = w * a + y * c - z * b, iy = w * b + z * a - x * c, iz = w * c + x * b - y * a, iw = -x * a - y * b - z * c;
-  return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+  return [wa*a[0]+wb*b[0], wa*a[1]+wb*b[1], wa*a[2]+wb*b[2], wa*a[3]+wb*b[3]];
 }
 function quatFromRows(r) {
   const [m00, m01, m02] = r[0], [m10, m11, m12] = r[1], [m20, m21, m22] = r[2], tr = m00 + m11 + m22;
@@ -1606,72 +1683,132 @@ function bestQuat(m, a, b, focusPt = null) {
   return { quat: quatFromRows([e1, cross(best.d, e1), best.d]), dir: best.d };
 }
 
+/* Single-draw-call CameraRig: NEVER calls V.render() in animation loops,
+   and computes exact zoomTo target in pure JS (0.03ms, ZERO wasted renders!). */
+function setViewSilent(v) {
+  if (!V || !V.modelGroup || !V.rotationGroup) return;
+  V.modelGroup.position.x = v[0];
+  V.modelGroup.position.y = v[1];
+  V.modelGroup.position.z = v[2];
+  V.rotationGroup.position.z = v[3];
+  V.rotationGroup.quaternion.x = v[4];
+  V.rotationGroup.quaternion.y = v[5];
+  V.rotationGroup.quaternion.z = v[6];
+  V.rotationGroup.quaternion.w = v[7];
+}
 let instant = false;
 const Rig = {
-  raf: 0, mode: "off", idleKind: null, userPaused: false, held: false, resumeT: 0,
+  raf: 0, idleDelayT: 0, mode: "off", idleKind: null, userPaused: false, held: false, resumeT: 0,
   lastT: 0, lastRenderT: 0, minIdleInterval: 0, slowFrames: 0,
   flyT0: 0, flyDur: 0, from: null, to: null,
-  idleT0: 0, prevYaw: 0, prevPitch: 0, lastPreset: null,
+  idleT0: 0, baseView: null, spinDeg: 0, lastPreset: null,
 
-  stop() { cancelAnimationFrame(this.raf); this.raf = 0; this.mode = "off"; },
-  setIdle(kind) {
+  stop() {
+    cancelAnimationFrame(this.raf); this.raf = 0;
+    clearTimeout(this.idleDelayT); this.idleDelayT = 0;
+    this.mode = "off";
+  },
+  scheduleIdle(kind, delayMs = 0) {
     this.idleKind = kind;
-    if (this.mode !== "fly") {
-      if (!kind || this.userPaused || this.held || REDUCED || document.hidden || CAP_MODE) this.stop();
-      else if (this.mode !== "idle") this.beginIdle();
+    clearTimeout(this.idleDelayT); this.idleDelayT = 0;
+    if (!kind || this.userPaused || this.held || REDUCED || document.hidden || CAP_MODE) {
+      if (this.mode === "idle") this.stop();
+      return;
+    }
+    if (this.mode === "fly") return;
+    if (delayMs > 0) {
+      this.idleDelayT = setTimeout(() => { this.idleDelayT = 0; this.beginIdle(); }, delayMs);
+    } else {
+      this.beginIdle();
     }
   },
   beginIdle() {
-    if (!this.idleKind || this.userPaused || this.held || REDUCED || document.hidden || CAP_MODE) return;
+    if (!this.idleKind || this.userPaused || this.held || REDUCED || document.hidden || CAP_MODE || !stageVisible) return;
     this.mode = "idle";
     this.idleT0 = performance.now();
     this.lastT = this.idleT0; this.lastRenderT = this.idleT0;
-    this.prevYaw = 0; this.prevPitch = 0;
+    this.baseView = V.getView().slice();
+    this.spinDeg = 0;
     this.ensureLoop();
   },
-  flyTo(sel, dur = 860, zoom = 1, rot = null) {
-    this.stop();
-    const from = V.getView(), r = curRect || { x: 0, y: 0, w: innerWidth, h: innerHeight, W: innerWidth, H: innerHeight };
-    V.zoomTo(sel);
-    V.zoom(zoom * Math.min(r.w, r.h) / Math.min(r.W, r.H));
-    const to = V.getView();
-    const q = rot || [0, 0, 0, 1]; to[4] = q[0]; to[5] = q[1]; to[6] = q[2]; to[7] = q[3];
-    const dx = r.x + r.w / 2 - r.W / 2, dy = r.y + r.h / 2 - r.H / 2;
-    if (dx || dy) {
-      const d = 150 - to[3], fov = (V.camera && V.camera.fov) || 20, aPerPx = 2 * d * Math.tan(fov * Math.PI / 360) / r.H;
-      const v = qrot([-q[0], -q[1], -q[2], q[3]], [dx * aPerPx, -dy * aPerPx, 0]);
-      to[0] += SHIFT * v[0]; to[1] += SHIFT * v[1]; to[2] += SHIFT * v[2];
+  computeTarget(cacheKey, m, atomSel, zoom, rot) {
+    const r = curRect || { w: innerWidth, h: innerHeight, W: innerWidth, H: innerHeight };
+    const fullKey = `${cacheKey}|${r.w}x${r.h}|${r.W}x${r.H}`;
+    const hit = VIEW_CACHE.get(fullKey);
+    if (hit) return hit.slice();
+    const ats = atoms(m, atomSel || {});
+    let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (let i = 0; i < ats.length; i++) {
+      const a = ats[i];
+      if (a.x < minX) minX = a.x; if (a.x > maxX) maxX = a.x;
+      if (a.y < minY) minY = a.y; if (a.y > maxY) maxY = a.y;
+      if (a.z < minZ) minZ = a.z; if (a.z > maxZ) maxZ = a.z;
     }
-    this.lastPreset = { sel, zoom, rot };
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
+    let maxD2 = 25;
+    for (let i = 0; i < ats.length; i++) {
+      const a = ats[i], dx = a.x - cx, dy = a.y - cy, dz = a.z - cz;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 > maxD2) maxD2 = d2;
+    }
+    const u = 2 * Math.sqrt(maxD2);
+    const camZ = (V && V.CAMERA_Z) || 150;
+    const fov = (V && V.camera && V.camera.fov) || 20;
+    const baseZ = -(0.5 * u / Math.tan(Math.PI / 180 * fov / 2) - camZ);
+    const zFactor = zoom * Math.min(r.w, r.h) / Math.min(r.W, r.H);
+    let finalZ = camZ - (camZ - baseZ) / zFactor;
+    if (V && typeof V.adjustZoomToLimits === "function") finalZ = V.adjustZoomToLimits(finalZ);
+    const q = rot || [0, 0, 0, 1];
+    const to = [-cx, -cy, -cz, finalZ, q[0], q[1], q[2], q[3]];
+    VIEW_CACHE.set(fullKey, to.slice());
+    return to;
+  },
+  snapSilent(to, preset) {
+    this.stop();
+    this.lastPreset = preset;
+    V.setSlab(-120, 120);
+    setViewSilent(to);
+  },
+  flyTo(to, dur, preset, startFrom = null) {
+    this.stop();
+    this.lastPreset = preset;
     V.setSlab(-120, 120);
     if (instant || !dur || REDUCED || CAP_MODE) {
-      instant = false; V.setView(to); V.render(); this.beginIdle(); return;
+      instant = false;
+      V.setView(to);
+      this.beginIdle();
+      return;
     }
-    V.setView(from);
-    this.mode = "fly"; this.flyT0 = performance.now(); this.flyDur = dur;
-    this.from = from; this.to = to;
+    this.from = (startFrom || V.getView()).slice();
+    this.to = to.slice();
+    setViewSilent(this.from);
+    this.mode = "fly";
+    this.flyT0 = performance.now();
+    this.flyDur = dur;
     this.ensureLoop();
   },
   ensureLoop() {
     if (this.raf) return;
+    const vBuf = [0, 0, 0, 0, 0, 0, 0, 1];
     const tick = now => {
       this.raf = 0;
       if (this.mode === "fly") {
         const k = Math.min(1, (now - this.flyT0) / this.flyDur);
-        const e = k < .5 ? 16 * k * k * k * k * k : 1 - Math.pow(-2 * k + 2, 5) / 2;
-        const v = this.from.map((x, i) => x + (this.to[i] - x) * e);
+        const e = 1 - Math.pow(1 - k, 3); // crisp cubic ease-out: responsive from Frame 1
+        for (let i = 0; i < 4; i++) vBuf[i] = this.from[i] + (this.to[i] - this.from[i]) * e;
         const qq = slerp(this.from.slice(4, 8), this.to.slice(4, 8), e);
-        v[4] = qq[0]; v[5] = qq[1]; v[6] = qq[2]; v[7] = qq[3];
-        V.setView(v); V.render();
+        vBuf[4] = qq[0]; vBuf[5] = qq[1]; vBuf[6] = qq[2]; vBuf[7] = qq[3];
+        V.setView(vBuf); // 1 pure WebGL draw call, ZERO GLShape rebuild!
         if (k < 1) this.raf = requestAnimationFrame(tick);
         else { this.mode = "off"; this.beginIdle(); }
       } else if (this.mode === "idle") {
-        if (!this.idleKind || this.userPaused || this.held || REDUCED || document.hidden || CAP_MODE) { this.mode = "off"; return; }
+        if (!this.idleKind || this.userPaused || this.held || REDUCED || document.hidden || CAP_MODE || !stageVisible) {
+          this.mode = "off"; return;
+        }
         if (this.minIdleInterval && (now - this.lastRenderT) < this.minIdleInterval) {
           this.raf = requestAnimationFrame(tick); return;
         }
         const dt = Math.min(40, Math.max(1, now - this.lastT));
-        // Adaptive watchdog: if weak GPU sustains >30ms/frame, smoothly pace idle to 30fps
         if (!this.minIdleInterval && !GPU.soft && dt > 30) {
           if (++this.slowFrames > 35) this.minIdleInterval = 33;
         } else if (dt <= 24) {
@@ -1679,18 +1816,21 @@ const Rig = {
         }
         this.lastT = now; this.lastRenderT = now;
         const el = now - this.idleT0;
-        const ramp = Math.min(1, el / 850);
+        const ramp = Math.min(1, el / 900);
         const s = ramp * ramp * (3 - 2 * ramp);
+        const bv = this.baseView, bq = [bv[4], bv[5], bv[6], bv[7]];
+        let q;
         if (this.idleKind === "spin") {
-          V.rotate(dt * 0.0085 * s, "y");
+          this.spinDeg += dt * 0.0085 * s;
+          q = qmul(bq, qAxis(0, 1, 0, this.spinDeg));
         } else {
-          const yaw = 9 * Math.sin(el / 18000 * 2 * Math.PI) * s;
-          const pitch = 2.0 * Math.sin(el / 27000 * 2 * Math.PI) * s;
-          V.rotate(yaw - this.prevYaw, "y");
-          V.rotate(pitch - this.prevPitch, "x");
-          this.prevYaw = yaw; this.prevPitch = pitch;
+          const yaw = 8.5 * Math.sin(el / 18000 * 2 * Math.PI) * s;
+          const pitch = 1.8 * Math.sin(el / 27000 * 2 * Math.PI) * s;
+          q = qmul(qmul(bq, qAxis(0, 1, 0, yaw)), qAxis(1, 0, 0, pitch));
         }
-        V.render();
+        vBuf[0] = bv[0]; vBuf[1] = bv[1]; vBuf[2] = bv[2]; vBuf[3] = bv[3];
+        vBuf[4] = q[0]; vBuf[5] = q[1]; vBuf[6] = q[2]; vBuf[7] = q[3];
+        V.setView(vBuf); // 1 pure WebGL draw call, ZERO GLShape rebuild!
         this.raf = requestAnimationFrame(tick);
       }
     };
@@ -1702,51 +1842,98 @@ function toggleUserPause() {
   Rig.userPaused = !Rig.userPaused;
   $("#hud-pause").setAttribute("aria-pressed", Rig.userPaused);
   $("#hud-pause").textContent = Rig.userPaused ? "Play" : "Pause";
-  if (Rig.userPaused) { if (Rig.mode === "idle") Rig.stop(); }
+  if (Rig.userPaused) { if (Rig.mode === "idle") Rig.stop(); clearTimeout(Rig.idleDelayT); }
   else Rig.beginIdle();
 }
 function resetCurrentCamera() {
   if (!V || !Rig.lastPreset) return;
-  const { sel, zoom, rot } = Rig.lastPreset;
-  Rig.flyTo(sel, 750, zoom, rot);
+  const { cacheKey, m, atomSel, zoom, rot } = Rig.lastPreset;
+  const to = Rig.computeTarget(cacheKey, m, atomSel, zoom, rot);
+  Rig.flyTo(to, 560, Rig.lastPreset);
 }
 $("#hud-pause").onclick = toggleUserPause;
 $("#hud-reset").onclick = resetCurrentCamera;
 
-const stageEl = $("#stage");
 const hideDragHint = () => $("#dragHint").classList.add("gone");
-stageEl.addEventListener("pointerdown", () => { Rig.held = true; clearTimeout(Rig.resumeT); if (Rig.mode === "idle") Rig.stop(); hideDragHint(); });
+stageEl.addEventListener("pointerdown", () => {
+  lastNavTime = performance.now();
+  Rig.held = true; clearTimeout(Rig.resumeT); clearTimeout(Rig.idleDelayT);
+  if (Rig.mode === "idle" || Rig.mode === "fly") Rig.stop();
+  hideDragHint();
+});
 stageEl.addEventListener("wheel", () => {
-  Rig.held = true; clearTimeout(Rig.resumeT); if (Rig.mode === "idle") Rig.stop(); hideDragHint();
+  lastNavTime = performance.now();
+  Rig.held = true; clearTimeout(Rig.resumeT); clearTimeout(Rig.idleDelayT);
+  if (Rig.mode === "idle" || Rig.mode === "fly") Rig.stop();
+  hideDragHint();
   Rig.resumeT = setTimeout(() => { Rig.held = false; Rig.beginIdle(); }, 3500);
 }, { passive: true });
-addEventListener("pointerup", () => { if (!Rig.held) return; Rig.held = false; clearTimeout(Rig.resumeT); Rig.resumeT = setTimeout(() => Rig.beginIdle(), 3500); });
+addEventListener("pointerup", () => {
+  if (!Rig.held) return;
+  Rig.held = false; clearTimeout(Rig.resumeT);
+  Rig.resumeT = setTimeout(() => Rig.beginIdle(), 3500);
+});
 addEventListener("pointercancel", () => { Rig.held = false; clearTimeout(Rig.resumeT); });
 
-/* ───────────────────────── scenes (instant 0.1ms pre-baked swaps) ───────────────────────── */
-const viewerEl = $("#viewer");
-const fadeOut = () => { viewerEl.classList.add("fade"); return new Promise(r => setTimeout(r, (REDUCED || CAP_MODE) ? 0 : 160)); };
-const fadeIn = () => requestAnimationFrame(() => viewerEl.classList.remove("fade"));
+/* ───────────────────────── scenes (zero-jank, zero-competition swaps) ─── */
 const state = { a10: true, drug: true, his: false, spin: false, cont: true, surf: false, drugSel: "ivo", four: "3mar" };
 let dimerSig = "true,true,false";
 let pocketSurfId = null, sceneToken = 0, lastScene = "", shownKey = null;
 
 async function togglePocketSurface(m, on, tok) {
-  if (!on) { if (pocketSurfId) V.setSurfaceMaterialStyle(pocketSurfId, { opacity: 0 }); return; }
-  if (!pocketSurfId) pocketSurfId = await V.addSurface($3Dmol.SurfaceType.MS, { color: "#C5C8D4", opacity: 0 }, { model: m, within: { distance: 6.5, sel: { resn: "9UO" } }, not: { resn: "9UO" } });
-  if (tok === sceneToken) V.setSurfaceMaterialStyle(pocketSurfId, { color: "#C5C8D4", opacity: 0.22 });
+  if (!on) { if (pocketSurfId != null) { V.removeAllSurfaces(); pocketSurfId = null; } return; }
+  if (pocketSurfId == null) {
+    pocketSurfId = await V.addSurface(
+      $3Dmol.SurfaceType.MS,
+      { color: "#9DC4FF", opacity: 0.36 },
+      { model: m, within: { distance: 6.5, sel: { model: m, resn: "9UO" } }, not: { resn: "9UO" } }
+    );
+  }
+  if (tok !== sceneToken && pocketSurfId != null) { V.removeAllSurfaces(); pocketSurfId = null; }
 }
 
-async function scene(name, sid) {
+async function scene(name, sid, isInSlideToggle = false) {
   const tok = ++sceneToken;
-  if (!name) { Rig.stop(); setGlow(null, false); return; }
+  if (!name) {
+    Rig.stop();
+    setStageVisible(false);
+    lastScene = "";
+    return;
+  }
+
+  // Stop WebGL immediately so fade transitions have 100% GPU headroom
+  Rig.stop();
+
+  const nextRect = computeRect(sid);
+  const sameBox = stageVisible && nextRect && nextRect.key === activeRectKey;
+  const needsStageFadeOut = stageVisible && !sameBox && !CAP_MODE;
+  const needsViewerDip = sameBox && !isInSlideToggle && !CAP_MODE;
+
+  if (needsStageFadeOut) {
+    setStageVisible(false);
+    await sleep(REDUCED ? 0 : 185);
+    if (tok !== sceneToken) return;
+  } else if (needsViewerDip) {
+    viewerEl.classList.add("fade");
+    await sleep(REDUCED ? 0 : 125);
+    if (tok !== sceneToken) return;
+  }
+
+  // Snap stage box cleanly while invisible (never animated!)
+  if (!sameBox && nextRect) applyStageBox(nextRect);
+
   if (!window.$3Dmol) {
     statusEl.textContent = "Loading 3D engine…";
-    await new Promise(r => { const el = $("#lib3d"); if (!el) return r(); el.addEventListener("load", r, { once: true }); el.addEventListener("error", r, { once: true }); setTimeout(r, 12000); });
+    await new Promise(r => {
+      const el = $("#lib3d");
+      if (!el) return r();
+      el.addEventListener("load", r, { once: true });
+      el.addEventListener("error", r, { once: true });
+      setTimeout(r, 12000);
+    });
     if (tok !== sceneToken) return;
   }
   if (!viewer()) { statusEl.textContent = "WebGL could not be initialised."; return; }
-  if (Rig.mode === "idle") Rig.stop();
 
   const targetKey = {
     cover: "6vei_full",
@@ -1758,26 +1945,30 @@ async function scene(name, sid) {
     ser: "8t7o_ser"
   }[name];
 
-  const swap = targetKey !== shownKey;
-  if (swap && shownKey) await fadeOut();
   let m;
   try { m = await ensureVariant(targetKey); } catch (e) { return; }
   if (tok !== sceneToken) return;
 
+  // Capture previous view for continuous 05↔06 zoom before modifying anything
+  const prevView = (sameBox && !isInSlideToggle && ((lastScene === "dimer" && name === "pocket") || (lastScene === "pocket" && name === "dimer")))
+    ? V.getView().slice() : null;
+
   for (const k in VARIANTS) VARIANTS[k].hide();
-  if (pocketSurfId) V.setSurfaceMaterialStyle(pocketSurfId, { opacity: 0 });
+  if (pocketSurfId != null && !(name === "pocket" && state.surf)) { V.removeAllSurfaces(); pocketSurfId = null; }
   clearDecor();
   m.show();
   shownKey = targetKey;
-  let idle = null;
+
+  let idle = null, glowRgb = null, showGlow = false;
+  let preset = null;
 
   if (name === "cover" || name === "summary") {
-    setGlow(GLOW.vor, true);
-    if (lastScene !== name) Rig.flyTo({ model: m }, lastScene ? 900 : 0, name === "cover" ? 1.15 : 0.94);
+    glowRgb = GLOW.vor; showGlow = true;
+    preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.15 : 0.94, rot: null };
     idle = "spin";
 
   } else if (name === "dimer") {
-    setGlow(GLOW.vor, true);
+    glowRgb = GLOW.vor; showGlow = true;
     const sig = `${state.a10},${state.drug},${state.his}`;
     if (sig !== dimerSig) {
       applyFullStyle(m, { a10: state.a10, drug: state.drug, his: state.his, lig: ["9UO", COL.vor] });
@@ -1793,19 +1984,19 @@ async function scene(name, sid) {
         }
       }
     }
-    if (lastScene !== "dimer") Rig.flyTo({ model: m }, 900, 1.02);
+    preset = { cacheKey: "dimer", m, atomSel: {}, zoom: 1.02, rot: null };
     idle = state.spin ? "spin" : "sway";
 
   } else if (name === "pocket") {
-    setGlow(GLOW.vor, true);
+    glowRgb = GLOW.vor; showGlow = true;
     if (state.cont) showContacts(m, contacts(m, { resn: "9UO" }, DRUG.vor.res), centroid(atoms(m, { resn: "9UO" })));
     if (state.surf) { await togglePocketSurface(m, true, tok); if (tok !== sceneToken) return; }
-    if (lastScene !== "pocket") Rig.flyTo({ model: m, resn: "9UO" }, 920, 0.50);
+    preset = { cacheKey: "pocket", m, atomSel: { resn: "9UO" }, zoom: 0.50, rot: null };
     idle = "sway";
 
   } else if (name === "drug") {
     const d = DRUG[state.drugSel];
-    setGlow(GLOW[state.drugSel], true);
+    glowRgb = GLOW[state.drugSel]; showGlow = true;
     if (state.drugSel === "olu") {
       const c1 = centroid(atoms(m, { resn: "PWV", chain: "A" }));
       const c2 = centroid(atoms(m, { resn: "PWV", chain: "B" }));
@@ -1814,25 +2005,23 @@ async function scene(name, sid) {
       label("Copy 2", { x: c2.x + 2.6, y: c2.y - 3.2, z: c2.z }, { fontSize: 10.5 });
       if (s280) label("Ser280 (no H-bond)", { x: s280.x + 1.2, y: s280.y + 2.7, z: s280.z }, { fontSize: 10.5 });
       setTag(TAGS.olu);
-      Rig.flyTo({ model: m, resn: "PWV" }, 820, 0.72);
+      preset = { cacheKey: "drug:olu", m, atomSel: { resn: "PWV" }, zoom: 0.72, rot: null };
     } else {
-      const ligSel = { resn: d.resn };
-      showContacts(m, contacts(m, ligSel, d.res), centroid(atoms(m, ligSel)));
+      showContacts(m, contacts(m, { resn: d.resn }, d.res), centroid(atoms(m, { resn: d.resn })));
       setTag(TAGS[state.drugSel]);
-      Rig.flyTo(ligSel, 820, 0.56);
+      preset = { cacheKey: `drug:${state.drugSel}`, m, atomSel: { resn: d.resn }, zoom: 0.56, rot: null };
     }
     idle = "sway";
 
   } else if (name === "four") {
     const glowKey = { "3mar": "a10", "6vei": "vor", "8t7o": "ivo", "6u4j": "olu" }[state.four];
-    setGlow(GLOW[glowKey], true);
+    glowRgb = GLOW[glowKey]; showGlow = true;
     setTag(FOUR_TAG[state.four]);
-    if (lastScene !== "four") Rig.flyTo({ model: m }, 900, 1.06);
-    else V.render();
+    preset = { cacheKey: `four:${state.four}`, m, atomSel: {}, zoom: 1.06, rot: null };
     idle = "spin";
 
   } else if (name === "ser") {
-    setGlow(GLOW.ivo, false);
+    glowRgb = GLOW.ivo; showGlow = false;
     const lig = atoms(m, { resn: "IV3" }), og = atoms(m, { chain: "A", resi: 280, atom: "OG" })[0], cen = centroid(lig);
     let best = null;
     for (const l of lig) if (l.elem === "N" || l.elem === "O") { const d = dist(og, l); if (!best || d < best.d) best = { d, l }; }
@@ -1840,22 +2029,65 @@ async function scene(name, sid) {
       dash(og, best.l, "#FFE6A8");
       label("Ser280", offsetLabelPos(og, best.l, cen, 2.2), { fontSize: 12 });
     }
-    if (lastScene !== "ser") Rig.flyTo({ model: m, resn: "IV3" }, 920, 0.72, SER_INFO && SER_INFO.quat);
+    preset = { cacheKey: "ser", m, atomSel: { resn: "IV3" }, zoom: 0.72, rot: SER_INFO && SER_INFO.quat };
     idle = "sway";
   }
 
-  if (swap) fadeIn();
+  // Compute exact target view in pure JS (0.03ms, 0 renders!) and commit ONCE via V.render()!
+  const targetView = preset ? Rig.computeTarget(preset.cacheKey, preset.m, preset.atomSel, preset.zoom, preset.rot) : null;
+  if (isInSlideToggle && lastScene === name && (name === "dimer" || name === "pocket")) {
+    V.render();
+  } else if (prevView && targetView) {
+    // Seamless 05 ↔ 06 in-place camera zoom on the exact same right stage!
+    setViewSilent(prevView);
+    V.setSlab(-120, 120);
+    V.render();
+    viewerEl.classList.remove("fade");
+    setGlow(glowRgb, showGlow, curRect);
+    Rig.held = false;
+    Rig.idleKind = idle;
+    Rig.flyTo(targetView, 560, preset, prevView);
+    lastScene = name;
+    return;
+  } else if (targetView) {
+    Rig.snapSilent(targetView, preset);
+    V.render();
+  } else {
+    V.render();
+  }
+
+  // Reveal cleanly on GPU (ZERO WebGL draws during the 240ms fade-in!)
+  if (needsViewerDip) {
+    requestAnimationFrame(() => viewerEl.classList.remove("fade"));
+  } else {
+    viewerEl.classList.remove("fade");
+  }
+  if (!sameBox) {
+    requestAnimationFrame(() => {
+      if (tok !== sceneToken) return;
+      setStageVisible(true, Boolean(curRect && curRect.framed));
+      setGlow(glowRgb, showGlow, curRect);
+    });
+  } else {
+    setGlow(glowRgb, showGlow, curRect);
+  }
+
   Rig.held = false;
-  Rig.setIdle(idle);
+  // Delay idle spin/sway until CSS fade-in completes so transitions stay 100% locked at 60-120fps!
+  Rig.scheduleIdle(idle, (sameBox && isInSlideToggle) ? 0 : (REDUCED ? 0 : 280));
   lastScene = name;
-  V.render();
 }
 
-/* controls */
-const rescene = () => scene(slides[cur].dataset.scene, slides[cur].id);
+/* Controls */
 function toggle(id, key, extra) {
   const b = $(id);
-  b.onclick = () => { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); if (extra) extra(state[key]); rescene(); };
+  b.onclick = () => {
+    state[key] = !state[key];
+    b.setAttribute("aria-pressed", state[key]);
+    if (extra) extra(state[key]);
+    if (key === "spin") { Rig.scheduleIdle(state.spin ? "spin" : "sway", 0); return; }
+    scene(slides[cur].dataset.scene, slides[cur].id, true);
+  };
 }
 toggle("#t-a10", "a10");
 toggle("#t-drug", "drug");
@@ -1863,10 +2095,21 @@ toggle("#t-his", "his", on => { $("#leg-his").hidden = !on; });
 toggle("#t-spin", "spin");
 toggle("#t-cont", "cont");
 toggle("#t-surf", "surf");
-$$("#pick button").forEach(b => b.onclick = () => { state.drugSel = b.dataset.drug; $$("#pick button").forEach(x => x.setAttribute("aria-pressed", x === b)); rescene(); });
-$$("#sw4 button").forEach(b => b.onclick = () => { state.four = b.dataset.pdb; $$("#sw4 button").forEach(x => x.setAttribute("aria-pressed", x === b)); rescene(); });
 
-/* ───────────────────────── S280F chart ───────────────────────── */
+$$("#pick button").forEach(b => b.onclick = () => {
+  if (state.drugSel === b.dataset.drug) return;
+  state.drugSel = b.dataset.drug;
+  $$("#pick button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  scene(slides[cur].dataset.scene, slides[cur].id, false);
+});
+$$("#sw4 button").forEach(b => b.onclick = () => {
+  if (state.four === b.dataset.pdb) return;
+  state.four = b.dataset.pdb;
+  $$("#sw4 button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  scene(slides[cur].dataset.scene, slides[cur].id, false);
+});
+
+/* ───────────────────────── S280F chart (single clean rAF loop) ───────── */
 const SVGNS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const ctip = $("#ctip");
@@ -1881,9 +2124,9 @@ function tipShow(e, head, body) {
 const tipHide = () => ctip.style.opacity = 0;
 
 function drawS280(animate) {
+  if (s280Raf) { cancelAnimationFrame(s280Raf); s280Raf = 0; }
   const svg = $("#chartS280"); svg.replaceChildren();
-  const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink").trim() || "#101218",
-        dim = css.getPropertyValue("--dim").trim(), hair = css.getPropertyValue("--hair").trim();
+  const ink = "#101218", dim = "#5B5F6B", hair = "#DBD9D2";
   const data = [["Ivosidenib", 12.4, 81.1, "loss of inhibition"], ["Olutasidenib", 9.1, 4.9, "activity retained"]];
   const x0 = 54, y0 = 220, h = 165, gw = 250, bw = 72, gap = 6;
   const y = v => y0 - v / 100 * h;
@@ -1891,23 +2134,17 @@ function drawS280(animate) {
     el("line", { x1: x0, x2: 580, y1: y(t), y2: y(t), stroke: t === 0 ? ink : hair, "stroke-width": t === 0 ? 1.2 : .7, "stroke-dasharray": t > 0 ? "3 3" : "" }, svg);
     el("text", { x: x0 - 10, y: y(t) + 4, "text-anchor": "end", "font-size": 13.5, fill: dim }, svg).textContent = t + "%";
   }
+  const bars = [];
   data.forEach(([name, a, b, note], gi) => {
     const gx = x0 + 44 + gi * gw;
     [[a, "#4E80FF", "R132H"], [b, "#E0483E", "R132H + S280F"]].forEach(([v, c, lab], j) => {
       const bx = gx + j * (bw + gap), r = el("path", { fill: c }, svg);
       const draw = vv => { const top = y(vv), rr = Math.min(4, y0 - top); r.setAttribute("d", `M${bx},${y0} V${top + rr} Q${bx},${top} ${bx + rr},${top} H${bx + bw - rr} Q${bx + bw},${top} ${bx + bw},${top + rr} V${y0} Z`); };
-      draw(animate ? 0 : v);
-      const cap = el("text", { x: bx + bw / 2, y: y(v) - 9, "text-anchor": "middle", "font-size": 18, "font-weight": 500, fill: ink, opacity: animate ? 0 : 1 }, svg);
+      draw(animate && !REDUCED ? 0 : v);
+      const cap = el("text", { x: bx + bw / 2, y: y(v) - 9, "text-anchor": "middle", "font-size": 18, "font-weight": 500, fill: ink, opacity: animate && !REDUCED ? 0 : 1 }, svg);
       cap.textContent = v.toFixed(1) + "%";
-      if (animate) {
-        const t0 = performance.now() + 260 + gi * 100 + j * 80;
-        const step = t => {
-          const k = Math.max(0, Math.min(1, (t - t0) / 760)), e2 = 1 - Math.pow(1 - k, 3);
-          draw(v * e2); cap.setAttribute("y", y(v * e2) - 9); cap.setAttribute("opacity", k);
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }
+      bars.push({ v, draw, cap, delay: 220 + gi * 90 + j * 70 });
+
       const hit = el("rect", { x: bx - 4, y: y0 - h - 12, width: bw + 8, height: h + 16, fill: "transparent", tabindex: 0 }, svg);
       const on = e2 => { r.setAttribute("opacity", .84); const rr = hit.getBoundingClientRect(); tipShow(e2.clientX ? e2 : { clientX: rr.right, clientY: rr.top + 30 }, v.toFixed(1) + "% D-2-HG left", `${name} · ${lab}`); };
       const off = () => { r.setAttribute("opacity", 1); tipHide(); };
@@ -1921,9 +2158,52 @@ function drawS280(animate) {
     el("rect", { x: i * 108, y: 0, width: 12, height: 12, rx: 3, fill: c }, lg);
     el("text", { x: i * 108 + 18, y: 10.5, "font-size": 13.5, fill: dim }, lg).textContent = t;
   });
+  if (animate && !REDUCED) {
+    const startT = performance.now();
+    const step = now => {
+      let pending = false;
+      for (const b of bars) {
+        const k = Math.max(0, Math.min(1, (now - startT - b.delay) / 620));
+        if (k < 1) pending = true;
+        const e2 = 1 - Math.pow(1 - k, 3);
+        b.draw(b.v * e2);
+        b.cap.setAttribute("y", y(b.v * e2) - 9);
+        b.cap.setAttribute("opacity", k);
+      }
+      s280Raf = pending ? requestAnimationFrame(step) : 0;
+    };
+    s280Raf = requestAnimationFrame(step);
+  }
 }
 
-/* ───────────────────────── boot & idle pre-bake pipeline ───────────────────────── */
+/* ───────────────────────── Smart Zero-Stutter Pre-Bake Pipeline ──────── */
+/* Phase 1: Prefetch raw PDB text off-main-thread immediately after boot.
+   Phase 2: Compile WebGL geometry ONLY while parked on non-3D slides (where
+   #stage is hidden and Rig is stopped), so live 3D spins & transitions NEVER stutter! */
+const BAKE_QUEUE = ["6vei_dimer", "6vei_cut", "8t7o_cut", "6u4j_cut", "8t7o_ser", "3mar_full", "8t7o_full", "6u4j_full"];
+let bakeTimer = 0;
+
+function scheduleIdlePrebake(delayMs = 460) {
+  if (CAP_MODE || !BAKE_QUEUE.length) return;
+  clearTimeout(bakeTimer);
+  bakeTimer = setTimeout(runNextBake, delayMs);
+}
+
+async function runNextBake() {
+  bakeTimer = 0;
+  // Never compile while on a 3D slide, during a transition, or right after navigation!
+  if (cur < 0 || slides[cur].dataset.scene || stageVisible || (performance.now() - lastNavTime < 420)) return;
+  if (!window.$3Dmol || !V) { scheduleIdlePrebake(500); return; }
+  while (BAKE_QUEUE.length && VARIANTS[BAKE_QUEUE[0]]) BAKE_QUEUE.shift();
+  const k = BAKE_QUEUE.shift();
+  if (!k) return;
+  try { await ensureVariant(k, true); } catch (e) {}
+  if (BAKE_QUEUE.length && cur >= 0 && !slides[cur].dataset.scene && !stageVisible) {
+    bakeTimer = setTimeout(runNextBake, 140);
+  }
+}
+
+/* ───────────────────────── boot ──────────────────────────────────────── */
 function start() {
   if (CAP_MODE) {
     instant = true;
@@ -1934,23 +2214,22 @@ function start() {
   const m = /slide-(\d+)/.exec(location.hash || "");
   show(m ? +m[1] - 1 : 0);
 
-  // Silently pre-bake all remaining 3D variants during idle slices so every slide/drug swap is <1ms!
-  const idle = cb => window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 3500 }) : setTimeout(cb, 450);
-  const queue = ["6vei_dimer", "6vei_cut", "8t7o_cut", "6u4j_cut", "8t7o_ser", "3mar_full", "8t7o_full", "6u4j_full"];
-  const next = () => {
-    const k = queue.shift();
-    if (!k) return;
-    idle(() => {
-      if (!window.$3Dmol || !V) { queue.unshift(k); setTimeout(next, 500); return; }
-      ensureVariant(k).catch(() => {}).finally(() => setTimeout(next, 320));
-    });
-  };
-  setTimeout(next, 1000);
+  // Off-main-thread network prefetch of the remaining lightweight PDBs (~225 KB each)
+  setTimeout(() => {
+    ["8t7o", "6u4j", "3mar"].forEach(p => loadRaw(p, true).catch(() => {}));
+  }, 550);
 }
-document.addEventListener("visibilitychange", () => { if (!V) return; if (document.hidden) { if (Rig.mode === "idle") Rig.stop(); } else Rig.beginIdle(); });
-window.addEventListener("hashchange", () => { const m = /slide-(\d+)/.exec(location.hash || ""); if (m) show(+m[1] - 1); });
+
+document.addEventListener("visibilitychange", () => {
+  if (!V) return;
+  if (document.hidden) { if (Rig.mode === "idle") Rig.stop(); }
+  else if (stageVisible) Rig.beginIdle();
+});
+window.addEventListener("hashchange", () => {
+  const m = /slide-(\d+)/.exec(location.hash || "");
+  if (m) show(+m[1] - 1);
+});
 start();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeWordmark(cur === 0));
 })();
 </script>
 </body>
