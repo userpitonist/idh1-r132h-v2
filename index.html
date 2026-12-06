@@ -71,8 +71,7 @@ img{max-width:100%}
 
 html, body { height: 100%; }
 body {
-  background: radial-gradient(ellipse 80% 70% at 62% 42%, #0F1320 0%, #07090E 72%);
-  background-color: var(--dark);
+  background: var(--dark);
   color: var(--ink);
   font-family: var(--display);
   font-size: var(--t-m);
@@ -1317,7 +1316,7 @@ let s280Raf = 0;
 
 /* ───────────────────────── stage geometry (snapped while hidden!) ─────── */
 const RECT = {
-  "s-cover":   [0, .28, .56, .72],
+  "s-cover":   [0, .28, .49, .72],
   "s-dimer":   [.36, 0, .64, 1],
   "s-pocket":  [.36, 0, .64, 1],
   "s-poses":   [0, 0, .60, 1],
@@ -2080,7 +2079,7 @@ async function scene(name, sid, isInSlideToggle = false) {
 
   if (name === "cover" || name === "summary") {
     glowRgb = GLOW.vor; showGlow = true;
-    preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.12 : 0.94, rot: null };
+    preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.04 : 0.94, rot: null };
     idle = "spin";
 
   } else if (name === "dimer") {
