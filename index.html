@@ -7,7 +7,7 @@
 <title>IDH1 R132H — Literature Review &amp; Project Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script id="lib3d" defer src="3Dmol-min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -15,51 +15,55 @@ body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
 
-/* Tactile Editorial Museum System
-   Warm archival cotton paper + subtle elevated vellum surfaces + precision 5px corners,
-   paired with matte studio carbon for live 3D specimens and GPU-only micro-choreography. */
+/* Tactile Exhibition Editorial System
+   Warm archival cotton paper + subtly elevated vellum plates on light slides;
+   rich studio-lit charcoal on 3D dark slides; optical Newsreader serif reserved
+   strictly for monumental statements & years (never gimmicky mixed-headline italics). */
 :root {
   --u: min(1vw, calc(100vh * 0.017778));
-  --light: #F4F1E8;
-  --vellum: #FCFBF7;
-  --dark: #0D0E11;
-  --panel-d: #15171C;
+  --light: #F4F0E6;
+  --vellum: #FDFCF9;
+  --dark: #0A0B0E;
+  --panel-d: #12141A;
 
-  --ink-l: #131312;
-  --dim-l: #575650;
-  --hair-l: rgba(19, 19, 18, 0.12);
-  --hair-l-strong: rgba(19, 19, 18, 0.28);
+  --ink-l: #141412;
+  --dim-l: #5B5952;
+  --hair-l: rgba(20, 20, 18, 0.11);
+  --hair-l-strong: rgba(20, 20, 18, 0.26);
 
-  --ink-d: #F4F2EC;
-  --dim-d: #9D9C95;
-  --hair-d: rgba(244, 242, 236, 0.14);
-  --hair-d-strong: rgba(244, 242, 236, 0.34);
+  --ink-d: #F5F2EB;
+  --dim-d: #9D9B93;
+  --hair-d: rgba(245, 242, 235, 0.13);
+  --hair-d-strong: rgba(245, 242, 235, 0.32);
 
-  /* Functional molecular & clarity accents */
-  --a10: #D9AA4E;
-  --vor: #19A89D;
+  /* Functional molecular & editorial accents */
+  --a10: #DBAD52;
+  --vor: #17A89D;
   --ivo: #3B73E8;
   --olu: #E16127;
   --warn: #CC3C2E;
-  --his: #DD5C88;
+  --his: #DE5C88;
 
   --display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --editorial: "Newsreader", Georgia, "Times New Roman", serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, Menlo, monospace;
 
   --ease: cubic-bezier(.22, 1, .36, 1);
   --out: cubic-bezier(.16, 1, .3, 1);
-  --r: 5px;
+  --r: 6px;
+  --elev: 0 1px 2px rgba(20, 20, 18, 0.04), 0 10px 26px -18px rgba(20, 20, 18, 0.16);
+  --elev-h: 0 2px 6px rgba(20, 20, 18, 0.06), 0 16px 32px -18px rgba(20, 20, 18, 0.24);
 
   --gx: max(22px, env(safe-area-inset-left, 0px));
   --gr: max(22px, env(safe-area-inset-right, 0px));
   --side: max(0px, calc(var(--u) * 3.2 - 22px));
 
-  /* Projector-calibrated type scale */
+  /* Projector-calibrated typography scale */
   --t-xs: max(12.5px, calc(var(--u) * 1.00));
   --t-s:  max(15px,   calc(var(--u) * 1.28));
   --t-m:  max(17.5px, calc(var(--u) * 1.56));
   --t-l:  calc(var(--u) * 2.24);
-  --t-xl: calc(var(--u) * 3.42);
+  --t-xl: calc(var(--u) * 3.44);
 
   --bg: var(--dark);
   --ink: var(--ink-d);
@@ -88,17 +92,17 @@ body.tone-light {
   color-scheme: light;
 }
 
-/* Warm archival paper surface */
+/* Warm museum cotton-paper plane (GPU opacity swap) */
 #bg-light {
   position: fixed; inset: 0; z-index: 0;
-  background: var(--light);
+  background: linear-gradient(180deg, #F8F5EC 0%, #EFEAE0 100%);
   opacity: 0; pointer-events: none;
   transition: opacity .28s var(--ease);
   will-change: opacity;
 }
 body.tone-light #bg-light { opacity: 1; }
 
-/* ── top navigation with smooth gliding progress bar ── */
+/* ── top navigation ── */
 #nav {
   position: fixed; left: 0; right: 0;
   top: calc(env(safe-area-inset-top, 0px) + var(--u) * .72);
@@ -112,9 +116,8 @@ body.tone-light #bg-light { opacity: 1; }
   all: unset; cursor: pointer;
   font: 400 var(--t-s)/1 var(--display); color: var(--dim);
   padding: 5px 0; transition: color .18s; white-space: nowrap;
-  position: relative;
 }
-#nav button .k { font: 400 var(--t-xs)/1 var(--mono); opacity: .55; margin-right: 7px; }
+#nav button .k { font: 400 var(--t-xs)/1 var(--mono); opacity: .50; margin-right: 7px; }
 #nav button:hover, #nav button.on { color: var(--ink); }
 #nav button.on { font-weight: 500; }
 #nav button.brand { font-weight: 500; letter-spacing: -.015em; color: var(--ink); transition: opacity .22s; }
@@ -139,17 +142,17 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
   pointer-events: none;
   padding-left: calc(var(--gx) + var(--side));
   padding-right: calc(var(--gr) + var(--side));
-  font: 400 max(12px, calc(var(--u) * 0.94))/1.3 var(--display);
+  font: 400 max(12px, calc(var(--u) * 0.92))/1.3 var(--display);
   color: var(--dim);
 }
-#src { min-width: 0; max-width: 96ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#src { min-width: 0; max-width: 96ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .88; }
 .foot-r { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.0); pointer-events: auto; flex: none; }
-#hint { font-family: var(--mono); font-size: max(11.5px, calc(var(--u) * 0.90)); opacity: .76; pointer-events: none; }
+#hint { font-family: var(--mono); font-size: max(11px, calc(var(--u) * 0.86)); opacity: .48; pointer-events: none; }
 #count {
   all: unset; cursor: pointer;
-  font-family: var(--mono); font-size: max(12.5px, calc(var(--u) * 0.98)); white-space: nowrap;
+  font-family: var(--mono); font-size: max(12.5px, calc(var(--u) * 0.96)); white-space: nowrap;
   padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r);
-  transition: color .16s, border-color .16s, background-color .16s;
+  transition: color .16s, border-color .16s;
 }
 #count:hover { color: var(--ink); border-color: var(--hair-strong); }
 #count:focus-visible { outline: 1px solid var(--ink); }
@@ -159,7 +162,7 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
   position: fixed; z-index: 5;
   left: 0; top: 0; width: 100vw; height: 100vh;
   overflow: hidden;
-  background: #0D0E11;
+  background: #0A0B0E;
   opacity: 0; pointer-events: none;
   transition: opacity .24s var(--ease);
   will-change: opacity;
@@ -168,13 +171,13 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
 #stage.on { opacity: 1; pointer-events: auto; }
 #stage.framed-stage { border-radius: var(--r); }
 
-/* Precision chamfered museum specimen frame on light slides */
+/* Museum vitrine frame for light-slide 3D specimens */
 #stage-frame {
   position: fixed; z-index: 7; left: 0; top: 0;
   width: 0; height: 0;
   border-radius: var(--r);
-  border: 1px solid rgba(19, 19, 18, 0.22);
-  box-shadow: 0 14px 30px -18px rgba(19, 19, 18, 0.28);
+  border: 1px solid rgba(20, 20, 18, 0.18);
+  box-shadow: 0 18px 36px -20px rgba(20, 20, 18, 0.34);
   pointer-events: none; opacity: 0;
   transition: opacity .24s var(--ease);
   will-change: opacity;
@@ -199,7 +202,7 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
   font: 400 var(--t-s)/1.3 var(--mono); color: var(--dim-d); pointer-events: none;
 }
 
-/* Tactile instrument-grade 3D specimen bar */
+/* Whisper-quiet 3D specimen controls (zero clutter; brighten cleanly on hover) */
 #stage-bar {
   position: fixed; z-index: 25; left: 0; top: 0;
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
@@ -207,44 +210,39 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
   transition: opacity .22s var(--ease);
   will-change: opacity;
 }
-#stage-bar.on { opacity: 1; pointer-events: auto; }
+#stage-bar.on { opacity: .68; pointer-events: auto; }
+#stage-bar.on:hover { opacity: 1; }
+body.is-cover #stage-bar.on { opacity: .36; }
+body.is-cover #stage-bar.on:hover { opacity: 1; }
 #stage-bar .tag {
-  font: 500 12px/1 var(--mono); color: #F4F2EC; letter-spacing: .01em;
-  background: rgba(13, 14, 17, 0.90);
-  border: 1px solid rgba(244, 242, 236, 0.20);
+  font: 500 12px/1 var(--mono); color: #F5F2EB; letter-spacing: .01em;
+  background: rgba(10, 11, 14, 0.88);
+  border: 1px solid rgba(245, 242, 235, 0.18);
   border-radius: var(--r);
   padding: 6px 10px; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 7px;
 }
-#stage-bar .drag-hint {
-  font: 400 11.5px/1 var(--mono); color: rgba(244, 242, 236, 0.68);
-  background: rgba(13, 14, 17, 0.78);
-  border-radius: var(--r);
-  padding: 6px 9px; transition: opacity .35s;
-}
-#stage-bar .drag-hint.gone { opacity: 0; pointer-events: none; }
 #stage-bar button {
   all: unset; cursor: pointer;
-  font: 400 12px/1 var(--mono); color: #F4F2EC;
-  background: rgba(13, 14, 17, 0.90);
-  border: 1px solid rgba(244, 242, 236, 0.22);
+  font: 400 12px/1 var(--mono); color: #F5F2EB;
+  background: rgba(10, 11, 14, 0.86);
+  border: 1px solid rgba(245, 242, 235, 0.20);
   border-radius: var(--r);
   padding: 6px 10px;
   transition: background-color .15s, border-color .15s, color .15s, transform .12s;
 }
-#stage-bar button:hover { border-color: #F4F2EC; }
+#stage-bar button:hover { border-color: #F5F2EB; }
 #stage-bar button:active { transform: scale(.97); }
-#stage-bar button[aria-pressed="true"] { background: #F4F2EC; color: #0D0E11; border-color: #F4F2EC; }
+#stage-bar button[aria-pressed="true"] { background: #F5F2EB; color: #0A0B0E; border-color: #F5F2EB; }
 
-/* Soft studio reading scrims */
+/* Soft matte reading scrims on dark 3D slides */
 .slide[data-scrim]::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
 }
 .slide[data-scrim="left"]::before {
-  background: linear-gradient(90deg, rgba(13,14,17,.95) 0%, rgba(13,14,17,.82) 29%, rgba(13,14,17,0) 49%);
+  background: linear-gradient(90deg, rgba(10,11,14,.95) 0%, rgba(10,11,14,.82) 29%, rgba(10,11,14,0) 49%);
 }
 .slide[data-scrim="right"]::before {
-  background: linear-gradient(270deg, rgba(13,14,17,.95) 0%, rgba(13,14,17,.82) 31%, rgba(13,14,17,0) 51%);
+  background: linear-gradient(270deg, rgba(10,11,14,.95) 0%, rgba(10,11,14,.82) 31%, rgba(10,11,14,0) 51%);
 }
 
 /* ── GPU-composited slide transitions & choreographed stagger entrances ── */
@@ -267,7 +265,6 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
 .slide.on .i { pointer-events: auto; }
 .slide > * { min-width: 0; }
 
-/* Choreographed element entrances (100% GPU opacity + translate3d) */
 .st {
   opacity: 0;
   transform: translate3d(0, 12px, 0);
@@ -281,27 +278,12 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
 .slide.on .st.d4 { transition-delay: .23s; }
 .slide.on .st.d5 { transition-delay: .29s; }
 
-/* Animated hairline draw-in */
 .draw-line {
   height: 1px; background: var(--hair-strong);
   transform-origin: 0 50%; transform: scaleX(0);
   transition: transform .55s var(--out) .08s;
 }
 .slide.on .draw-line { transform: scaleX(1); }
-
-/* Quiet live pulse dot for live 3D indicator */
-@keyframes livePulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.65); opacity: 0.3; }
-}
-.live-dot {
-  position: relative; display: inline-block; width: 7px; height: 7px;
-  border-radius: 50%; background: var(--vor); flex: none;
-}
-.live-dot::after {
-  content: ""; position: absolute; inset: -3px; border-radius: 50%;
-  border: 1px solid var(--vor); animation: livePulse 2.4s ease-in-out infinite;
-}
 
 .grid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: calc(var(--u) * 1.8); height: 100%; }
 .col { display: grid; align-content: start; gap: calc(var(--u) * 1.15); }
@@ -311,22 +293,20 @@ body.is-cover #nav button.brand { opacity: 0; pointer-events: none; }
 
 h1, h2, h3, p { margin: 0; }
 .ttl { font: 500 var(--t-xl)/1.08 var(--display); letter-spacing: -0.034em; text-wrap: balance; max-width: 25ch; }
-.ttl.sm { font-size: calc(var(--u) * 2.72); line-height: 1.12; letter-spacing: -0.030em; }
+.ttl.sm { font-size: calc(var(--u) * 2.74); line-height: 1.12; letter-spacing: -0.030em; }
 .sub { font: 400 var(--t-m)/1.44 var(--display); color: var(--dim); max-width: 44ch; text-wrap: pretty; }
 
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 9px;
   font: 500 var(--t-xs)/1 var(--mono); color: var(--dim);
-  letter-spacing: .08em; text-transform: uppercase;
+  letter-spacing: .09em; text-transform: uppercase;
 }
 .lbl { font: 500 var(--t-xs)/1 var(--mono); color: var(--dim); letter-spacing: .07em; text-transform: uppercase; }
 
-/* Precision 8px chamfered molecular swatch */
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 9px; flex: none; vertical-align: middle; }
 .legend { display: grid; gap: calc(var(--u) * .56); font-size: var(--t-s); color: var(--ink); }
 .legend span { display: flex; align-items: center; }
 
-/* Tactile hardware toggles (Slides 05 & 06) */
+/* Tactile toggles (Slides 05 & 06) */
 .ctrls { display: flex; flex-wrap: wrap; gap: 8px; }
 .tg {
   all: unset; cursor: pointer;
@@ -342,7 +322,7 @@ h1, h2, h3, p { margin: 0; }
 .tg[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); font-weight: 500; }
 .tg:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
-/* Precision sliding-underline tabs (Slides 03, 07, 13, B2) */
+/* Sliding-underline tabs (Slides 03, 07, 13, B2) */
 .seg {
   position: relative;
   display: inline-flex; align-items: baseline; gap: calc(var(--u) * 1.4);
@@ -366,33 +346,39 @@ h1, h2, h3, p { margin: 0; }
   will-change: transform, width;
 }
 
-/* ── Slide 01 Cover ── */
+/* ── Slide 01 Cover (Museum Exhibition Poster) ── */
 #s-cover .cover-wrap { display: grid; grid-template-rows: auto 1fr; height: 100%; }
 #s-cover .cover-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
   padding-bottom: calc(var(--u) * .95);
 }
 #s-cover .cover-hero {
-  font: 500 clamp(54px, calc(var(--u) * 9.4), 152px)/0.90 var(--display);
+  font: 500 clamp(54px, calc(var(--u) * 9.5), 156px)/0.89 var(--display);
   letter-spacing: -0.052em;
   color: var(--ink-d);
   white-space: nowrap; user-select: none;
 }
 #s-cover .cover-edition {
-  display: inline-flex; align-items: center; gap: 9px;
   font: 400 var(--t-xs)/1.3 var(--mono);
-  color: var(--dim-d); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim-d); letter-spacing: .07em; text-transform: uppercase;
   white-space: nowrap;
 }
 #s-cover .cover-body { min-height: 0; }
 #s-cover .meta {
   grid-column: 4 / span 3; align-self: end;
-  display: grid; gap: calc(var(--u) * 1.3);
-  padding-bottom: calc(var(--u) * .8);
+  display: grid; gap: calc(var(--u) * 1.35);
+  padding-bottom: calc(var(--u) * .9);
 }
-#s-cover .meta .ttl { font: 400 calc(var(--u) * 2.26)/1.24 var(--display); max-width: 28ch; letter-spacing: -0.028em; color: var(--ink-d); }
+#s-cover .meta .ttl {
+  font: 400 calc(var(--u) * 2.58)/1.22 var(--editorial);
+  max-width: 26ch; letter-spacing: -0.015em; color: var(--ink-d);
+}
+#s-cover .cover-key {
+  display: flex; align-items: center; gap: 18px;
+  font: 400 12.5px/1 var(--mono); color: var(--dim-d);
+}
 #s-cover .who {
-  border-top: 1px solid var(--hair-d);
+  border-top: 1px solid rgba(219, 173, 82, 0.38);
   padding-top: calc(var(--u) * .95);
   font: 400 var(--t-s)/1.6 var(--mono); color: var(--dim-d);
 }
@@ -412,55 +398,59 @@ h1, h2, h3, p { margin: 0; }
 
 .toc .r {
   all: unset; cursor: pointer;
-  display: grid; grid-template-columns: calc(var(--u) * 5.2) minmax(0, 5.2fr) minmax(0, 5.8fr);
-  align-items: baseline; column-gap: calc(var(--u) * 1.6);
+  display: grid; grid-template-columns: calc(var(--u) * 5.0) minmax(0, 5.0fr) minmax(0, 5.6fr) 26px;
+  align-items: baseline; column-gap: calc(var(--u) * 1.4);
   border-top: 1px solid var(--hair);
-  padding: calc(var(--u) * 1.05) calc(var(--u) * .5) calc(var(--u) * 1.15);
+  padding: calc(var(--u) * 1.02) calc(var(--u) * .6) calc(var(--u) * 1.12);
   transition: transform .22s var(--out), background-color .18s;
 }
 .toc .r:last-child { border-bottom: 1px solid var(--hair); }
 .toc .r .n { font: 500 var(--t-s)/1 var(--mono); color: var(--dim); transition: color .18s; }
-.toc .r .t { font: 400 calc(var(--u) * 3.85)/1 var(--display); letter-spacing: -0.04em; }
+.toc .r .t { font: 400 calc(var(--u) * 3.75)/1 var(--display); letter-spacing: -0.04em; }
 .toc .r .s { font-size: var(--t-m); color: var(--dim); }
-.toc .r:hover { transform: translateX(calc(var(--u) * .65)); background: rgba(19, 19, 18, 0.03); }
+.toc .r .go { font: 400 16px/1 var(--mono); color: var(--dim); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .22s var(--out); text-align: right; }
+.toc .r:hover { transform: translateX(calc(var(--u) * .5)); background: rgba(20, 20, 18, 0.032); }
 .toc .r:hover .n { color: var(--ink-l); }
+.toc .r:hover .go { opacity: 1; transform: translateX(0); color: var(--ink-l); }
 .toc .r:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
 /* ── Slide 03 Living Biochemical Cascade + 3D Metabolite Vitrine ── */
 .metab-foot {
   background: var(--vellum); border: 1px solid var(--hair-l);
   border-left: 3px solid var(--warn); border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * .78) calc(var(--u) * 1.05);
-  display: grid; gap: 4px;
+  display: grid; gap: 3px;
   transition: border-color .22s;
 }
 .metab-foot.is-akg { border-left-color: var(--vor); }
 .metab-foot .mf-h { font: 600 var(--t-s)/1.22 var(--display); color: var(--ink-l); }
-.metab-foot .mf-p { font: 400 max(14px, calc(var(--u) * 1.15))/1.38 var(--display); color: var(--dim-l); }
+.metab-foot .mf-p { font: 400 max(14px, calc(var(--u) * 1.14))/1.36 var(--display); color: var(--dim-l); }
 
 .cascade { display: grid; align-content: center; gap: 0; height: 100%; }
 .cas-step {
   background: var(--vellum); border: 1px solid var(--hair-l); border-radius: var(--r);
-  padding: calc(var(--u) * .92) calc(var(--u) * 1.15);
-  display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: baseline;
-  transition: border-color .24s, opacity .24s, transform .22s var(--out);
+  box-shadow: var(--elev);
+  padding: calc(var(--u) * .90) calc(var(--u) * 1.15);
+  display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: baseline;
+  transition: border-color .22s, opacity .24s, transform .22s var(--out), box-shadow .22s;
 }
-.cas-step:hover { border-color: var(--hair-l-strong); transform: translateX(3px); }
+.cas-step:hover { border-color: var(--hair-l-strong); transform: translateX(3px); box-shadow: var(--elev-h); }
 .cas-step .cn { font: 500 12.5px/1 var(--mono); color: var(--dim-l); }
-.cas-step .ct { font: 500 max(16.5px, calc(var(--u) * 1.56))/1.24 var(--display); color: var(--ink-l); }
-.cas-step .cs { font: 400 max(13.5px, calc(var(--u) * 1.14))/1.34 var(--display); color: var(--dim-l); margin-top: 3px; }
+.cas-step .ct { font: 500 max(16.5px, calc(var(--u) * 1.54))/1.24 var(--display); color: var(--ink-l); }
+.cas-step .cs { font: 400 max(13.5px, calc(var(--u) * 1.13))/1.34 var(--display); color: var(--dim-l); margin-top: 3px; }
 .cas-step.hl { border-left: 3px solid var(--warn); }
 .cascade.is-akg .cas-step.hl { border-left-color: var(--vor); }
-.cascade.is-akg .cas-step.mut-only { opacity: .44; }
+.cascade.is-akg .cas-step.mut-only { opacity: .40; }
 .cas-arrow {
-  display: flex; align-items: center; padding-left: 26px; height: calc(var(--u) * 1.55);
+  display: flex; align-items: center; padding-left: 25px; height: calc(var(--u) * 1.5);
   color: var(--dim-l); font: 400 13px/1 var(--mono);
 }
 
-/* ── Slide 04 Animated Clinical Timeline (Vellum Plates on Connected Track) ── */
-.tline-wrap { position: relative; display: grid; gap: calc(var(--u) * 1.2); }
+/* ── Slide 04 Animated Clinical Timeline (Optical Editorial Years + Vellum Plates) ── */
+.tline-wrap { position: relative; display: grid; gap: calc(var(--u) * 1.15); }
 .tline-rail {
-  height: 2px; background: var(--hair-l-strong);
+  height: 1.5px; background: var(--hair-l-strong);
   transform-origin: 0 50%; transform: scaleX(0);
   transition: transform .65s var(--out) .10s;
 }
@@ -468,16 +458,28 @@ h1, h2, h3, p { margin: 0; }
 .tline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: calc(var(--u) * 1.35); }
 .tline .e {
   background: var(--vellum); border: 1px solid var(--hair-l); border-radius: var(--r);
-  padding: calc(var(--u) * 1.3) calc(var(--u) * 1.35) calc(var(--u) * 1.45);
-  display: grid; align-content: start; gap: calc(var(--u) * .78);
-  transition: transform .22s var(--out), border-color .2s;
+  box-shadow: var(--elev);
+  padding: calc(var(--u) * 1.25) calc(var(--u) * 1.35) calc(var(--u) * 1.45);
+  display: grid; align-content: start; gap: calc(var(--u) * .72);
+  transition: transform .22s var(--out), border-color .2s, box-shadow .22s;
 }
-.tline .e:hover { transform: translateY(-3px); border-color: var(--hair-l-strong); }
+.tline .e:hover { transform: translateY(-3px); border-color: var(--hair-l-strong); box-shadow: var(--elev-h); }
 .tline .e.warn { border-top: 2.5px solid var(--warn); }
-.tline .y { font: 300 calc(var(--u) * 4.3)/1 var(--display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; color: var(--ink-l); }
+.tline .e .kicker { font: 500 11.5px/1 var(--mono); color: var(--dim-l); letter-spacing: .07em; text-transform: uppercase; }
+.tline .e.warn .kicker { color: var(--warn); }
+.tline .y { font: 400 calc(var(--u) * 4.4)/1 var(--editorial); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--ink-l); }
 .tline .e.warn .y { color: var(--warn); }
-.tline .h { font: 600 calc(var(--u) * 1.82)/1.18 var(--display); letter-spacing: -0.02em; color: var(--ink-l); }
-.tline .sub { font-size: max(15px, calc(var(--u) * 1.30)); line-height: 1.44; color: var(--dim-l); }
+.tline .h { font: 600 calc(var(--u) * 1.76)/1.2 var(--display); letter-spacing: -0.02em; color: var(--ink-l); }
+.tline .sub { font-size: max(15px, calc(var(--u) * 1.28)); line-height: 1.44; color: var(--dim-l); }
+
+/* ── Slide 06 Allosteric Distance Callout ── */
+.dist-note {
+  border-left: 2px solid var(--a10);
+  padding-left: 14px;
+  display: grid; gap: 3px;
+}
+.dist-note b { font: 500 14px/1.2 var(--mono); color: var(--a10); }
+.dist-note span { font: 400 14px/1.35 var(--display); color: var(--dim-d); }
 
 /* ── Slide 07 Tactile Vellum Specimen Plates + LIVE Animated Lipinski Ruler ── */
 .mols {
@@ -486,14 +488,22 @@ h1, h2, h3, p { margin: 0; }
   height: calc(var(--u) * 28.8);
 }
 .mol {
-  all: unset; cursor: pointer;
+  all: unset; cursor: pointer; position: relative;
   display: grid; grid-template-rows: minmax(0, 1fr) auto;
-  background: var(--vellum); border: 1px solid var(--hair-l); border-radius: var(--r);
+  background: var(--vellum); border: 1px solid var(--hair-l); border-top: 2.5px solid transparent; border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * .95) calc(var(--u) * 1.25) calc(var(--u) * 1.0);
-  transition: transform .22s var(--out), border-color .18s;
+  transition: transform .22s var(--out), border-color .18s, box-shadow .22s;
 }
-.mol:hover { transform: translateY(-3px); border-color: var(--hair-l-strong); }
+.mol:hover { transform: translateY(-3px); border-color: var(--hair-l-strong); border-top-color: var(--accent, var(--ink-l)); box-shadow: var(--elev-h); }
 .mol:focus-visible { outline: 1.5px solid var(--ink-l); outline-offset: 2px; }
+.mol .exp-hint {
+  position: absolute; top: 10px; right: 12px;
+  font: 400 11.5px/1 var(--mono); color: var(--dim-l);
+  opacity: 0; transform: translateY(2px);
+  transition: opacity .18s, transform .18s;
+}
+.mol:hover .exp-hint { opacity: .85; transform: translateY(0); }
 .mol .pic { display: grid; place-items: center; min-height: 0; padding: calc(var(--u) * .25) 0 calc(var(--u) * .55); }
 .mol .pic img { width: calc(var(--w) * var(--u) * 0.045); max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }
 .mol .cap { border-top: 1px solid var(--hair-l); padding-top: calc(var(--u) * .72); display: grid; gap: 4px; }
@@ -502,25 +512,22 @@ h1, h2, h3, p { margin: 0; }
 .mol .mw-txt { font: 500 12.5px/1 var(--mono); color: var(--dim-l); white-space: nowrap; }
 .mol .mt { font-size: max(14px, calc(var(--u) * 1.18)); color: var(--dim-l); }
 
-/* Visual Lipinski & Blood-Brain Barrier Ruler (instant 2-second intuition!) */
+/* Visual Lipinski & Blood-Brain Barrier Ruler */
 .lip-ruler-box {
   background: var(--vellum); border: 1px solid var(--hair-l); border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * .85) calc(var(--u) * 1.3);
-  display: grid; gap: calc(var(--u) * .52);
+  display: grid; gap: calc(var(--u) * .48);
 }
 .lip-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .lip-top .lt-k { font: 500 var(--t-xs)/1 var(--mono); color: var(--ink-l); letter-spacing: .06em; text-transform: uppercase; }
 .lip-top .lt-sub { font: 400 max(13.5px, calc(var(--u) * 1.14))/1.3 var(--display); color: var(--dim-l); }
-.lip-track {
-  position: relative; height: 42px; margin-top: 2px;
-}
+.lip-track { position: relative; height: 42px; margin-top: 2px; }
 .lip-bar {
   position: absolute; left: 0; right: 0; top: 18px; height: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, rgba(25,168,157,0.22) 0%, rgba(25,168,157,0.22) 50%, rgba(19,19,18,0.09) 50%, rgba(19,19,18,0.09) 66.7%, rgba(204,60,46,0.16) 66.7%, rgba(204,60,46,0.16) 100%);
+  background: linear-gradient(90deg, rgba(23,168,157,0.25) 0%, rgba(23,168,157,0.25) 50%, rgba(20,20,18,0.09) 50%, rgba(20,20,18,0.09) 66.7%, rgba(204,60,46,0.18) 66.7%, rgba(204,60,46,0.18) 100%);
 }
-.lip-tick {
-  position: absolute; top: 11px; height: 20px; width: 1.5px; background: var(--hair-l-strong);
-}
+.lip-tick { position: absolute; top: 11px; height: 20px; width: 1.5px; background: var(--hair-l-strong); }
 .lip-tick span {
   position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
   font: 500 11px/1 var(--mono); color: var(--dim-l); white-space: nowrap;
@@ -533,16 +540,9 @@ h1, h2, h3, p { margin: 0; }
   display: flex; flex-direction: column; align-items: center;
   margin-left: -34px; width: 68px;
 }
-.lip-pin .lp-lbl {
-  font: 600 11.5px/1 var(--mono); color: var(--ink-l); white-space: nowrap; margin-bottom: 4px;
-  transition: transform .18s;
-}
-.lip-pin .lp-dot {
-  width: 12px; height: 12px; border-radius: 3px;
-  border: 2px solid var(--vellum);
-  transition: transform .18s;
-}
-.lip-pin.hi .lp-dot { transform: scale(1.38); }
+.lip-pin .lp-lbl { font: 600 11.5px/1 var(--mono); color: var(--ink-l); white-space: nowrap; margin-bottom: 4px; transition: transform .18s; }
+.lip-pin .lp-dot { width: 12px; height: 12px; border-radius: 3px; border: 2px solid var(--vellum); transition: transform .18s; }
+.lip-pin.hi .lp-dot { transform: scale(1.42); }
 .lip-pin.hi .lp-lbl { transform: translateY(-2px); }
 
 /* Slide 07 3D Ligand Mode Panel */
@@ -555,11 +555,12 @@ h1, h2, h3, p { margin: 0; }
   all: unset; cursor: pointer;
   background: var(--vellum); border: 1px solid var(--hair-l);
   border-left: 3px solid transparent; border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * .95) calc(var(--u) * 1.15);
   display: grid; gap: 5px;
-  transition: border-color .16s, transform .18s var(--out);
+  transition: border-color .16s, transform .18s var(--out), box-shadow .18s;
 }
-.lig3d-btn:hover { transform: translateX(3px); border-color: var(--hair-l-strong); }
+.lig3d-btn:hover { transform: translateX(3px); border-color: var(--hair-l-strong); box-shadow: var(--elev-h); }
 .lig3d-btn[aria-pressed="true"] { border-color: var(--hair-l-strong); border-left-color: var(--accent, var(--ink-l)); }
 .lig3d-btn .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .lig3d-btn .nm { font: 600 calc(var(--u) * 1.86)/1.12 var(--display); color: var(--ink-l); display: flex; align-items: center; }
@@ -570,7 +571,7 @@ h1, h2, h3, p { margin: 0; }
 #mol-modal {
   position: fixed; inset: 0; z-index: 60;
   display: grid; place-items: center;
-  background: rgba(13, 14, 17, 0.86); padding: 28px;
+  background: rgba(10, 11, 14, 0.86); padding: 28px;
 }
 #mol-modal .card {
   background: var(--light); color: var(--ink-l);
@@ -586,7 +587,7 @@ h1, h2, h3, p { margin: 0; }
 #mol-modal .stage2d img { width: min(760px, 100%); max-height: min(48vh, 390px); object-fit: contain; }
 #mol-modal .meta { font: 400 16px/1.48 var(--display); color: var(--dim-l); }
 
-/* ── Slide 08 Drug Selector (Tactile Dark Matte Plates) ── */
+/* ── Slide 08 Drug Selector ── */
 .pick { display: grid; gap: calc(var(--u) * .72); }
 .pick button {
   all: unset; cursor: pointer;
@@ -599,7 +600,7 @@ h1, h2, h3, p { margin: 0; }
   transition: color .16s, border-color .16s, background-color .16s, transform .18s var(--out);
 }
 .pick button .thumb {
-  background: #F4F1E8; border-radius: 3px; height: calc(var(--u) * 3.8); width: 100%;
+  background: #F4F0E6; border-radius: 3px; height: calc(var(--u) * 3.8); width: 100%;
   display: grid; place-items: center; padding: 5px;
   opacity: .76; transition: opacity .16s;
 }
@@ -611,7 +612,7 @@ h1, h2, h3, p { margin: 0; }
   color: var(--ink-d);
   border-color: var(--hair-d-strong);
   border-left-color: var(--accent, var(--ink-d));
-  background: rgba(244, 242, 236, 0.07);
+  background: rgba(245, 242, 235, 0.075);
   transform: translateX(4px);
 }
 .pick button[aria-pressed="true"] .nm { color: #FFFFFF; }
@@ -621,18 +622,21 @@ h1, h2, h3, p { margin: 0; }
 /* ── Slide 09 Animated Data Comparison Plate ── */
 .s280-block {
   background: var(--vellum); border: 1px solid var(--hair-l); border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * 1.05) calc(var(--u) * 1.2);
   display: grid; gap: calc(var(--u) * .9);
 }
 .s280-row { display: grid; gap: 7px; }
-.s280-head { display: flex; justify-content: space-between; align-items: baseline; font: 600 var(--t-s)/1.1 var(--display); color: var(--ink-l); }
-.s280-head small { font: 400 13px/1 var(--mono); color: var(--dim-l); }
+.s280-head { display: flex; justify-content: space-between; align-items: baseline; font: 600 var(--t-s)/1.1 var(--display); color: var(--ink-l); gap: 8px; }
+.s280-head .delta { font: 500 12px/1 var(--mono); }
+.s280-head .delta.bad { color: var(--warn); }
+.s280-head .delta.ok { color: #0E7D75; }
 .s280-bars { display: grid; gap: 6px; }
 .s280-track {
   display: grid; grid-template-columns: 112px 1fr 56px; align-items: center; gap: 10px;
   font: 400 13px/1 var(--mono); color: var(--dim-l);
 }
-.s280-rail { height: 11px; background: rgba(19, 19, 18, 0.08); border-radius: 2px; overflow: hidden; }
+.s280-rail { height: 11px; background: rgba(20, 20, 18, 0.08); border-radius: 2px; overflow: hidden; }
 .s280-fill {
   height: 100%; border-radius: 2px;
   transform-origin: 0 50%; transform: scaleX(0);
@@ -642,7 +646,7 @@ h1, h2, h3, p { margin: 0; }
 .slide.on .s280-fill { transform: scaleX(1); }
 .s280-val { text-align: right; font: 600 13.5px/1 var(--mono); color: var(--ink-l); font-variant-numeric: tabular-nums; }
 
-/* ── Slide 10 Structure Switcher (2x2 Tactile Dark Tiles) ── */
+/* ── Slide 10 Structure Switcher ── */
 .sw { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(var(--u) * .78); }
 .sw button {
   all: unset; cursor: pointer;
@@ -652,49 +656,54 @@ h1, h2, h3, p { margin: 0; }
   border: 1px solid var(--hair-d); border-radius: var(--r);
   transition: color .16s, border-color .16s, background-color .16s, transform .16s var(--out);
 }
-.sw button[aria-pressed="true"] { color: #FFFFFF; border-color: var(--hair-d-strong); background: rgba(244, 242, 236, 0.10); }
+.sw button[aria-pressed="true"] { color: #FFFFFF; border-color: var(--hair-d-strong); background: rgba(245, 242, 235, 0.10); }
 .sw button:hover { color: #FFFFFF; border-color: var(--hair-d-strong); transform: translateY(-2px); }
-.sw .id { font: 500 calc(var(--u) * 2.15)/1 var(--mono); letter-spacing: -0.02em; display: flex; align-items: center; color: #F4F2EC; }
+.sw .id { font: 500 calc(var(--u) * 2.15)/1 var(--mono); letter-spacing: -0.02em; display: flex; align-items: center; color: #F5F2EB; }
 .sw .d1 { font-size: max(14.5px, calc(var(--u) * 1.22)); }
 
-/* ── Slide 11 Clear Gap → Question → Prediction Flow ── */
+/* ── Slide 11 Centerpiece Editorial Research Question ── */
 .gap-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 1.3); }
 .gap-item {
-  background: rgba(255,255,255,0.03); border: 1px solid var(--hair-d); border-radius: var(--r);
-  padding: calc(var(--u) * .88) calc(var(--u) * 1.05);
-  display: grid; gap: 6px; align-content: start;
+  background: rgba(255,255,255,0.028); border: 1px solid var(--hair-d); border-radius: var(--r);
+  padding: calc(var(--u) * .84) calc(var(--u) * 1.05);
+  display: grid; gap: 5px; align-content: start;
 }
-.gap-item .gn { font: 500 12px/1 var(--mono); color: var(--a10); letter-spacing: .08em; }
-.gap-item .gt { font: 400 max(15px, calc(var(--u) * 1.28))/1.36 var(--display); color: #E8E6DF; }
+.gap-item .gn { font: 500 11.5px/1 var(--mono); color: var(--a10); letter-spacing: .08em; }
+.gap-item .gt { font: 400 max(15px, calc(var(--u) * 1.26))/1.36 var(--display); color: #E4E1D9; }
 .q-box {
   border-left: 2.5px solid var(--a10);
-  padding-left: calc(var(--u) * 1.8);
+  padding-left: calc(var(--u) * 1.9);
   display: grid; gap: calc(var(--u) * .65);
 }
 .big-q {
-  font: 500 calc(var(--u) * 3.32)/1.14 var(--display);
-  letter-spacing: -0.034em; max-width: 31ch; text-wrap: balance; color: #FFFFFF;
+  font: 400 calc(var(--u) * 3.65)/1.16 var(--editorial);
+  letter-spacing: -0.018em; max-width: 30ch; text-wrap: balance; color: #FFFFFF;
 }
 
-/* ── Slide 12 Tactile Vellum Server Comparison Plates ── */
+/* ── Slide 12 Tactile Vellum Server Selection Plates ── */
 .srv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.5); }
 .srv-col {
+  position: relative;
   background: var(--vellum); border: 1px solid var(--hair-l); border-radius: var(--r);
   border-top: 2.5px solid var(--accent, var(--ink-l));
+  box-shadow: var(--elev);
   padding: calc(var(--u) * 1.5) calc(var(--u) * 1.65);
-  display: grid; align-content: start; gap: calc(var(--u) * .95);
-  transition: transform .22s var(--out), border-color .18s;
+  display: grid; align-content: start; gap: calc(var(--u) * .92);
+  transition: transform .22s var(--out), border-color .18s, box-shadow .22s;
 }
-.srv-col:hover { transform: translateY(-2px); border-color: var(--hair-l-strong); }
+.srv-col:hover { transform: translateY(-2px); border-color: var(--hair-l-strong); box-shadow: var(--elev-h); }
+.srv-col .sc-num {
+  position: absolute; top: calc(var(--u) * 1.1); right: calc(var(--u) * 1.45);
+  font: 400 calc(var(--u) * 3.0)/1 var(--editorial); color: rgba(20, 20, 18, 0.10); user-select: none;
+}
 .srv-col .sc-stage { font: 500 var(--t-xs)/1 var(--mono); color: var(--dim-l); letter-spacing: .08em; text-transform: uppercase; }
 .srv-col .sc-pick { font: 600 calc(var(--u) * 2.48)/1.08 var(--display); letter-spacing: -0.03em; color: var(--ink-l); }
 .srv-col .sc-alt { font: 400 max(13.5px, calc(var(--u) * 1.12))/1.35 var(--mono); color: var(--dim-l); }
-.srv-col .sc-why { font: 400 max(15px, calc(var(--u) * 1.26))/1.42 var(--display); color: var(--dim-l); }
 .srv-col .sc-reasons { display: grid; gap: calc(var(--u) * .56); padding-top: calc(var(--u) * .8); border-top: 1px solid var(--hair-l); }
-.srv-col .sc-r { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; font-size: max(15.5px, calc(var(--u) * 1.30)); line-height: 1.36; color: var(--ink-l); }
+.srv-col .sc-r { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; font-size: max(15.5px, calc(var(--u) * 1.30)); line-height: 1.38; color: var(--ink-l); }
 .srv-col .sc-r b { font: 500 12.5px/1 var(--mono); color: var(--accent, var(--dim-l)); }
 
-/* ── Slide 13 Dark Server Split + LIVE Animated Technical Schematics ── */
+/* ── Slide 13 Dark Server Split + Blueprint-Backed LIVE Animated Schematics ── */
 .srv2-panel { display: grid; grid-template-columns: 1.18fr 1.02fr; gap: calc(var(--u) * 1.6); align-items: stretch; }
 .srv2-main {
   background: var(--panel-d); border: 1px solid var(--hair-d); border-radius: var(--r);
@@ -712,13 +721,21 @@ h1, h2, h3, p { margin: 0; }
   padding: calc(var(--u) * 1.45) calc(var(--u) * 1.6);
   display: grid; align-content: space-between; gap: calc(var(--u) * .85);
 }
-.srv2-aside h3 { font: 500 calc(var(--u) * 1.82)/1.22 var(--display); color: var(--ink-d); letter-spacing: -0.02em; }
+.srv2-aside h3 { font: 500 calc(var(--u) * 1.80)/1.22 var(--display); color: var(--ink-d); letter-spacing: -0.02em; }
 .srv2-aside p { font-size: max(14.5px, calc(var(--u) * 1.22)); line-height: 1.46; color: var(--dim-d); }
+.schem-box {
+  background-color: #0B0D11;
+  background-image: radial-gradient(rgba(245, 242, 235, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid rgba(245, 242, 235, 0.10);
+  border-radius: 4px;
+  padding: 10px 8px 6px;
+}
 
-/* Live 60 FPS GPU SVG Animations for Slide 13 (NMA breathing, Network pulse, MD water drift) */
+/* Live 60 FPS GPU SVG Animations for Slide 13 */
 @keyframes nmaLeft  { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
 @keyframes nmaRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
-@keyframes nmaSpring { 0%, 100% { opacity: .42; } 50% { opacity: .88; } }
+@keyframes nmaSpring { 0%, 100% { opacity: .44; } 50% { opacity: .90; } }
 @keyframes netPulse { 0% { stroke-dashoffset: 240; } 100% { stroke-dashoffset: 0; } }
 @keyframes netRing  { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.65); opacity: 0; } }
 @keyframes mdDriftA { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -5px); } }
@@ -733,15 +750,9 @@ h1, h2, h3, p { margin: 0; }
 .anim-md-b { animation: mdDriftB 4.2s ease-in-out infinite; }
 .anim-md-box { animation: mdBox 3.2s ease-in-out infinite; }
 
-/* ── Slide 14 Connected 4-Stage Pipeline (Tactile Vellum Tiles + Animated Connector) ── */
-.tier-brackets {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: calc(var(--u) * 1.25);
-}
-.tb {
-  font: 500 max(12px, calc(var(--u) * 0.94))/1 var(--mono);
-  letter-spacing: .07em; text-transform: uppercase;
-  padding-bottom: 8px;
-}
+/* ── Slide 14 Connected 4-Stage Pipeline ── */
+.tier-brackets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: calc(var(--u) * 1.25); }
+.tb { font: 500 max(12px, calc(var(--u) * 0.94))/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; padding-bottom: 8px; }
 .tb.core { grid-column: 1 / span 3; color: var(--ink-l); border-bottom: 2px solid var(--ink-l); display: flex; justify-content: space-between; }
 .tb.core small { color: var(--dim-l); font-weight: 400; font-size: 1em; }
 .tb.opt { grid-column: 4 / span 1; color: var(--dim-l); border-bottom: 1.5px dashed var(--hair-l-strong); }
@@ -750,14 +761,15 @@ h1, h2, h3, p { margin: 0; }
 .step {
   all: unset; cursor: pointer; position: relative;
   background: var(--vellum); border: 1px solid var(--hair-l); border-top: 2.5px solid transparent; border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * 1.15) calc(var(--u) * 1.25);
   display: grid; row-gap: calc(var(--u) * .68);
   grid-row: span 4; grid-template-rows: subgrid;
-  transition: transform .20s var(--out), border-color .18s, background-color .18s;
+  transition: transform .20s var(--out), border-color .18s, background-color .18s, box-shadow .2s;
 }
-.step.ext { background: transparent; border: 1.5px dashed var(--hair-l-strong); }
-.step:hover { transform: translateY(-3px); border-color: var(--hair-l-strong); }
-.step[aria-pressed="true"] { border-style: solid; border-color: var(--ink-l); border-top-color: var(--ivo); background: #FFFFFF; }
+.step.ext { background: transparent; border: 1.5px dashed var(--hair-l-strong); box-shadow: none; }
+.step:hover { transform: translateY(-3px); border-color: var(--hair-l-strong); box-shadow: var(--elev-h); }
+.step[aria-pressed="true"] { border-style: solid; border-color: var(--ink-l); border-top-color: var(--ivo); background: #FFFFFF; box-shadow: var(--elev-h); }
 .step:not(:last-child)::after {
   content: "→"; position: absolute; right: calc(var(--u) * -.92); top: calc(var(--u) * 1.75);
   font: 500 15px/1 var(--mono); color: var(--dim-l); pointer-events: none;
@@ -771,6 +783,7 @@ h1, h2, h3, p { margin: 0; }
 
 .stage-note {
   background: var(--vellum); border: 1px solid var(--hair-l); border-left: 3px solid var(--ivo); border-radius: var(--r);
+  box-shadow: var(--elev);
   padding: calc(var(--u) * .72) calc(var(--u) * 1.15);
   display: grid; grid-template-columns: calc(var(--u) * 12.2) 1fr; gap: calc(var(--u) * 1.0); align-items: baseline;
   font-size: var(--t-s); color: var(--ink-l);
@@ -800,11 +813,11 @@ td.c { color: var(--dim); }
   gap: 8px 28px; align-content: start;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: rgba(19, 19, 18, 0.34) rgba(19, 19, 18, 0.06);
+  scrollbar-color: rgba(20, 20, 18, 0.34) rgba(20, 20, 18, 0.06);
 }
 .ref-scroll::-webkit-scrollbar { width: 6px; }
-.ref-scroll::-webkit-scrollbar-track { background: rgba(19, 19, 18, 0.06); }
-.ref-scroll::-webkit-scrollbar-thumb { background: rgba(19, 19, 18, 0.32); border-radius: 3px; }
+.ref-scroll::-webkit-scrollbar-track { background: rgba(20, 20, 18, 0.06); }
+.ref-scroll::-webkit-scrollbar-thumb { background: rgba(20, 20, 18, 0.32); border-radius: 3px; }
 .ref-item {
   font-size: max(13px, calc(var(--u) * 1.00)); line-height: 1.4; color: var(--ink-l);
   border-top: 1px solid var(--hair-l); padding-top: 7px;
@@ -819,44 +832,44 @@ td.c { color: var(--dim); }
   width: min(calc(var(--u) * 37), calc(100vw - 32px));
   min-width: min(380px, calc(100vw - 32px));
   max-height: 52vh; overflow: auto;
-  background: #15171C; color: #F4F2EC;
-  border: 1px solid rgba(244,242,236,0.22); border-radius: var(--r);
+  background: #12141A; color: #F5F2EB;
+  border: 1px solid rgba(245,242,235,0.22); border-radius: var(--r);
   padding: calc(var(--u) * 1.15) calc(var(--u) * 1.35);
   font-size: max(14.5px, calc(var(--u) * 1.08)); line-height: 1.58;
 }
-#notes .nh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(244,242,236,0.14); padding-bottom: 8px; }
+#notes .nh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(245,242,235,0.14); padding-bottom: 8px; }
 #notes h4 { margin: 0; font: 500 12px/1 var(--mono); color: var(--dim-d); text-transform: uppercase; }
 #notes .timer { display: flex; align-items: center; gap: 6px; font: 500 12.5px/1 var(--mono); color: var(--a10); }
-#notes .timer button { all: unset; cursor: pointer; font: 400 11.5px/1 var(--mono); color: #F4F2EC; border: 1px solid rgba(244,242,236,0.24); border-radius: 3px; padding: 4px 8px; }
+#notes .timer button { all: unset; cursor: pointer; font: 400 11.5px/1 var(--mono); color: #F5F2EB; border: 1px solid rgba(245,242,235,0.24); border-radius: 3px; padding: 4px 8px; }
 #notes .timer button:hover { border-color: #fff; }
 #notesBody { white-space: pre-line; }
 
 #jump-drawer {
   position: fixed; inset: 0; z-index: 55;
   display: grid; place-items: center;
-  background: rgba(13, 14, 17, 0.86); padding: 24px;
+  background: rgba(10, 11, 14, 0.86); padding: 24px;
 }
 #jump-drawer .panel {
-  background: #15171C; color: #F4F2EC;
-  border: 1px solid rgba(244, 242, 236, 0.18); border-radius: var(--r);
+  background: #12141A; color: #F5F2EB;
+  border: 1px solid rgba(245, 242, 235, 0.18); border-radius: var(--r);
   max-width: min(940px, 94vw); width: 100%; max-height: 82vh; overflow: auto;
   padding: 24px 28px; display: grid; gap: 16px;
 }
-#jump-drawer .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(244,242,236,0.14); padding-bottom: 12px; }
+#jump-drawer .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(245,242,235,0.14); padding-bottom: 12px; }
 #jump-drawer .top h3 { font: 500 19px/1 var(--display); }
-#jump-drawer .close { all: unset; cursor: pointer; font: 400 12.5px/1 var(--mono); padding: 6px 12px; border: 1px solid rgba(244,242,236,0.24); border-radius: var(--r); color: var(--dim-d); }
+#jump-drawer .close { all: unset; cursor: pointer; font: 400 12.5px/1 var(--mono); padding: 6px 12px; border: 1px solid rgba(245,242,235,0.24); border-radius: var(--r); color: var(--dim-d); }
 #jump-drawer .close:hover { color: #fff; border-color: #fff; }
 #jump-drawer .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 9px; }
 #jump-drawer .item {
   all: unset; cursor: pointer; display: grid; gap: 4px;
   padding: 11px 13px; border-radius: var(--r);
-  border: 1px solid rgba(244,242,236,0.12); background: rgba(244,242,236,0.03);
+  border: 1px solid rgba(245,242,235,0.12); background: rgba(245,242,235,0.03);
   transition: background-color .15s, border-color .15s;
 }
-#jump-drawer .item:hover { background: rgba(244,242,236,0.08); border-color: rgba(244,242,236,0.32); }
-#jump-drawer .item.cur { border-color: var(--a10); background: rgba(217,170,78,0.10); }
+#jump-drawer .item:hover { background: rgba(245,242,235,0.08); border-color: rgba(245,242,235,0.32); }
+#jump-drawer .item.cur { border-color: var(--a10); background: rgba(219,173,82,0.10); }
 #jump-drawer .item span:first-child { font: 400 11.5px/1 var(--mono); color: var(--dim-d); }
-#jump-drawer .item span:last-child { font: 500 15px/1.25 var(--display); color: #F4F2EC; }
+#jump-drawer .item span:last-child { font: 500 15px/1.25 var(--display); color: #F5F2EB; }
 
 #laser {
   position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
@@ -896,6 +909,7 @@ td.c { color: var(--dim); }
   .step:not(:last-child)::after { display: none; }
   .mol .pic img { width: calc(var(--w) * 0.52px); }
   .rows .r.three, .toc .r, .stage-note, .ctl { grid-template-columns: minmax(0,1fr); row-gap: 6px; }
+  .toc .r .go { display: none; }
   #nav button:not(.brand) { visibility: hidden; }
   body.is-cover #nav button.brand { opacity: 1; }
   .ttl { font-size: 30px; }
@@ -910,7 +924,7 @@ td.c { color: var(--dim); }
   .slide { padding-top: calc(env(safe-area-inset-top, 0px) + var(--u) * 5.0); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 3.3); }
   .mols { height: calc(var(--u) * 26.8); }
   .rows .r { padding: calc(var(--u) * .85) 0 calc(var(--u) * .95); }
-  .big-q { font-size: calc(var(--u) * 3.02); }
+  .big-q { font-size: calc(var(--u) * 3.25); }
 }
 </style>
 </head>
@@ -939,7 +953,6 @@ td.c { color: var(--dim); }
   <span class="tag" id="tag" hidden></span>
   <button id="hud-pause" aria-pressed="false" title="Pause or resume motion (P)">Pause</button>
   <button id="hud-reset" title="Reset camera view (R)">Reset</button>
-  <span class="drag-hint" id="dragHint">Drag to rotate</span>
 </div>
 <div id="laser" hidden></div>
 
@@ -950,7 +963,7 @@ td.c { color: var(--dim); }
     <div>
       <div class="cover-head st d1">
         <div class="cover-hero" aria-hidden="true">IDH1 R132H</div>
-        <div class="cover-edition" aria-hidden="true"><i class="live-dot"></i>Live 3D · BSc (Hons) Bioanalytical Science</div>
+        <div class="cover-edition" aria-hidden="true">BSc (Hons) Bioanalytical Science · ATU</div>
       </div>
       <div class="draw-line"></div>
     </div>
@@ -958,7 +971,11 @@ td.c { color: var(--dim); }
       <div class="meta">
         <div class="eyebrow st d2">Literature Review &amp; Project Plan</div>
         <h1 class="ttl i st d3">Comparative structural, dynamic and allosteric analysis of IDH1 R132H across approved inhibitors</h1>
-        <div class="who st d4">Ilias Kubedinov · ATU · December 2026<br>Supervisor: Aaron Maguire</div>
+        <div class="cover-key st d4">
+          <span><i class="dot" style="background:var(--a10)"></i>α10 switch</span>
+          <span><i class="dot" style="background:var(--vor)"></i>Vorasidenib</span>
+        </div>
+        <div class="who st d5">Ilias Kubedinov · December 2026<br>Supervisor: Aaron Maguire</div>
       </div>
     </div>
   </div>
@@ -966,26 +983,26 @@ td.c { color: var(--dim); }
 
 <!-- 02 OUTLINE -->
 <section class="slide" id="s-outline" data-tone="light" data-scene="" data-label="Outline"
-  data-src="Five-part literature review plan · 33 peer-reviewed references (Backup B2)">
+  data-src="Aligned 1:1 with the written Literature Review & Project Plan (33 references)">
   <div class="col stretch" style="gap:calc(var(--u)*1.4)">
-    <div class="eyebrow st d1">Five-Part Story</div>
+    <div class="eyebrow st d1">Overview</div>
     <div class="rows toc i">
-      <button class="r st d1" data-jump="s-problem"><span class="n">01</span><span class="t">Literature</span><span class="s">How one mutation drives cancer, and how drugs help</span></button>
-      <button class="r st d2" data-jump="s-dimer"><span class="n">02</span><span class="t">Protein &amp; Drugs</span><span class="s">Where the three approved inhibitors bind and differ</span></button>
-      <button class="r st d3" data-jump="s-four"><span class="n">03</span><span class="t">Gap</span><span class="s">What single crystal snapshots still leave unanswered</span></button>
-      <button class="r st d4" data-jump="s-srv1"><span class="n">04</span><span class="t">Servers</span><span class="s">Which computational servers I chose — and why</span></button>
-      <button class="r st d5" data-jump="s-plan"><span class="n">05</span><span class="t">Plan</span><span class="s">My doable core workflow, controls and outcomes</span></button>
+      <button class="r st d1" data-jump="s-problem"><span class="n">01</span><span class="t">Literature</span><span class="s">How one mutation drives cancer, and how drugs help</span><span class="go">→</span></button>
+      <button class="r st d2" data-jump="s-dimer"><span class="n">02</span><span class="t">Protein &amp; Drugs</span><span class="s">Where the three approved inhibitors bind and differ</span><span class="go">→</span></button>
+      <button class="r st d3" data-jump="s-four"><span class="n">03</span><span class="t">Gap</span><span class="s">What single crystal snapshots still leave unanswered</span><span class="go">→</span></button>
+      <button class="r st d4" data-jump="s-srv1"><span class="n">04</span><span class="t">Servers</span><span class="s">Which computational servers I chose — and why</span><span class="go">→</span></button>
+      <button class="r st d5" data-jump="s-plan"><span class="n">05</span><span class="t">Plan</span><span class="s">Core workflow, controls and testable outcomes</span><span class="go">→</span></button>
     </div>
   </div>
 </section>
 
-<!-- 03 DISEASE BIOLOGY — LIVE 3D SMALL MOLECULES + VISUAL CASCADE -->
+<!-- 03 DISEASE BIOLOGY — 3D SMALL MOLECULES + VISUAL CASCADE -->
 <section class="slide has3d" id="s-problem" data-tone="light" data-sec="Literature" data-scene="metab" data-label="α-KG → D-2-HG (3D)"
-  data-src="Dang (2009) · Xu (2011) · Turcan (2012) · Lu (2012) · toggle normal vs mutant 3D molecule">
+  data-src="Dang (2009) · Xu (2011) · Turcan (2012) · Lu (2012)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; height:100%; grid-template-rows:auto 1fr auto; align-content:stretch; gap:calc(var(--u)*0.8)">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap" class="st d1">
-        <div class="eyebrow">01 / Why R132H Causes Cancer</div>
+        <div class="eyebrow">Disease Mechanism</div>
         <div class="seg i" data-seg>
           <button id="pm-norm" aria-pressed="false">Normal · α-KG</button>
           <button id="pm-mut" aria-pressed="true">R132H · D-2-HG</button>
@@ -994,8 +1011,8 @@ td.c { color: var(--dim); }
       </div>
       <div aria-hidden="true"></div>
       <div class="metab-foot i st d2" id="metabFoot">
-        <span class="mf-h" id="mfHead">D-2-hydroxyglutarate (D-2-HG) · C2–OH chiral centre</span>
-        <span class="mf-p" id="mfBody">Just one bond changes: R132H reduces α-KG’s ketone into a chiral hydroxyl, turning a normal fuel into a cancer signal (Dang et al., 2009).</span>
+        <span class="mf-h" id="mfHead">D-2-hydroxyglutarate (D-2-HG)</span>
+        <span class="mf-p" id="mfBody">One bond shifts: C2=O ketone becomes a chiral C2–OH hydroxyl (Dang et al., 2009).</span>
       </div>
     </div>
 
@@ -1023,21 +1040,21 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 04 CLINICAL EVIDENCE (Animated Timeline) -->
+<!-- 04 CLINICAL EVIDENCE -->
 <section class="slide" id="s-clinical" data-tone="light" data-sec="Literature" data-scene="" data-label="Clinical evidence"
   data-src="Rohle (2013) · DiNardo (2018) · Mellinghoff (2023a,b) · Intlekofer (2018) · Harding (2018)">
   <div class="col" style="gap:calc(var(--u)*1.8)">
     <div style="display:grid; gap:calc(var(--u)*0.55)">
-      <div class="eyebrow st d1">01 / Clinical Literature</div>
+      <div class="eyebrow st d1">Clinical Impact</div>
       <h2 class="ttl st d2" style="max-width:27ch">Approved drugs work in patients, yet tumours can still escape</h2>
     </div>
     <div class="tline-wrap">
       <div class="tline-rail"></div>
       <div class="tline">
-        <div class="e st d1"><span class="y">2013</span><span class="h">Proof of concept</span><span class="sub">Blocking R132H cut D-2-HG and let glioma cells mature normally again.</span></div>
-        <div class="e st d2"><span class="y">2018</span><span class="h">Ivosidenib in AML</span><span class="sub">Delivered durable remissions in relapsed IDH1-mutant leukaemia.</span></div>
-        <div class="e st d3"><span class="y">2023</span><span class="h">Vorasidenib in glioma</span><span class="sub">Cut brain-tumour 2-HG by &gt;90% and extended progression-free survival.</span></div>
-        <div class="e warn st d4"><span class="y">Escape</span><span class="h">Clinical limit</span><span class="sub">Second-site pocket mutations (S280F) or switching to IDH2 causes relapse.</span></div>
+        <div class="e st d1"><span class="kicker">Preclinical</span><span class="y">2013</span><span class="h">Proof of concept</span><span class="sub">Blocking R132H cut D-2-HG and let glioma cells mature again.</span></div>
+        <div class="e st d2"><span class="kicker">Blood · AML</span><span class="y">2018</span><span class="h">Ivosidenib</span><span class="sub">Delivered durable remissions in relapsed IDH1-mutant leukaemia.</span></div>
+        <div class="e st d3"><span class="kicker">Brain · &gt;90% ↓</span><span class="y">2023</span><span class="h">Vorasidenib</span><span class="sub">Cut glioma 2-HG by &gt;90% and extended progression-free survival.</span></div>
+        <div class="e warn st d4"><span class="kicker">Relapse</span><span class="y">Escape</span><span class="h">Clinical limit</span><span class="sub">Pocket mutations (S280F) or switching to IDH2 restores D-2-HG.</span></div>
       </div>
     </div>
   </div>
@@ -1045,10 +1062,10 @@ td.c { color: var(--dim); }
 
 <!-- 05 DIMER -->
 <section class="slide has3d" id="s-dimer" data-tone="dark" data-sec="Protein" data-scene="dimer" data-scrim="left" data-label="The homodimer"
-  data-src="PDB 6VEI, Konteatis (2020) · Yang (2010) · drag to rotate, scroll to zoom">
+  data-src="PDB 6VEI, Konteatis (2020) · Yang (2010)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; max-width:34ch">
-      <div class="eyebrow st d1">02 / Target Architecture</div>
+      <div class="eyebrow st d1">Target Architecture</div>
       <h2 class="ttl sm st d2">IDH1 works as a pair of identical protein chains</h2>
       <p class="sub st d3">The golden α10 helix (residues 271–286) acts like a hinge switch controlling the active site (Yang et al., 2010).</p>
       <div class="ctrls i st d4">
@@ -1073,9 +1090,13 @@ td.c { color: var(--dim); }
   data-src="PDB 6VEI, Konteatis (2020) · McCoy (2024) · Liu (2023)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 2">
-      <div class="eyebrow st d1">02 / Remote Control</div>
-      <h2 class="ttl sm st d2">Drugs bind between the two chains, far from the active site</h2>
-      <p class="sub st d3">Binding at the dimer interface switches off catalysis 15–20 Å away — yet tighter binding does not automatically mean stronger inhibition (Liu et al., 2023).</p>
+      <div class="eyebrow st d1">Allosteric Site</div>
+      <h2 class="ttl sm st d2">Drugs bind between the chains, far from the active site</h2>
+      <p class="sub st d3">Tighter binding at the interface does not automatically predict stronger enzyme inhibition (Liu et al., 2023).</p>
+      <div class="dist-note st d3">
+        <b>15–20 Å remote control</b>
+        <span>Interface pocket → distant His132 active sites</span>
+      </div>
       <div class="ctrls i st d4">
         <button class="tg" id="t-cont" aria-pressed="true">Contacts</button>
         <button class="tg" id="t-surf" aria-pressed="false">Pocket surface</button>
@@ -1086,11 +1107,11 @@ td.c { color: var(--dim); }
 
 <!-- 07 THREE APPROVED INHIBITORS — LIVE ANIMATED LIPINSKI RULER + 2D/3D TOGGLE -->
 <section class="slide" id="s-mols" data-tone="light" data-sec="Protein" data-scene="" data-label="Three drugs · Lipinski & 3D"
-  data-src="Lipinski (2001) · McCoy (2024) · Konteatis (2020) · Caravella (2020) · click any 2D drawing to enlarge">
+  data-src="Lipinski (2001) · McCoy (2024) · Konteatis (2020) · Caravella (2020)">
   <div class="col" style="gap:calc(var(--u)*1.0)">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap" class="st d1">
       <div style="display:grid; gap:calc(var(--u)*0.45)">
-        <div class="eyebrow">02 / Three Approved Drugs</div>
+        <div class="eyebrow">Drug-Likeness &amp; Reach</div>
         <h2 class="ttl sm" style="max-width:34ch">Drug size determines where each inhibitor can go</h2>
       </div>
       <div class="seg i" data-seg aria-label="Switch between 2D structures and 3D conformations">
@@ -1103,30 +1124,32 @@ td.c { color: var(--dim); }
     <!-- Mode A: Vellum Specimen Plates + Live Lipinski / Brain-Barrier Visual Ruler -->
     <div id="mols2dWrap" style="display:grid; gap:calc(var(--u)*0.9)">
       <div class="mols i">
-        <button class="mol st d1" data-mol="ivo" aria-label="Enlarge ivosidenib 2D structure">
+        <button class="mol st d1" data-mol="ivo" style="--accent:var(--ivo)" aria-label="Enlarge ivosidenib 2D structure">
+          <span class="exp-hint">Expand ↗</span>
           <div class="pic"><img src="ivosidenib.svg" style="--w:582" alt="2D structure of ivosidenib"></div>
           <div class="cap">
             <div class="top-row"><span class="nm"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="mw-txt">583 Da · 1 copy</span></div>
-            <span class="mt">AML (blood) · H-bonds Ser280 (8T7O)</span>
+            <span class="mt">Blood (AML) · H-bonds Ser280 (8T7O)</span>
           </div>
         </button>
-        <button class="mol st d2" data-mol="vor" aria-label="Enlarge vorasidenib 2D structure">
+        <button class="mol st d2" data-mol="vor" style="--accent:var(--vor)" aria-label="Enlarge vorasidenib 2D structure">
+          <span class="exp-hint">Expand ↗</span>
           <div class="pic"><img src="vorasidenib.svg" style="--w:400" alt="2D structure of vorasidenib"></div>
           <div class="cap">
             <div class="top-row"><span class="nm"><i class="dot" style="background:var(--vor)"></i>Vorasidenib</span><span class="mw-txt">415 Da · 1 copy</span></div>
-            <span class="mt">Glioma (brain) · bridges Gln277 (6VEI)</span>
+            <span class="mt">Brain (Glioma) · bridges Gln277 (6VEI)</span>
           </div>
         </button>
-        <button class="mol st d3" data-mol="olu" aria-label="Enlarge olutasidenib 2D structure">
+        <button class="mol st d3" data-mol="olu" style="--accent:var(--olu)" aria-label="Enlarge olutasidenib 2D structure">
+          <span class="exp-hint">Expand ↗</span>
           <div class="pic"><img src="olutasidenib.svg" style="--w:513" alt="2D structure of olutasidenib"></div>
           <div class="cap">
             <div class="top-row"><span class="nm"><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><span class="mw-txt">355 Da · 2 copies</span></div>
-            <span class="mt">AML (compact) · no Ser280 H-bond (6U4J)</span>
+            <span class="mt">Blood (AML) · no Ser280 H-bond (6U4J)</span>
           </div>
         </button>
       </div>
 
-      <!-- Animated Lipinski & Blood-Brain Barrier Scale -->
       <div class="lip-ruler-box st d4">
         <div class="lip-top">
           <span class="lt-k">Lipinski’s Rule of 5 &amp; Brain Penetration</span>
@@ -1147,7 +1170,7 @@ td.c { color: var(--dim); }
     <div id="mols3dWrap" class="lig3d-panel" hidden>
       <div style="grid-column:1 / span 3" aria-hidden="true"></div>
       <div class="col" style="grid-column:4 / span 3; gap:calc(var(--u)*0.85); align-self:center">
-        <div class="lbl">Crystal 3D conformations (drag to rotate)</div>
+        <div class="lbl">Crystal 3D conformations</div>
         <div class="lig3d-list i" id="lig3dList">
           <button class="lig3d-btn" data-lig="vor" aria-pressed="true" style="--accent:var(--vor)">
             <div class="top"><span class="nm"><i class="dot" style="background:var(--vor)"></i>Vorasidenib (9UO)</span><span class="mw">415 Da · &lt; 450 Da BBB</span></div>
@@ -1172,7 +1195,7 @@ td.c { color: var(--dim); }
   data-src="PDB 8T7O, McCoy (2024) · PDB 6VEI, Konteatis (2020) · PDB 6U4J, Caravella (2020)">
   <div class="grid6">
     <div class="col" style="grid-column:4 / span 3; padding-left:calc(var(--u)*3.4)">
-      <div class="eyebrow st d1">02 / Crystal Poses</div>
+      <div class="eyebrow st d1">Crystal Poses</div>
       <h2 class="ttl sm st d2">Same pocket, three different anchors</h2>
       <p class="sub st d3">Click each drug to see how it grips the α10 helix.</p>
       <div class="pick i st d4" id="pick">
@@ -1198,23 +1221,23 @@ td.c { color: var(--dim); }
   data-src="PDB 8T7O, McCoy (2024) · Intlekofer (2018) · Reinbold (2022) — clinical context only">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; gap:calc(var(--u)*1.15); align-self:center">
-      <div class="eyebrow st d1">Clinical Example · Not in Core Workflow</div>
+      <div class="eyebrow st d1">Clinical Example · Outside Core Workflow</div>
       <h2 class="ttl sm st d2">Why losing one H-bond matters</h2>
       <p class="sub st d3">Mutating Ser280 (S280F) breaks ivosidenib’s anchor — yet olutasidenib still shuts down D-2-HG because it does not rely on Ser280.</p>
       <div class="s280-block st d4">
         <div class="lbl">Residual D-2-HG in LN18 cells at 5 <span style="text-transform:none">µM</span> (lower = stronger inhibition)</div>
         <div class="s280-row">
-          <div class="s280-head"><span><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><small>IC50: 2.9 nM → none</small></div>
+          <div class="s280-head"><span><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="delta bad">loses activity (IC50: 2.9 nM → none)</span></div>
           <div class="s280-bars">
             <div class="s280-track"><span>R132H</span><div class="s280-rail"><div class="s280-fill" style="width:12.4%;background:var(--ivo)"></div></div><span class="s280-val" data-count="12.4">12.4%</span></div>
             <div class="s280-track"><span>R132H + S280F</span><div class="s280-rail"><div class="s280-fill" style="width:81.1%;background:var(--warn)"></div></div><span class="s280-val" data-count="81.1" style="color:var(--warn)">81.1%</span></div>
           </div>
         </div>
         <div class="s280-row" style="padding-top:9px;border-top:1px solid var(--hair-l)">
-          <div class="s280-head"><span><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><small>IC50: 10 → 76 nM</small></div>
+          <div class="s280-head"><span><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><span class="delta ok">stays active (IC50: 10 → 76 nM)</span></div>
           <div class="s280-bars">
             <div class="s280-track"><span>R132H</span><div class="s280-rail"><div class="s280-fill" style="width:9.1%;background:var(--olu)"></div></div><span class="s280-val" data-count="9.1">9.1%</span></div>
-            <div class="s280-track"><span>R132H + S280F</span><div class="s280-rail"><div class="s280-fill" style="width:4.9%;background:var(--vor)"></div></div><span class="s280-val" data-count="4.9" style="color:#0D7F77">4.9%</span></div>
+            <div class="s280-track"><span>R132H + S280F</span><div class="s280-rail"><div class="s280-fill" style="width:4.9%;background:var(--vor)"></div></div><span class="s280-val" data-count="4.9" style="color:#0E7D75">4.9%</span></div>
           </div>
         </div>
       </div>
@@ -1227,9 +1250,9 @@ td.c { color: var(--dim); }
   data-src="Yang (2010) · Konteatis (2020) · McCoy (2024) · Caravella (2020) · Hu & Shaldam (2026)">
   <div class="grid6">
     <div class="col" style="grid-column:4 / span 3">
-      <div class="eyebrow st d1">03 / What We Have Today</div>
+      <div class="eyebrow st d1">Published Structures</div>
       <h2 class="ttl sm st d2">Each drug is mostly seen in one frozen crystal</h2>
-      <p class="sub st d3">Different crystals vary in resolution, copy number and packing — while 2026 studies also flag Cys269 right next to α10.</p>
+      <p class="sub st d3">Crystals differ in resolution, copy number and packing — while 2026 work also links adjacent Cys269 to α10.</p>
       <div class="sw i st d4" id="sw4">
         <button data-pdb="3mar" aria-pressed="true"><span class="id"><i class="dot" style="background:#8E8C84"></i>3MAR</span><span class="d1">No drug · 3.41 Å</span></button>
         <button data-pdb="6vei" aria-pressed="false"><span class="id"><i class="dot" style="background:var(--vor)"></i>6VEI</span><span class="d1">Vorasidenib · 2.10 Å</span></button>
@@ -1240,7 +1263,7 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 11 GAP & CORE RESEARCH QUESTION -->
+<!-- 11 GAP & CORE RESEARCH QUESTION (Editorial Centerpiece) -->
 <section class="slide" id="s-question" data-tone="dark" data-sec="Gap" data-scene="" data-label="Gap & core question"
   data-src="Liu (2023) · McCoy (2024) · Yang (2010) · Controls: 6ADG (2018) & 9YHA (Hu et al., 2026)">
   <div class="grid6" style="align-content:center">
@@ -1256,7 +1279,7 @@ td.c { color: var(--dim); }
       </div>
       <div class="st d5" style="border-top:1px solid var(--hair-d); padding-top:calc(var(--u)*0.95); display:grid; gap:5px">
         <div class="lbl">Working Hypothesis</div>
-        <p style="font-size:max(18px, calc(var(--u)*1.68)); line-height:1.42; max-width:60ch; color:var(--dim-d)">Because they bind with different stoichiometries and α10 contacts, they will produce distinct motions and allosteric paths larger than crystal-packing noise (6VEI vs 6ADG).</p>
+        <p style="font-size:max(18px, calc(var(--u)*1.68)); line-height:1.42; max-width:60ch; color:var(--dim-d)">Distinct stoichiometry and α10 contacts will produce divergent motions and allosteric paths larger than crystal-packing noise (6VEI vs 6ADG).</p>
       </div>
     </div>
   </div>
@@ -1267,15 +1290,16 @@ td.c { color: var(--dim); }
   data-src="Meng (2023) · Li & Wei (2024) · Adasme (2021) · Le Guilloux (2009) · Xu (2018) · Tian (2023)">
   <div class="col" style="gap:calc(var(--u)*1.45)">
     <div style="display:grid; gap:calc(var(--u)*0.5)">
-      <div class="eyebrow st d1">04 / Server Selection (Part I)</div>
+      <div class="eyebrow st d1">Server Selection · Part I</div>
       <h2 class="ttl sm st d2">Tools chosen for structure and pocket analysis</h2>
     </div>
     <div class="srv-grid">
       <div class="srv-col st d2" style="--accent:var(--ivo)">
-        <span class="sc-stage">Stage 1A · Visualisation &amp; Contacts</span>
+        <span class="sc-num" aria-hidden="true">1A</span>
+        <span class="sc-stage">Visualisation &amp; Contacts</span>
         <div>
           <div class="sc-pick">ChimeraX + PLIP</div>
-          <div class="sc-alt">Chosen over PyMOL, VMD, LigPlot+ · Meng (2023), Adasme (2021)</div>
+          <div class="sc-alt">vs. PyMOL · VMD · LigPlot+ · Meng (2023), Adasme (2021)</div>
         </div>
         <div class="sc-reasons">
           <div class="sc-r"><b>01</b><span>Handles both X-ray crystals and cryo-EM 9YHA in one workspace</span></div>
@@ -1284,10 +1308,11 @@ td.c { color: var(--dim); }
         </div>
       </div>
       <div class="srv-col st d3" style="--accent:var(--vor)">
-        <span class="sc-stage">Stage 1B · Allosteric Pockets</span>
+        <span class="sc-num" aria-hidden="true">1B</span>
+        <span class="sc-stage">Allosteric Pockets</span>
         <div>
           <div class="sc-pick">CavityPlus + PASSer</div>
-          <div class="sc-alt">Chosen over Fpocket (Le Guilloux, 2009) · Xu (2018), Tian (2023)</div>
+          <div class="sc-alt">vs. Fpocket (Le Guilloux, 2009) · Xu (2018), Tian (2023)</div>
         </div>
         <div class="sc-reasons">
           <div class="sc-r"><b>01</b><span>Tests motion-coupled allostery, not pocket shape alone</span></div>
@@ -1299,13 +1324,13 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 13 SERVER SELECTION II: MOTIONS, NETWORKS & OPTIONAL MD (LIVE ANIMATED SCHEMATICS!) -->
+<!-- 13 SERVER SELECTION II: MOTIONS, NETWORKS & OPTIONAL MD -->
 <section class="slide" id="s-srv2" data-tone="dark" data-sec="Servers" data-scene="" data-label="Servers II: Motions, networks & MD"
   data-src="López-Blanco (2014) · Rodrigues (2021) · Suhre (2004) · Eyal (2015)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap" class="st d1">
       <div style="display:grid; gap:calc(var(--u)*0.5)">
-        <div class="eyebrow">04 / Server Selection (Part II)</div>
+        <div class="eyebrow">Server Selection · Part II</div>
         <h2 class="ttl sm">Motions, networks and optional dynamics</h2>
       </div>
       <div class="seg i" id="srvTabs" data-seg>
@@ -1318,7 +1343,7 @@ td.c { color: var(--dim); }
 
     <div class="srv2-panel">
       <div class="srv2-main st d2" id="srvMain">
-        <div class="alt-line" id="s2Alt">Chosen over ElNémo (2004), ANM 2.0 (2015) · López-Blanco (2014), Rodrigues (2021)</div>
+        <div class="alt-line" id="s2Alt">vs. ElNémo (2004) · ANM 2.0 (2015) · López-Blanco (2014), Rodrigues (2021)</div>
         <div class="chosen" id="s2Chosen">iMODS + DynaMut2</div>
         <div class="rs" id="s2Reasons">
           <div class="r-item"><b>01</b><span>Internal φ/ψ dihedral angles prevent bond distortion in hinge motion</span></div>
@@ -1330,20 +1355,20 @@ td.c { color: var(--dim); }
       <div class="srv2-aside st d3">
         <div class="lbl" id="s2AsideK">Concept · Why NMA before MD</div>
         <h3 id="s2AsideH">Harmonic springs first, explicit water second</h3>
-        <div id="s2Svg"></div>
+        <div class="schem-box" id="s2Svg"></div>
         <p id="s2AsideP">Elastic springs capture slow dimer opening in minutes; optional Stage 4 MD tests whether those shifts survive in explicit water.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 14 PROPOSED PROJECT PLAN (Tactile 4-Stage Stepper) -->
+<!-- 14 PROPOSED PROJECT PLAN -->
 <section class="slide" id="s-plan" data-tone="light" data-sec="Plan" data-scene="" data-label="Proposed project plan"
   data-src="Core Stages 01–03 guarantee completion · Controls: 6ADG (2018) & 9YHA (Hu et al., 2026)">
   <div class="steps-wrap" style="display:grid; gap:calc(var(--u)*1.05); grid-template-rows:auto auto 1fr auto auto; height:100%; padding-bottom:calc(var(--u)*0.6)">
     <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px" class="st d1">
       <h2 class="ttl sm">Project plan: core workflow and extension</h2>
-      <span class="eyebrow">05 / Reproducible Pipeline</span>
+      <span class="eyebrow">Reproducible Pipeline</span>
     </div>
     <div class="tier-brackets st d2" aria-hidden="true">
       <div class="tb core"><span>Core · Stages 01–03</span><small>Fully answers research question</small></div>
@@ -1356,8 +1381,8 @@ td.c { color: var(--dim); }
       <button class="step ext st d4" data-stage="3" aria-pressed="false"><span class="ix">04</span><span class="h">Dynamics</span><span class="q">Verify persistence in explicit water</span><span class="tl">OpenMM or GROMACS</span></button>
     </div>
     <div class="stage-note st d4" id="stageNote">
-      <span class="lbl" id="stageNoteLbl">Core stage 01</span>
-      <span id="stageNoteTxt">Superposition, reference-free Cα–Cα distances, PLIP contact tables, and CavityPlus/PASSer scoring across all six PDBs.</span>
+      <span class="lbl" id="stageNoteLbl">Deliverable · 01</span>
+      <span id="stageNoteTxt">Cα–Cα distance matrices, PLIP halogen/H-bond tables, and pocket druggability scores across all six PDBs.</span>
     </div>
     <div class="ctl st d5">
       <span class="lbl">Two Controls</span>
@@ -1370,7 +1395,7 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-outcomes" data-tone="light" data-sec="Plan" data-scene="" data-label="Expected outcomes" data-src="Falsifiable criteria — no pilot simulations or measurements reported">
   <div class="col stretch" style="gap:calc(var(--u)*1.6)">
     <div class="col" style="gap:calc(var(--u)*0.6)">
-      <div class="eyebrow st d1">05 / Expected Outcomes</div>
+      <div class="eyebrow st d1">Expected Outcomes</div>
       <h2 class="ttl st d2" style="max-width:28ch">Clear, testable answers at every stage</h2>
     </div>
     <div class="rows">
@@ -1393,7 +1418,7 @@ td.c { color: var(--dim); }
         <div class="r three st d3" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Servers</span><span class="sub" style="color:var(--ink-d)">ChimeraX, PLIP, CavityPlus, PASSer, iMODS, DynaMut2 and webPSN v2.0 with 6ADG &amp; 9YHA controls.</span></div>
         <div class="r three st d4" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Plan</span><span class="sub" style="color:var(--ink-d)">Core Stages 1–3 finish the core question cleanly; replicated MD stays an optional bonus.</span></div>
       </div>
-      <p class="st d5" style="font:400 calc(var(--u)*2.45)/1.18 var(--display); letter-spacing:-0.028em; margin-top:calc(var(--u)*0.3); color:var(--ink-d)">Thank you. Questions welcome.</p>
+      <p class="st d5" style="font:400 calc(var(--u)*2.75)/1.18 var(--editorial); letter-spacing:-0.015em; margin-top:calc(var(--u)*0.3); color:var(--ink-d)">Thank you. Questions welcome<span style="color:var(--a10)">.</span></p>
     </div>
   </div>
 </section>
@@ -1459,7 +1484,7 @@ td.c { color: var(--dim); }
 <div id="foot">
   <span id="src"></span>
   <span class="foot-r">
-    <span id="hint">← → slides · G jump · N notes · L laser · F full screen</span>
+    <span id="hint">← → · G index · N notes · F fullscreen</span>
     <button id="count" title="Jump to slide (G)">01 / 16</button>
   </span>
 </div>
@@ -1503,7 +1528,7 @@ const NOTES = ["Good morning. My name is Ilias Kubedinov, supervised by Aaron Ma
 const SMALL_MOLS = {"akg": "HETATM    1  O1  AKG     1       2.693  -0.460  -1.157  1.00  0.00           O  \nHETATM    2  C1  AKG     1       2.319   0.112  -0.148  1.00  0.00           C  \nHETATM    3  O2  AKG     1       3.179   0.833   0.595  1.00  0.00           O  \nHETATM    4  C2  AKG     1       0.930   0.136   0.421  1.00  0.00           C  \nHETATM    5  C3  AKG     1      -0.006  -0.745  -0.391  1.00  0.00           C  \nHETATM    6  C4  AKG     1      -1.376  -0.767   0.233  1.00  0.00           C  \nHETATM    7  O3  AKG     1      -1.731  -1.624   1.032  1.00  0.00           O  \nHETATM    8  C5  AKG     1      -2.310   0.389  -0.160  1.00  0.00           C  \nHETATM    9  O4  AKG     1      -1.949   1.359  -0.798  1.00  0.00           O  \nHETATM   10  O5  AKG     1      -3.566   0.231   0.265  1.00  0.00           O  \nHETATM   11  H1  AKG     1       4.037   0.746   0.129  1.00  0.00           H  \nHETATM   12  H2  AKG     1       0.575   1.172   0.423  1.00  0.00           H  \nHETATM   13  H3  AKG     1       0.973  -0.220   1.457  1.00  0.00           H  \nHETATM   14  H4  AKG     1      -0.081  -0.411  -1.432  1.00  0.00           H  \nHETATM   15  H5  AKG     1       0.364  -1.777  -0.428  1.00  0.00           H  \nHETATM   16  H6  AKG     1      -4.051   1.025  -0.040  1.00  0.00           H  \nCONECT    1    2    2\nCONECT    2    3    4\nCONECT    3   11\nCONECT    4    5   12   13\nCONECT    5    6   14   15\nCONECT    6    7    7    8\nCONECT    8    9    9   10\nCONECT   10   16\nEND\n", "d2hg": "HETATM    1  O1  2HG     1      -2.850  -0.653   1.217  1.00  0.00           O  \nHETATM    2  C1  2HG     1      -2.575   0.013   0.235  1.00  0.00           C  \nHETATM    3  O2  2HG     1      -3.540   0.668  -0.441  1.00  0.00           O  \nHETATM    4  C2  2HG     1      -1.217   0.239  -0.372  1.00  0.00           C  \nHETATM    5  C3  2HG     1      -0.160  -0.657   0.274  1.00  0.00           C  \nHETATM    6  C4  2HG     1       1.222  -0.493  -0.357  1.00  0.00           C  \nHETATM    7  O3  2HG     1       1.997  -1.643   0.001  1.00  0.00           O  \nHETATM    8  C5  2HG     1       1.927   0.786   0.107  1.00  0.00           C  \nHETATM    9  O4  2HG     1       1.425   1.864   0.372  1.00  0.00           O  \nHETATM   10  O5  2HG     1       3.272   0.624   0.160  1.00  0.00           O  \nHETATM   11  H1  2HG     1      -4.360   0.456   0.053  1.00  0.00           H  \nHETATM   12  H2  2HG     1      -0.968   1.296  -0.245  1.00  0.00           H  \nHETATM   13  H3  2HG     1      -1.280   0.014  -1.443  1.00  0.00           H  \nHETATM   14  H4  2HG     1      -0.105  -0.454   1.351  1.00  0.00           H  \nHETATM   15  H5  2HG     1      -0.477  -1.705   0.190  1.00  0.00           H  \nHETATM   16  H6  2HG     1       1.160  -0.470  -1.450  1.00  0.00           H  \nHETATM   17  H7  2HG     1       2.931  -1.382  -0.122  1.00  0.00           H  \nHETATM   18  H8  2HG     1       3.600   1.496   0.470  1.00  0.00           H  \nCONECT    1    2    2\nCONECT    2    3    4\nCONECT    3   11\nCONECT    4    5   12   13\nCONECT    5    6   14   15\nCONECT    6    7    8   16\nCONECT    7   17\nCONECT    8    9    9   10\nCONECT   10   18\nEND\n"};
 const PDBS = null;
 const DATA_DIR = "";
-const COL = { A: "#EAE8E1", B: "#6C707A", a10A: "#D9AA4E", a10B: "#AE8332", vor: "#19A89D", ivo: "#3B73E8", olu: "#E16127", his: "#DD5C88" };
+const COL = { A: "#EAE8E1", B: "#6C707A", a10A: "#DBAD52", a10B: "#AE8332", vor: "#17A89D", ivo: "#3B73E8", olu: "#E16127", his: "#DE5C88" };
 const DRUG = {
   ivo: { pdb: "8t7o", resn: "IV3", col: COL.ivo, res: [[280, "A"]] },
   vor: { pdb: "6vei", resn: "9UO", col: COL.vor, res: [[277, "A"], [277, "B"]] },
@@ -1511,8 +1536,8 @@ const DRUG = {
 };
 const TAGS = { ivo: "PDB 8T7O · ivosidenib (1 copy)", vor: "PDB 6VEI · vorasidenib (1 copy)", olu: "PDB 6U4J · olutasidenib (2 copies)" };
 const LIG3D_TAGS = {
-  vor: "Vorasidenib (9UO) · 415 Da · crystal 3D",
-  ivo: "Ivosidenib (IV3) · 583 Da · crystal 3D",
+  vor: "Vorasidenib (9UO) · 415 Da",
+  ivo: "Ivosidenib (IV3) · 583 Da",
   olu: "Olutasidenib (PWV) · 355 Da · 2 copies"
 };
 const FOUR_TAG = { "3mar": "PDB 3MAR · no inhibitor", "6vei": "PDB 6VEI · vorasidenib", "8t7o": "PDB 8T7O · ivosidenib", "6u4j": "PDB 6U4J · olutasidenib" };
@@ -1522,14 +1547,14 @@ const MOL_INFO = {
   olu: { title: "Olutasidenib (PWV · 355 Da)", dot: COL.olu, img: "olutasidenib.svg", meta: "354.79 Da (< 500 Da) · 2 copies per dimer · AML · no Ser280 H-bond · PDB 6U4J (Caravella et al., 2020)" }
 };
 const STAGE_NOTES = [
-  ["Core stage 01", "Superposition, reference-free Cα–Cα distances, PLIP contact tables, and CavityPlus/PASSer scoring across all six PDBs."],
-  ["Core stage 02", "Compare deformability, α10 flexibility and low-frequency hinge modes in both iMODS and DynaMut2, retaining consensus shifts."],
-  ["Core stage 03", "Map residue hubs and shortest correlated paths from α10 (Gln277, Ser280) to His132 across both subunits in webPSN v2.0."],
-  ["Optional stage 04", "If compute permits: run independent replicate trajectories in explicit water (OpenMM or GROMACS) to test persistence."]
+  ["Deliverable · 01", "Cα–Cα distance matrices, PLIP halogen/H-bond tables, and pocket druggability scores across all six PDBs."],
+  ["Deliverable · 02", "Side-by-side iMODS deformability curves and DynaMut2 α10 flexibility profiles, keeping consensus shifts only."],
+  ["Deliverable · 03", "Homodimer hub rankings and shortest correlated pathways from α10 (Gln277, Ser280) to His132 in webPSN v2.0."],
+  ["Deliverable · 04", "Optional: independent explicit-water replicate trajectories in OpenMM or GROMACS to verify solution stability."]
 ];
 const SRV2_TABS = [
   {
-    alt: "Chosen over ElNémo (2004), ANM 2.0 (2015) · López-Blanco (2014), Rodrigues (2021)",
+    alt: "vs. ElNémo (2004) · ANM 2.0 (2015) · López-Blanco (2014), Rodrigues (2021)",
     chosen: "iMODS + DynaMut2",
     reasons: [
       "Internal φ/ψ dihedral angles prevent bond distortion in hinge motion",
@@ -1540,26 +1565,26 @@ const SRV2_TABS = [
     asideH: "Harmonic springs first, explicit water second",
     asideP: "Elastic springs capture slow dimer opening in minutes; optional Stage 4 MD tests whether those shifts survive in explicit water.",
     svg: `<svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Animated elastic network harmonic springs diagram">
-      <line class="anim-spring" x1="68" y1="54" x2="132" y2="54" stroke="#F4F2EC" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <line class="anim-spring" x1="168" y1="54" x2="232" y2="54" stroke="#F4F2EC" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <path class="anim-spring" d="M54,39 Q150,7 246,39" fill="none" stroke="rgba(244,242,236,0.28)" stroke-width="1.1"/>
-      <path class="anim-spring" d="M54,69 Q150,101 246,69" fill="none" stroke="rgba(244,242,236,0.28)" stroke-width="1.1"/>
+      <line class="anim-spring" x1="68" y1="54" x2="132" y2="54" stroke="#F5F2EB" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line class="anim-spring" x1="168" y1="54" x2="232" y2="54" stroke="#F5F2EB" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path class="anim-spring" d="M54,39 Q150,7 246,39" fill="none" stroke="rgba(245,242,235,0.28)" stroke-width="1.1"/>
+      <path class="anim-spring" d="M54,69 Q150,101 246,69" fill="none" stroke="rgba(245,242,235,0.28)" stroke-width="1.1"/>
       <g class="anim-nma-l">
-        <circle cx="54" cy="54" r="15" fill="#15171C" stroke="#F4F2EC" stroke-width="1.4"/>
-        <text x="54" y="58" text-anchor="middle" fill="#F4F2EC" font-size="10" font-family="IBM Plex Mono">H132</text>
+        <circle cx="54" cy="54" r="15" fill="#0B0D11" stroke="#F5F2EB" stroke-width="1.4"/>
+        <text x="54" y="58" text-anchor="middle" fill="#F5F2EB" font-size="10" font-family="IBM Plex Mono">H132</text>
       </g>
-      <circle cx="150" cy="54" r="18" fill="#15171C" stroke="#D9AA4E" stroke-width="1.8"/>
-      <text x="150" y="58" text-anchor="middle" fill="#D9AA4E" font-size="10.5" font-family="IBM Plex Mono">α10</text>
+      <circle cx="150" cy="54" r="18" fill="#0B0D11" stroke="#DBAD52" stroke-width="1.8"/>
+      <text x="150" y="58" text-anchor="middle" fill="#DBAD52" font-size="10.5" font-family="IBM Plex Mono">α10</text>
       <g class="anim-nma-r">
-        <circle cx="246" cy="54" r="15" fill="#15171C" stroke="#F4F2EC" stroke-width="1.4"/>
-        <text x="246" y="58" text-anchor="middle" fill="#F4F2EC" font-size="10" font-family="IBM Plex Mono">H132</text>
+        <circle cx="246" cy="54" r="15" fill="#0B0D11" stroke="#F5F2EB" stroke-width="1.4"/>
+        <text x="246" y="58" text-anchor="middle" fill="#F5F2EB" font-size="10" font-family="IBM Plex Mono">H132</text>
       </g>
-      <text x="150" y="114" text-anchor="middle" fill="#9D9C95" font-size="10.5" font-family="IBM Plex Mono">Cα masses + elastic springs → slow hinge modes</text>
+      <text x="150" y="114" text-anchor="middle" fill="#9D9B93" font-size="10.5" font-family="IBM Plex Mono">Cα masses + elastic springs → slow hinge modes</text>
     </svg>`,
     src: "López-Blanco (2014) · Rodrigues (2021) · Suhre (2004) · Eyal (2015)"
   },
   {
-    alt: "Chosen over RING 3.0 (Clementel, 2022) · Felline, Seeber & Fanelli (2020)",
+    alt: "vs. RING 3.0 (Clementel, 2022) · Felline, Seeber & Fanelli (2020)",
     chosen: "webPSN v2.0",
     reasons: [
       "Traces shortest paths from α10 (Gln277, Ser280) to His132",
@@ -1570,30 +1595,30 @@ const SRV2_TABS = [
     asideH: "Linking the interface to the active site",
     asideP: "Combining side-chain contacts with correlated motions reveals residue hubs relaying inhibitor signals across the dimer.",
     svg: `<svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Animated residue interaction network metapath diagram">
-      <line x1="48" y1="54" x2="112" y2="28" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>
-      <line x1="112" y1="28" x2="196" y2="28" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>
-      <line x1="196" y1="28" x2="274" y2="54" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>
-      <line x1="48" y1="54" x2="112" y2="80" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>
-      <line x1="112" y1="80" x2="196" y2="80" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>
-      <line x1="196" y1="80" x2="274" y2="54" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>
-      <line x1="112" y1="28" x2="196" y2="80" stroke="rgba(244,242,236,0.16)" stroke-width="1"/>
-      <line x1="48" y1="54" x2="274" y2="54" stroke="rgba(217,170,78,0.38)" stroke-width="1.8"/>
-      <line class="anim-net-pulse" x1="48" y1="54" x2="274" y2="54" stroke="#D9AA4E" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="48" cy="54" r="15" fill="#15171C" stroke="#D9AA4E" stroke-width="1.6"/>
-      <text x="48" y="58" text-anchor="middle" fill="#D9AA4E" font-size="9.5" font-family="IBM Plex Mono">α10</text>
-      <circle cx="112" cy="28" r="4" fill="#9D9C95"/><circle cx="196" cy="28" r="4" fill="#9D9C95"/>
-      <circle cx="112" cy="80" r="4" fill="#9D9C95"/><circle cx="196" cy="80" r="4" fill="#9D9C95"/>
-      <circle cx="128" cy="54" r="7" fill="#15171C" stroke="#D9AA4E" stroke-width="1.6"/>
-      <circle cx="206" cy="54" r="7" fill="#15171C" stroke="#D9AA4E" stroke-width="1.6"/>
-      <circle class="anim-net-ring" cx="274" cy="54" r="15" fill="none" stroke="#F4F2EC" stroke-width="1"/>
-      <circle cx="274" cy="54" r="15" fill="#15171C" stroke="#F4F2EC" stroke-width="1.5"/>
-      <text x="274" y="58" text-anchor="middle" fill="#F4F2EC" font-size="9.5" font-family="IBM Plex Mono">H132</text>
-      <text x="162" y="114" text-anchor="middle" fill="#9D9C95" font-size="10.5" font-family="IBM Plex Mono">Allosteric signal pulse across shortest residue hubs</text>
+      <line x1="48" y1="54" x2="112" y2="28" stroke="rgba(245,242,235,0.22)" stroke-width="1"/>
+      <line x1="112" y1="28" x2="196" y2="28" stroke="rgba(245,242,235,0.22)" stroke-width="1"/>
+      <line x1="196" y1="28" x2="274" y2="54" stroke="rgba(245,242,235,0.22)" stroke-width="1"/>
+      <line x1="48" y1="54" x2="112" y2="80" stroke="rgba(245,242,235,0.22)" stroke-width="1"/>
+      <line x1="112" y1="80" x2="196" y2="80" stroke="rgba(245,242,235,0.22)" stroke-width="1"/>
+      <line x1="196" y1="80" x2="274" y2="54" stroke="rgba(245,242,235,0.22)" stroke-width="1"/>
+      <line x1="112" y1="28" x2="196" y2="80" stroke="rgba(245,242,235,0.16)" stroke-width="1"/>
+      <line x1="48" y1="54" x2="274" y2="54" stroke="rgba(219,173,82,0.38)" stroke-width="1.8"/>
+      <line class="anim-net-pulse" x1="48" y1="54" x2="274" y2="54" stroke="#DBAD52" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="48" cy="54" r="15" fill="#0B0D11" stroke="#DBAD52" stroke-width="1.6"/>
+      <text x="48" y="58" text-anchor="middle" fill="#DBAD52" font-size="9.5" font-family="IBM Plex Mono">α10</text>
+      <circle cx="112" cy="28" r="4" fill="#9D9B93"/><circle cx="196" cy="28" r="4" fill="#9D9B93"/>
+      <circle cx="112" cy="80" r="4" fill="#9D9B93"/><circle cx="196" cy="80" r="4" fill="#9D9B93"/>
+      <circle cx="128" cy="54" r="7" fill="#0B0D11" stroke="#DBAD52" stroke-width="1.6"/>
+      <circle cx="206" cy="54" r="7" fill="#0B0D11" stroke="#DBAD52" stroke-width="1.6"/>
+      <circle class="anim-net-ring" cx="274" cy="54" r="15" fill="none" stroke="#F5F2EB" stroke-width="1"/>
+      <circle cx="274" cy="54" r="15" fill="#0B0D11" stroke="#F5F2EB" stroke-width="1.5"/>
+      <text x="274" y="58" text-anchor="middle" fill="#F5F2EB" font-size="9.5" font-family="IBM Plex Mono">H132</text>
+      <text x="162" y="114" text-anchor="middle" fill="#9D9B93" font-size="10.5" font-family="IBM Plex Mono">Allosteric signal pulse across shortest residue hubs</text>
     </svg>`,
     src: "Felline, Seeber & Fanelli (2020) · Clementel (2022) · Yang (2010)"
   },
   {
-    alt: "Chosen over AMBER & NAMD · Eastman (2017), Abraham (2015)",
+    alt: "vs. AMBER · NAMD · Eastman (2017), Abraham (2015)",
     chosen: "OpenMM or GROMACS",
     reasons: [
       "Free open-source GPU engines suited to college workstations",
@@ -1604,22 +1629,22 @@ const SRV2_TABS = [
     asideH: "Explicit-solvent check if compute permits",
     asideP: "Keeping MD strictly optional guarantees core completion in Stages 1–3, with explicit-solvent validation as an extension.",
     svg: `<svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Animated explicit solvent molecular dynamics box">
-      <rect x="44" y="14" width="252" height="78" rx="4" fill="none" stroke="rgba(244,242,236,0.42)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <rect x="44" y="14" width="252" height="78" rx="4" fill="none" stroke="rgba(245,242,235,0.42)" stroke-width="1.2" stroke-dasharray="4 3"/>
       <g class="anim-md-a">
-        <text x="62" y="34" fill="rgba(25,168,157,0.72)" font-size="9.5" font-family="IBM Plex Mono">H₂O</text>
-        <text x="248" y="78" fill="rgba(25,168,157,0.72)" font-size="9.5" font-family="IBM Plex Mono">H₂O</text>
-        <circle cx="94" cy="64" r="2.2" fill="rgba(25,168,157,0.55)"/>
+        <text x="62" y="34" fill="rgba(23,168,157,0.75)" font-size="9.5" font-family="IBM Plex Mono">H₂O</text>
+        <text x="248" y="78" fill="rgba(23,168,157,0.75)" font-size="9.5" font-family="IBM Plex Mono">H₂O</text>
+        <circle cx="94" cy="64" r="2.2" fill="rgba(23,168,157,0.58)"/>
       </g>
       <g class="anim-md-b">
-        <text x="246" y="34" fill="rgba(244,242,236,0.45)" font-size="9.5" font-family="IBM Plex Mono">300 K</text>
-        <text x="60" y="78" fill="rgba(244,242,236,0.45)" font-size="9.5" font-family="IBM Plex Mono">Na⁺/Cl⁻</text>
-        <circle cx="242" cy="54" r="2.2" fill="rgba(25,168,157,0.55)"/>
+        <text x="246" y="34" fill="rgba(245,242,235,0.48)" font-size="9.5" font-family="IBM Plex Mono">300 K</text>
+        <text x="60" y="78" fill="rgba(245,242,235,0.48)" font-size="9.5" font-family="IBM Plex Mono">Na⁺/Cl⁻</text>
+        <circle cx="242" cy="54" r="2.2" fill="rgba(23,168,157,0.58)"/>
       </g>
       <g class="anim-md-box">
-        <rect x="116" y="36" width="108" height="34" rx="3" fill="#0D0E11" stroke="#D9AA4E" stroke-width="1.5"/>
-        <text x="170" y="57" text-anchor="middle" fill="#F4F2EC" font-size="10.5" font-family="IBM Plex Mono">IDH1 + drug</text>
+        <rect x="116" y="36" width="108" height="34" rx="3" fill="#0A0B0E" stroke="#DBAD52" stroke-width="1.5"/>
+        <text x="170" y="57" text-anchor="middle" fill="#F5F2EB" font-size="10.5" font-family="IBM Plex Mono">IDH1 + drug</text>
       </g>
-      <text x="170" y="114" text-anchor="middle" fill="#9D9C95" font-size="10.5" font-family="IBM Plex Mono">Explicit thermal solvent · independent replicates</text>
+      <text x="170" y="114" text-anchor="middle" fill="#9D9B93" font-size="10.5" font-family="IBM Plex Mono">Explicit thermal solvent · independent replicates</text>
     </svg>`,
     src: "Eastman (2017) · Abraham (2015) · Konteatis (2020)"
   }
@@ -1885,7 +1910,7 @@ function show(i) {
   if (!scName) scheduleIdlePrebake(460);
 }
 
-/* Slide 03 live 3D metabolite toggle (α-KG ↔ D-2-HG) + visual cascade feedback */
+/* Slide 03 live 3D metabolite toggle (α-KG ↔ D-2-HG) */
 function setMetabMode(mut) {
   state.metab = mut ? "d2hg" : "akg";
   $("#pm-mut").setAttribute("aria-pressed", mut);
@@ -1894,11 +1919,11 @@ function setMetabMode(mut) {
   $("#metabFoot").classList.toggle("is-akg", !mut);
   $("#bioCascade").classList.toggle("is-akg", !mut);
   $("#mfHead").textContent = mut
-    ? "D-2-hydroxyglutarate (D-2-HG) · C2–OH chiral centre"
-    : "α-Ketoglutarate (α-KG) · C2=O ketone cofactor";
+    ? "D-2-hydroxyglutarate (D-2-HG)"
+    : "α-Ketoglutarate (α-KG)";
   $("#mfBody").textContent = mut
-    ? "Just one bond changes: R132H reduces α-KG’s ketone into a chiral hydroxyl, turning a normal fuel into a cancer signal (Dang et al., 2009)."
-    : "Normal wild-type IDH1 produces α-KG, an essential cofactor that keeps TET and JmjC demethylases running (Xu et al., 2011).";
+    ? "One bond shifts: C2=O ketone becomes a chiral C2–OH hydroxyl (Dang et al., 2009)."
+    : "Normal wild-type cofactor that keeps TET and JmjC demethylases active (Xu et al., 2011).";
   $("#cas1T").textContent = mut
     ? "Mutant IDH1 makes D-2-HG instead of α-KG"
     : "Normal IDH1 produces α-KG cofactor";
@@ -1922,8 +1947,8 @@ function setMolView(mode) {
   $("#mols3dWrap").hidden = !is3d;
   $("#s-mols").classList.toggle("has3d", is3d);
   const s7src = is3d
-    ? "PDB 6VEI (9UO) · PDB 8T7O (IV3) · PDB 6U4J (PWV · 2 copies) · drag to rotate, scroll to zoom"
-    : "Lipinski (2001) · McCoy (2024) · Konteatis (2020) · Caravella (2020) · click any 2D drawing to enlarge";
+    ? "PDB 6VEI (9UO) · PDB 8T7O (IV3) · PDB 6U4J (PWV · 2 copies)"
+    : "Lipinski (2001) · McCoy (2024) · Konteatis (2020) · Caravella (2020)";
   $("#s-mols").dataset.src = s7src;
   if (cur >= 0 && slides[cur].id === "s-mols") {
     srcEl.textContent = s7src;
@@ -2098,7 +2123,7 @@ function viewer() {
   try { Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => targetDpr }); } catch (e) {}
   try {
     V = $3Dmol.createViewer(viewerEl, {
-      backgroundColor: 0x0D0E11,
+      backgroundColor: 0x0A0B0E,
       antialias: !GPU.soft,
       cartoonQuality: CAP_MODE ? 10 : (GPU.high ? 7 : 5)
     });
@@ -2187,7 +2212,7 @@ function applyMetabStyle(m, isMut) {
     sphere: { colorscheme: { prop: "elem", map }, scale: 0.28 }
   });
   V.addStyle({ model: m, atom: isMut ? ["C4", "O3", "H7"] : ["C4", "O3"] }, {
-    sphere: { color: isMut ? "#D9443A" : "#D9AA4E", scale: 0.36 }
+    sphere: { color: isMut ? "#D9443A" : "#DBAD52", scale: 0.36 }
   });
 }
 
@@ -2238,7 +2263,7 @@ function applyCutawayStyle(m, ligSel, col, camDir, keepResList, o = {}) {
   });
   for (const [resi, chain] of keepResList) {
     V.addStyle({ model: m, chain, resi, not: { atom: ["N", "C", "O"] } }, {
-      stick: { colorscheme: { prop: "elem", map: { C: "#EAE8E1", N: "#8FB8FF", O: "#E85B5B", S: "#D9AA4E" } }, radius: 0.19 }
+      stick: { colorscheme: { prop: "elem", map: { C: "#EAE8E1", N: "#8FB8FF", O: "#E85B5B", S: "#DBAD52" } }, radius: 0.19 }
     });
   }
 }
@@ -2300,13 +2325,13 @@ function clearDecor() {
 function label(text, pos, opt = {}) {
   const fs = Math.max(13, Math.round(uPx() * (opt.fontSize || 11.8) / 12 * 1.02));
   V.addLabel(text, Object.assign({
-    position: pos, font: "IBM Plex Mono", fontColor: "#F4F2EC",
-    backgroundColor: "#0D0E11", backgroundOpacity: 0.94,
+    position: pos, font: "IBM Plex Mono", fontColor: "#F5F2EB",
+    backgroundColor: "#0A0B0E", backgroundOpacity: 0.94,
     borderThickness: 1.0, borderColor: "#48494D",
     padding: Math.round(fs * 0.32), inFront: true, alignment: "center"
   }, opt, { fontSize: fs }), null, true);
 }
-function dash(a, b, col = "#F4F2EC", r = 0.072) {
+function dash(a, b, col = "#F5F2EB", r = 0.072) {
   V.addCylinder({
     start: { x: a.x, y: a.y, z: a.z }, end: { x: b.x, y: b.y, z: b.z },
     radius: r, color: col, dashed: true, dashLength: 0.26, gapLength: 0.18, fromCap: 1, toCap: 1
@@ -2557,18 +2582,15 @@ function resetCurrentCamera() {
 $("#hud-pause").onclick = toggleUserPause;
 $("#hud-reset").onclick = resetCurrentCamera;
 
-const hideDragHint = () => $("#dragHint").classList.add("gone");
 stageEl.addEventListener("pointerdown", () => {
   lastNavTime = performance.now();
   Rig.held = true; clearTimeout(Rig.resumeT); clearTimeout(Rig.idleDelayT);
   if (Rig.mode === "idle" || Rig.mode === "fly") Rig.stop();
-  hideDragHint();
 });
 stageEl.addEventListener("wheel", () => {
   lastNavTime = performance.now();
   Rig.held = true; clearTimeout(Rig.resumeT); clearTimeout(Rig.idleDelayT);
   if (Rig.mode === "idle" || Rig.mode === "fly") Rig.stop();
-  hideDragHint();
   Rig.resumeT = setTimeout(() => { Rig.held = false; Rig.beginIdle(); }, 3500);
 }, { passive: true });
 addEventListener("pointerup", () => {
@@ -2689,10 +2711,10 @@ async function scene(name, sid, isInSlideToggle = false) {
       label(
         isMut ? "C2–OH (chiral D-centre)" : "C2 = O (ketone)",
         { x: o3.x, y: o3.y - 1.35, z: o3.z },
-        { fontSize: 12.0, borderColor: isMut ? "#CC3C2E" : "#D9AA4E" }
+        { fontSize: 12.0, borderColor: isMut ? "#CC3C2E" : "#DBAD52" }
       );
     }
-    setTag(isMut ? "D-2-HG · 148 Da (oncometabolite)" : "α-KG · 146 Da (normal cofactor)");
+    setTag(isMut ? "D-2-HG · 148 Da" : "α-KG · 146 Da");
     preset = { cacheKey: `metab:${state.metab}`, m, atomSel: {}, zoom: 0.72, rot: qAxis(1, 0, 0, 14) };
     idle = "spinFast";
 
