@@ -647,6 +647,19 @@ h1, h2, h3, p { margin: 0; }
 .s280-val { text-align: right; font: 600 13.5px/1 var(--mono); color: var(--ink-l); font-variant-numeric: tabular-nums; }
 
 /* ── Slide 10 Structure Switcher ── */
+.cas-meta {
+  font: 400 max(12.5px, calc(var(--u) * 1.00))/1.3 var(--mono);
+  color: var(--dim-l); margin-bottom: calc(var(--u) * .65);
+  padding-bottom: calc(var(--u) * .5); border-bottom: 1px solid var(--hair-l);
+}
+.ctrl-note {
+  margin-top: calc(var(--u) * .45);
+  border-left: 2px solid var(--a10);
+  padding-left: 12px;
+  font: 400 max(14px, calc(var(--u) * 1.18))/1.4 var(--display);
+  color: var(--dim-d);
+}
+.ctrl-note b { color: var(--ink-d); font-weight: 500; }
 .sw { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(var(--u) * .78); }
 .sw button {
   all: unset; cursor: pointer;
@@ -936,10 +949,9 @@ td.c { color: var(--dim); }
   <div class="row">
     <button class="brand" id="nav-home" title="Cover slide">IDH1 R132H</button>
     <button data-sec="Literature"><span class="k">01</span>Literature</button>
-    <button data-sec="Protein"><span class="k">02</span>Protein &amp; Drugs</button>
-    <button data-sec="Gap"><span class="k">03</span>Gap</button>
-    <button data-sec="Servers"><span class="k">04</span>Servers</button>
-    <button data-sec="Plan"><span class="k">05</span>Plan</button>
+    <button data-sec="Gap"><span class="k">02</span>Gap &amp; Question</button>
+    <button data-sec="Review"><span class="k">03</span>Software Review</button>
+    <button data-sec="Plan"><span class="k">04</span>Project Plan</button>
   </div>
   <div class="line"><b id="nav-prog"></b></div>
 </nav>
@@ -983,15 +995,14 @@ td.c { color: var(--dim); }
 
 <!-- 02 OUTLINE -->
 <section class="slide" id="s-outline" data-tone="light" data-scene="" data-label="Outline"
-  data-src="Aligned 1:1 with the written Literature Review & Project Plan (33 references)">
+  data-src="Aligned 1:1 with the written Literature Review & Project Plan (34 references)">
   <div class="col stretch" style="gap:calc(var(--u)*1.4)">
-    <div class="eyebrow st d1">Overview</div>
+    <div class="eyebrow st d1">Literature Review Plan · Four Parts</div>
     <div class="rows toc i">
-      <button class="r st d1" data-jump="s-problem"><span class="n">01</span><span class="t">Literature</span><span class="s">How one mutation drives cancer, and how drugs help</span><span class="go">→</span></button>
-      <button class="r st d2" data-jump="s-dimer"><span class="n">02</span><span class="t">Protein &amp; Drugs</span><span class="s">Where the three approved inhibitors bind and differ</span><span class="go">→</span></button>
-      <button class="r st d3" data-jump="s-four"><span class="n">03</span><span class="t">Gap</span><span class="s">What single crystal snapshots still leave unanswered</span><span class="go">→</span></button>
-      <button class="r st d4" data-jump="s-srv1"><span class="n">04</span><span class="t">Servers</span><span class="s">Which computational servers I chose — and why</span><span class="go">→</span></button>
-      <button class="r st d5" data-jump="s-plan"><span class="n">05</span><span class="t">Plan</span><span class="s">Core workflow, controls and testable outcomes</span><span class="go">→</span></button>
+      <button class="r st d1" data-jump="s-problem"><span class="n">01</span><span class="t">Literature</span><span class="s">What I read: the mutation, three clinical drugs &amp; their crystal poses</span><span class="go">→</span></button>
+      <button class="r st d2" data-jump="s-question"><span class="n">02</span><span class="t">Gap &amp; Question</span><span class="s">What current crystal studies miss — and my achievable question</span><span class="go">→</span></button>
+      <button class="r st d3" data-jump="s-srv1"><span class="n">03</span><span class="t">Software Review</span><span class="s">Software categories compared, and why I picked these exact servers</span><span class="go">→</span></button>
+      <button class="r st d4" data-jump="s-plan"><span class="n">04</span><span class="t">Project Plan</span><span class="s">Exactly what I will do (Steps A, B, C), two controls &amp; expected answers</span><span class="go">→</span></button>
     </div>
   </div>
 </section>
@@ -1017,6 +1028,7 @@ td.c { color: var(--dim); }
     </div>
 
     <div class="cascade" id="bioCascade" style="grid-column:4 / span 3">
+      <div class="cas-meta st d1">IDH1 = isocitrate dehydrogenase 1 · R132H = single swap (Arg132 → His)</div>
       <div class="cas-step hl st d1">
         <span class="cn">01</span>
         <div><div class="ct" id="cas1T">Mutant IDH1 makes D-2-HG instead of α-KG</div><div class="cs" id="cas1S">Nearly identical shape — acts as a molecular decoy</div></div>
@@ -1040,34 +1052,34 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 04 CLINICAL EVIDENCE -->
+<!-- 04 CLINICAL EVIDENCE (All 3 approved drugs introduced cleanly!) -->
 <section class="slide" id="s-clinical" data-tone="light" data-sec="Literature" data-scene="" data-label="Clinical evidence"
-  data-src="Rohle (2013) · DiNardo (2018) · Mellinghoff (2023a,b) · Intlekofer (2018) · Harding (2018)">
+  data-src="Rohle (2013) · DiNardo (2018) · de Botton (2023) · Mellinghoff (2023a,b) · Intlekofer & Harding (2018)">
   <div class="col" style="gap:calc(var(--u)*1.8)">
     <div style="display:grid; gap:calc(var(--u)*0.55)">
       <div class="eyebrow st d1">Clinical Impact</div>
-      <h2 class="ttl st d2" style="max-width:27ch">Approved drugs work in patients, yet tumours can still escape</h2>
+      <h2 class="ttl st d2" style="max-width:27ch">Three approved drugs help patients, yet tumours can escape</h2>
     </div>
     <div class="tline-wrap">
       <div class="tline-rail"></div>
       <div class="tline">
         <div class="e st d1"><span class="kicker">Preclinical</span><span class="y">2013</span><span class="h">Proof of concept</span><span class="sub">Blocking R132H cut D-2-HG and let glioma cells mature again.</span></div>
-        <div class="e st d2"><span class="kicker">Blood · AML</span><span class="y">2018</span><span class="h">Ivosidenib</span><span class="sub">Delivered durable remissions in relapsed IDH1-mutant leukaemia.</span></div>
-        <div class="e st d3"><span class="kicker">Brain · &gt;90% ↓</span><span class="y">2023</span><span class="h">Vorasidenib</span><span class="sub">Cut glioma 2-HG by &gt;90% and extended progression-free survival.</span></div>
-        <div class="e warn st d4"><span class="kicker">Relapse</span><span class="y">Escape</span><span class="h">Clinical limit</span><span class="sub">Pocket mutations (S280F) or switching to IDH2 restores D-2-HG.</span></div>
+        <div class="e st d2"><span class="kicker">Blood · AML</span><span class="y">2018–22</span><span class="h">Ivosidenib &amp; Olutasidenib</span><span class="sub">Both approved for IDH1-mutant leukaemia with durable complete remissions.</span></div>
+        <div class="e st d3"><span class="kicker">Brain · &gt;90% ↓</span><span class="y">2023</span><span class="h">Vorasidenib</span><span class="sub">Cut glioma 2-HG by &gt;90% and extended progression-free survival (INDIGO).</span></div>
+        <div class="e warn st d4"><span class="kicker">Relapse</span><span class="y">Escape</span><span class="h">Clinical limit</span><span class="sub">Second-site pocket mutations or switching to IDH2 restores D-2-HG.</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 05 DIMER -->
-<section class="slide has3d" id="s-dimer" data-tone="dark" data-sec="Protein" data-scene="dimer" data-scrim="left" data-label="The homodimer"
+<section class="slide has3d" id="s-dimer" data-tone="dark" data-sec="Literature" data-scene="dimer" data-scrim="left" data-label="The homodimer"
   data-src="PDB 6VEI, Konteatis (2020) · Yang (2010)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; max-width:34ch">
       <div class="eyebrow st d1">Target Architecture</div>
       <h2 class="ttl sm st d2">IDH1 works as a pair of identical protein chains</h2>
-      <p class="sub st d3">The golden α10 helix (residues 271–286) acts like a hinge switch controlling the active site (Yang et al., 2010).</p>
+      <p class="sub st d3">The golden α10 helix (271–286) sits between the two chains and switches the distant active sites (His132) on or off (Yang et al., 2010).</p>
       <div class="ctrls i st d4">
         <button class="tg" id="t-a10" aria-pressed="true">α10 switch</button>
         <button class="tg" id="t-drug" aria-pressed="true">Inhibitor</button>
@@ -1085,17 +1097,17 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 06 ALLOSTERIC POCKET -->
-<section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Protein" data-scene="pocket" data-scrim="left" data-label="Allosteric pocket"
+<!-- 06 ALLOSTERIC POCKET (Bioanalytical Hook #1: KD ≠ IC50) -->
+<section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Literature" data-scene="pocket" data-scrim="left" data-label="Allosteric pocket"
   data-src="PDB 6VEI, Konteatis (2020) · McCoy (2024) · Liu (2023)">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 2">
       <div class="eyebrow st d1">Allosteric Site</div>
       <h2 class="ttl sm st d2">Drugs bind between the chains, far from the active site</h2>
-      <p class="sub st d3">Tighter binding at the interface does not automatically predict stronger enzyme inhibition (Liu et al., 2023).</p>
+      <p class="sub st d3">Instead of plugging the active site directly, all three drugs wedge between the α10 helices and shut down catalysis from 15–20 Å away.</p>
       <div class="dist-note st d3">
-        <b>15–20 Å remote control</b>
-        <span>Interface pocket → distant His132 active sites</span>
+        <b>Binding (KD) ≠ Inhibition (IC50)</b>
+        <span>Tighter binding alone does not guarantee stronger enzyme shut-off (Liu et al., 2023).</span>
       </div>
       <div class="ctrls i st d4">
         <button class="tg" id="t-cont" aria-pressed="true">Contacts</button>
@@ -1105,14 +1117,14 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 07 THREE APPROVED INHIBITORS — LIVE ANIMATED LIPINSKI RULER + 2D/3D TOGGLE -->
-<section class="slide" id="s-mols" data-tone="light" data-sec="Protein" data-scene="" data-label="Three drugs · Lipinski & 3D"
+<!-- 07 THREE APPROVED INHIBITORS — SIZE, STOICHIOMETRY & LIPINSKI/BBB CONTEXT -->
+<section class="slide" id="s-mols" data-tone="light" data-sec="Literature" data-scene="" data-label="Three drugs · Size & 3D"
   data-src="Lipinski (2001) · McCoy (2024) · Konteatis (2020) · Caravella (2020)">
   <div class="col" style="gap:calc(var(--u)*1.0)">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap" class="st d1">
       <div style="display:grid; gap:calc(var(--u)*0.45)">
-        <div class="eyebrow">Drug-Likeness &amp; Reach</div>
-        <h2 class="ttl sm" style="max-width:34ch">Drug size determines where each inhibitor can go</h2>
+        <div class="eyebrow">Three Approved Drugs · Size &amp; Reach</div>
+        <h2 class="ttl sm" style="max-width:34ch">Molecular size shapes clinical reach and copy number</h2>
       </div>
       <div class="seg i" data-seg aria-label="Switch between 2D structures and 3D conformations">
         <button id="mv-2d" aria-pressed="true">2D structures</button>
@@ -1129,7 +1141,7 @@ td.c { color: var(--dim); }
           <div class="pic"><img src="ivosidenib.svg" style="--w:582" alt="2D structure of ivosidenib"></div>
           <div class="cap">
             <div class="top-row"><span class="nm"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib</span><span class="mw-txt">583 Da · 1 copy</span></div>
-            <span class="mt">Blood (AML) · H-bonds Ser280 (8T7O)</span>
+            <span class="mt">Blood (AML) · largest scaffold (PDB 8T7O)</span>
           </div>
         </button>
         <button class="mol st d2" data-mol="vor" style="--accent:var(--vor)" aria-label="Enlarge vorasidenib 2D structure">
@@ -1137,7 +1149,7 @@ td.c { color: var(--dim); }
           <div class="pic"><img src="vorasidenib.svg" style="--w:400" alt="2D structure of vorasidenib"></div>
           <div class="cap">
             <div class="top-row"><span class="nm"><i class="dot" style="background:var(--vor)"></i>Vorasidenib</span><span class="mw-txt">415 Da · 1 copy</span></div>
-            <span class="mt">Brain (Glioma) · bridges Gln277 (6VEI)</span>
+            <span class="mt">Brain (Glioma) · engineered for BBB (PDB 6VEI)</span>
           </div>
         </button>
         <button class="mol st d3" data-mol="olu" style="--accent:var(--olu)" aria-label="Enlarge olutasidenib 2D structure">
@@ -1145,20 +1157,20 @@ td.c { color: var(--dim); }
           <div class="pic"><img src="olutasidenib.svg" style="--w:513" alt="2D structure of olutasidenib"></div>
           <div class="cap">
             <div class="top-row"><span class="nm"><i class="dot" style="background:var(--olu)"></i>Olutasidenib</span><span class="mw-txt">355 Da · 2 copies</span></div>
-            <span class="mt">Blood (AML) · no Ser280 H-bond (6U4J)</span>
+            <span class="mt">Blood (AML) · compact, 2 fit in pocket (PDB 6U4J)</span>
           </div>
         </button>
       </div>
 
       <div class="lip-ruler-box st d4">
         <div class="lip-top">
-          <span class="lt-k">Lipinski’s Rule of 5 &amp; Brain Penetration</span>
-          <span class="lt-sub">Compact size (&lt; 450 Da) lets vorasidenib cross the blood–brain barrier for glioma; 583 Da ivosidenib treats AML (Lipinski et al., 2001).</span>
+          <span class="lt-k">Clinical Context · Lipinski &amp; Brain Barrier</span>
+          <span class="lt-sub">Ivosidenib works orally in blood despite &gt; 500 Da; shrinking vorasidenib below 450 Da enabled brain entry for glioma (Lipinski et al., 2001).</span>
         </div>
         <div class="lip-track" id="lipTrack">
           <div class="lip-bar"></div>
           <div class="lip-tick" style="left:50%"><span>450 Da · brain barrier</span></div>
-          <div class="lip-tick" style="left:66.7%"><span>500 Da · Lipinski limit</span></div>
+          <div class="lip-tick" style="left:66.7%"><span>500 Da · Lipinski guideline</span></div>
           <div class="lip-pin" data-mw="355" data-pin="olu"><span class="lp-lbl">Olu · 355</span><span class="lp-dot" style="background:var(--olu)"></span></div>
           <div class="lip-pin" data-mw="415" data-pin="vor"><span class="lp-lbl">Vor · 415</span><span class="lp-dot" style="background:var(--vor)"></span></div>
           <div class="lip-pin" data-mw="583" data-pin="ivo"><span class="lp-lbl">Ivo · 583</span><span class="lp-dot" style="background:var(--ivo)"></span></div>
@@ -1178,7 +1190,7 @@ td.c { color: var(--dim); }
           </button>
           <button class="lig3d-btn" data-lig="ivo" aria-pressed="false" style="--accent:var(--ivo)">
             <div class="top"><span class="nm"><i class="dot" style="background:var(--ivo)"></i>Ivosidenib (IV3)</span><span class="mw">583 Da · &gt; 500 Da Ro5</span></div>
-            <span class="dt">Larger multi-ring drug above Lipinski’s 500 Da guideline (1 copy).</span>
+            <span class="dt">Larger multi-ring oral AML drug exceeding the 500 Da guideline (1 copy).</span>
           </button>
           <button class="lig3d-btn" data-lig="olu" aria-pressed="false" style="--accent:var(--olu)">
             <div class="top"><span class="nm"><i class="dot" style="background:var(--olu)"></i>Olutasidenib (PWV)</span><span class="mw">355 Da · 2 copies</span></div>
@@ -1191,7 +1203,7 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 08 SAME POCKET, DIFFERENT CONTACTS -->
-<section class="slide has3d" id="s-poses" data-tone="dark" data-sec="Protein" data-scene="drug" data-scrim="right" data-label="Different contacts"
+<section class="slide has3d" id="s-poses" data-tone="dark" data-sec="Literature" data-scene="drug" data-scrim="right" data-label="Different contacts"
   data-src="PDB 8T7O, McCoy (2024) · PDB 6VEI, Konteatis (2020) · PDB 6U4J, Caravella (2020)">
   <div class="grid6">
     <div class="col" style="grid-column:4 / span 3; padding-left:calc(var(--u)*3.4)">
@@ -1217,13 +1229,13 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 09 CLINICAL CONTEXT: SER280 & ANIMATED S280F DATA -->
-<section class="slide has3d" id="s-ser" data-tone="light" data-sec="Protein" data-scene="ser" data-label="Clinical context: Ser280"
+<section class="slide has3d" id="s-ser" data-tone="light" data-sec="Literature" data-scene="ser" data-label="Clinical context: Ser280"
   data-src="PDB 8T7O, McCoy (2024) · Intlekofer (2018) · Reinbold (2022) — clinical context only">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; gap:calc(var(--u)*1.15); align-self:center">
       <div class="eyebrow st d1">Clinical Example · Outside Core Workflow</div>
-      <h2 class="ttl sm st d2">Why losing one H-bond matters</h2>
-      <p class="sub st d3">Mutating Ser280 (S280F) breaks ivosidenib’s anchor — yet olutasidenib still shuts down D-2-HG because it does not rely on Ser280.</p>
+      <h2 class="ttl sm st d2">Why small contact shifts matter</h2>
+      <p class="sub st d3">Losing one Ser280 bond (S280F) breaks ivosidenib while olutasidenib stays active — showing why comparing all three drugs systematically matters.</p>
       <div class="s280-block st d4">
         <div class="lbl">Residual D-2-HG in LN18 cells at 5 <span style="text-transform:none">µM</span> (lower = stronger inhibition)</div>
         <div class="s280-row">
@@ -1245,20 +1257,21 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 10 ONE CRYSTAL PER DRUG -->
-<section class="slide has3d" id="s-four" data-tone="dark" data-sec="Gap" data-scene="four" data-scrim="right" data-label="One crystal per drug"
-  data-src="Yang (2010) · Konteatis (2020) · McCoy (2024) · Caravella (2020) · Hu & Shaldam (2026)">
+<!-- 10 ONE CRYSTAL PER DRUG + PLAIN-ENGLISH CONTROLS INTRO -->
+<section class="slide has3d" id="s-four" data-tone="dark" data-sec="Literature" data-scene="four" data-scrim="right" data-label="One crystal per drug"
+  data-src="Yang (2010) · Konteatis (2020) · McCoy (2024) · Caravella (2020) · Controls: 6ADG (2018), 9YHA (Hu et al., 2026)">
   <div class="grid6">
     <div class="col" style="grid-column:4 / span 3">
-      <div class="eyebrow st d1">Published Structures</div>
-      <h2 class="ttl sm st d2">Each drug is mostly seen in one frozen crystal</h2>
-      <p class="sub st d3">Crystals differ in resolution, copy number and packing — while 2026 work also links adjacent Cys269 to α10.</p>
+      <div class="eyebrow st d1">Published Structures &amp; Controls</div>
+      <h2 class="ttl sm st d2">Each drug is mostly known from one frozen crystal</h2>
+      <p class="sub st d3">Crystals differ in resolution, packing and copy number — so a fair comparison needs explicit structural controls.</p>
       <div class="sw i st d4" id="sw4">
         <button data-pdb="3mar" aria-pressed="true"><span class="id"><i class="dot" style="background:#8E8C84"></i>3MAR</span><span class="d1">No drug · 3.41 Å</span></button>
         <button data-pdb="6vei" aria-pressed="false"><span class="id"><i class="dot" style="background:var(--vor)"></i>6VEI</span><span class="d1">Vorasidenib · 2.10 Å</span></button>
         <button data-pdb="8t7o" aria-pressed="false"><span class="id"><i class="dot" style="background:var(--ivo)"></i>8T7O</span><span class="d1">Ivosidenib · 2.05 Å</span></button>
         <button data-pdb="6u4j" aria-pressed="false"><span class="id"><i class="dot" style="background:var(--olu)"></i>6U4J</span><span class="d1">Olutasidenib · 2.11 Å</span></button>
       </div>
+      <div class="ctrl-note st d5"><b>Two controls:</b> <b>6ADG</b> (second vorasidenib crystal → packing baseline) &amp; <b>9YHA</b> (2026 cryo-EM → crystal-free reference).</div>
     </div>
   </div>
 </section>
@@ -1271,72 +1284,72 @@ td.c { color: var(--dim); }
       <div class="gap-strip">
         <div class="gap-item st d1"><span class="gn">GAP 01</span><span class="gt">Single crystals mix real drug shifts with crystal packing.</span></div>
         <div class="gap-item st d2"><span class="gn">GAP 02</span><span class="gt">All three drugs are rarely tested side by side with one toolkit.</span></div>
-        <div class="gap-item st d3"><span class="gn">GAP 03</span><span class="gt">How the signal travels from α10 to His132 is still unclear.</span></div>
+        <div class="gap-item st d3"><span class="gn">GAP 03</span><span class="gt">How the shut-off signal travels from α10 to His132 is still unclear.</span></div>
       </div>
       <div class="q-box st d4">
-        <div class="eyebrow">Core Research Question</div>
-        <h2 class="big-q">Do ivosidenib, vorasidenib and olutasidenib differ in how they shape the structure, collective motions and residue networks of IDH1 R132H?</h2>
+        <div class="eyebrow">Core Research Question · Doable &amp; Focused</div>
+        <h2 class="big-q">Do ivosidenib, vorasidenib and olutasidenib differ in how they shape the structure, flexibility and residue networks of IDH1 R132H?</h2>
       </div>
       <div class="st d5" style="border-top:1px solid var(--hair-d); padding-top:calc(var(--u)*0.95); display:grid; gap:5px">
         <div class="lbl">Working Hypothesis</div>
-        <p style="font-size:max(18px, calc(var(--u)*1.68)); line-height:1.42; max-width:60ch; color:var(--dim-d)">Distinct stoichiometry and α10 contacts will produce divergent motions and allosteric paths larger than crystal-packing noise (6VEI vs 6ADG).</p>
+        <p style="font-size:max(18px, calc(var(--u)*1.68)); line-height:1.42; max-width:60ch; color:var(--dim-d)">Distinct stoichiometry and α10 contacts will produce structural, flexibility and network shifts larger than our crystal-packing control (6VEI vs 6ADG).</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 SERVER SELECTION I: STRUCTURE & POCKETS -->
-<section class="slide" id="s-srv1" data-tone="light" data-sec="Servers" data-scene="" data-label="Servers I: Structure & pockets"
+<!-- 12 SOFTWARE REVIEW I: STEP A (WHAT EACH DRUG TOUCHES) -->
+<section class="slide" id="s-srv1" data-tone="light" data-sec="Review" data-scene="" data-label="Software Review I: Step A"
   data-src="Meng (2023) · Li & Wei (2024) · Adasme (2021) · Le Guilloux (2009) · Xu (2018) · Tian (2023)">
   <div class="col" style="gap:calc(var(--u)*1.45)">
     <div style="display:grid; gap:calc(var(--u)*0.5)">
-      <div class="eyebrow st d1">Server Selection · Part I</div>
+      <div class="eyebrow st d1">Software Review · Step A — What does each drug touch?</div>
       <h2 class="ttl sm st d2">Tools chosen for structure and pocket analysis</h2>
     </div>
     <div class="srv-grid">
       <div class="srv-col st d2" style="--accent:var(--ivo)">
-        <span class="sc-num" aria-hidden="true">1A</span>
+        <span class="sc-num" aria-hidden="true">A1</span>
         <span class="sc-stage">Visualisation &amp; Contacts</span>
         <div>
           <div class="sc-pick">ChimeraX + PLIP</div>
           <div class="sc-alt">vs. PyMOL · VMD · LigPlot+ · Meng (2023), Adasme (2021)</div>
         </div>
         <div class="sc-reasons">
-          <div class="sc-r"><b>01</b><span>Handles both X-ray crystals and cryo-EM 9YHA in one workspace</span></div>
-          <div class="sc-r"><b>02</b><span>PLIP detects F/Cl halogen bonds missed by basic 2D contact plots</span></div>
-          <div class="sc-r"><b>03</b><span>Unbiased automated rules across 1-copy and 2-copy dimers</span></div>
+          <div class="sc-r"><b>01</b><span>Free academic viewing for X-ray crystals and cryo-EM 9YHA together</span></div>
+          <div class="sc-r"><b>02</b><span>PLIP catches F/Cl halogen bonds missed by basic 2D contact plots</span></div>
+          <div class="sc-r"><b>03</b><span>Same automated cutoffs across 1-copy and 2-copy dimers</span></div>
         </div>
       </div>
       <div class="srv-col st d3" style="--accent:var(--vor)">
-        <span class="sc-num" aria-hidden="true">1B</span>
+        <span class="sc-num" aria-hidden="true">A2</span>
         <span class="sc-stage">Allosteric Pockets</span>
         <div>
           <div class="sc-pick">CavityPlus + PASSer</div>
           <div class="sc-alt">vs. Fpocket (Le Guilloux, 2009) · Xu (2018), Tian (2023)</div>
         </div>
         <div class="sc-reasons">
-          <div class="sc-r"><b>01</b><span>Tests motion-coupled allostery, not pocket shape alone</span></div>
+          <div class="sc-r"><b>01</b><span>Scores coupling to the active site, not pocket shape alone</span></div>
           <div class="sc-r"><b>02</b><span>Physics (CavityPlus) and machine learning (PASSer) cross-check</span></div>
-          <div class="sc-r"><b>03</b><span>Predictions accepted only where they match the real crystal pocket</span></div>
+          <div class="sc-r"><b>03</b><span>Fast browser servers, accepted only at the real crystal pocket</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 13 SERVER SELECTION II: MOTIONS, NETWORKS & OPTIONAL MD -->
-<section class="slide" id="s-srv2" data-tone="dark" data-sec="Servers" data-scene="" data-label="Servers II: Motions, networks & MD"
+<!-- 13 SOFTWARE REVIEW II: STEPS B, C & OPTIONAL D -->
+<section class="slide" id="s-srv2" data-tone="dark" data-sec="Review" data-scene="" data-label="Software Review II: Steps B–D"
   data-src="López-Blanco (2014) · Rodrigues (2021) · Suhre (2004) · Eyal (2015)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap" class="st d1">
       <div style="display:grid; gap:calc(var(--u)*0.5)">
-        <div class="eyebrow">Server Selection · Part II</div>
-        <h2 class="ttl sm">Motions, networks and optional dynamics</h2>
+        <div class="eyebrow">Software Review · Steps B &amp; C — How it flexes &amp; signals</div>
+        <h2 class="ttl sm">Motions, residue networks and optional water check</h2>
       </div>
       <div class="seg i" id="srvTabs" data-seg>
-        <button data-tab="0" aria-pressed="true">01 Motions (NMA)</button>
-        <button data-tab="1" aria-pressed="false">02 Networks</button>
-        <button data-tab="2" aria-pressed="false">03 Optional MD</button>
+        <button data-tab="0" aria-pressed="true">Step B · Motions</button>
+        <button data-tab="1" aria-pressed="false">Step C · Networks</button>
+        <button data-tab="2" aria-pressed="false">Optional D · MD</button>
         <span class="seg-bar"></span>
       </div>
     </div>
@@ -1346,9 +1359,9 @@ td.c { color: var(--dim); }
         <div class="alt-line" id="s2Alt">vs. ElNémo (2004) · ANM 2.0 (2015) · López-Blanco (2014), Rodrigues (2021)</div>
         <div class="chosen" id="s2Chosen">iMODS + DynaMut2</div>
         <div class="rs" id="s2Reasons">
-          <div class="r-item"><b>01</b><span>Internal φ/ψ dihedral angles prevent bond distortion in hinge motion</span></div>
-          <div class="r-item"><b>02</b><span>Two independent servers cross-check flexibility to filter bias</span></div>
-          <div class="r-item"><b>03</b><span>Runs in minutes per dimer across all six crystal &amp; cryo-EM structures</span></div>
+          <div class="r-item"><b>01</b><span>Internal angles avoid distortion; Heavy-Atom mode keeps bound drugs</span></div>
+          <div class="r-item"><b>02</b><span>DynaMut2 standalone NMA cross-checks flexibility without mutations</span></div>
+          <div class="r-item"><b>03</b><span>Fast web servers: runs in minutes across all six dimers</span></div>
         </div>
       </div>
 
@@ -1356,33 +1369,33 @@ td.c { color: var(--dim); }
         <div class="lbl" id="s2AsideK">Concept · Why NMA before MD</div>
         <h3 id="s2AsideH">Harmonic springs first, explicit water second</h3>
         <div class="schem-box" id="s2Svg"></div>
-        <p id="s2AsideP">Elastic springs capture slow dimer opening in minutes; optional Stage 4 MD tests whether those shifts survive in explicit water.</p>
+        <p id="s2AsideP">Elastic springs capture slow dimer opening in minutes; optional Step D MD checks whether shifts survive in explicit water.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 14 PROPOSED PROJECT PLAN -->
+<!-- 14 PROPOSED PROJECT PLAN (Literally Steps A, B, C + Optional D) -->
 <section class="slide" id="s-plan" data-tone="light" data-sec="Plan" data-scene="" data-label="Proposed project plan"
-  data-src="Core Stages 01–03 guarantee completion · Controls: 6ADG (2018) & 9YHA (Hu et al., 2026)">
+  data-src="Core Steps A–C run via free web servers · Controls: 6ADG (2018) & 9YHA (Hu et al., 2026)">
   <div class="steps-wrap" style="display:grid; gap:calc(var(--u)*1.05); grid-template-rows:auto auto 1fr auto auto; height:100%; padding-bottom:calc(var(--u)*0.6)">
     <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px" class="st d1">
-      <h2 class="ttl sm">Project plan: core workflow and extension</h2>
-      <span class="eyebrow">Reproducible Pipeline</span>
+      <h2 class="ttl sm">My project plan: Steps A, B, C — plus optional D</h2>
+      <span class="eyebrow">Realistic &amp; Reproducible</span>
     </div>
     <div class="tier-brackets st d2" aria-hidden="true">
-      <div class="tb core"><span>Core · Stages 01–03</span><small>Fully answers research question</small></div>
-      <div class="tb opt">Optional · Stage 04</div>
+      <div class="tb core"><span>Core Plan · Steps A–C</span><small>Free web servers · 100% doable in timeframe</small></div>
+      <div class="tb opt">Optional · Step D</div>
     </div>
     <div class="steps i" id="stepsPipe">
-      <button class="step st d1" data-stage="0" aria-pressed="true"><span class="ix">01</span><span class="h">Structure</span><span class="q">Compare geometry, contacts and pockets</span><span class="tl">ChimeraX · PLIP · CavityPlus · PASSer</span></button>
-      <button class="step st d2" data-stage="1" aria-pressed="false"><span class="ix">02</span><span class="h">Motion</span><span class="q">Predict large-scale dimer flexibility</span><span class="tl">iMODS · DynaMut2</span></button>
-      <button class="step split-after st d3" data-stage="2" aria-pressed="false"><span class="ix">03</span><span class="h">Network</span><span class="q">Trace α10 → His132 allosteric paths</span><span class="tl">webPSN v2.0</span></button>
-      <button class="step ext st d4" data-stage="3" aria-pressed="false"><span class="ix">04</span><span class="h">Dynamics</span><span class="q">Verify persistence in explicit water</span><span class="tl">OpenMM or GROMACS</span></button>
+      <button class="step st d1" data-stage="0" aria-pressed="true"><span class="ix">Step A</span><span class="h">Structure</span><span class="q">What each drug touches &amp; pocket shape</span><span class="tl">ChimeraX · PLIP · CavityPlus · PASSer</span></button>
+      <button class="step st d2" data-stage="1" aria-pressed="false"><span class="ix">Step B</span><span class="h">Flexibility</span><span class="q">How each drug changes dimer motion</span><span class="tl">iMODS (HA) · DynaMut2 (NMA)</span></button>
+      <button class="step split-after st d3" data-stage="2" aria-pressed="false"><span class="ix">Step C</span><span class="h">Networks</span><span class="q">How the signal travels α10 → His132</span><span class="tl">webPSN v2.0</span></button>
+      <button class="step ext st d4" data-stage="3" aria-pressed="false"><span class="ix">Step D</span><span class="h">Water Check</span><span class="q">Bonus explicit-water test if GPU allows</span><span class="tl">OpenMM or GROMACS</span></button>
     </div>
     <div class="stage-note st d4" id="stageNote">
-      <span class="lbl" id="stageNoteLbl">Deliverable · 01</span>
-      <span id="stageNoteTxt">Cα–Cα distance matrices, PLIP halogen/H-bond tables, and pocket druggability scores across all six PDBs.</span>
+      <span class="lbl" id="stageNoteLbl">Deliverable · A</span>
+      <span id="stageNoteTxt">Cα–Cα distance matrices, PLIP halogen/H-bond tables, and pocket allostery scores across all six PDBs.</span>
     </div>
     <div class="ctl st d5">
       <span class="lbl">Two Controls</span>
@@ -1396,27 +1409,27 @@ td.c { color: var(--dim); }
   <div class="col stretch" style="gap:calc(var(--u)*1.6)">
     <div class="col" style="gap:calc(var(--u)*0.6)">
       <div class="eyebrow st d1">Expected Outcomes</div>
-      <h2 class="ttl st d2" style="max-width:28ch">Clear, testable answers at every stage</h2>
+      <h2 class="ttl st d2" style="max-width:28ch">Clear, testable answers — either way</h2>
     </div>
     <div class="rows">
-      <div class="r three st d2"><span class="n">01</span><span class="t">Drug-specific shapes</span><span class="sub">Supported only if differences between drugs exceed the 6VEI-vs-6ADG crystal-packing baseline.</span></div>
-      <div class="r three st d3"><span class="n">02</span><span class="t">Motions and networks</span><span class="sub">Consensus iMODS, DynaMut2 and webPSN v2.0 outputs will show whether 1-copy vs 2-copy drugs reshape allosteric routes.</span></div>
-      <div class="r three st d4"><span class="n">03</span><span class="t">Optional water check</span><span class="sub">If Stage 4 runs, independent MD replicates verify whether predicted shifts survive thermal water motion.</span></div>
+      <div class="r three st d2"><span class="n">A</span><span class="t">Drug-specific shapes</span><span class="sub">Confirmed only if shifts between drugs exceed the 6VEI-vs-6ADG packing baseline; otherwise crystals alone cannot separate them.</span></div>
+      <div class="r three st d3"><span class="n">B &amp; C</span><span class="t">Motions and wiring</span><span class="sub">Consensus iMODS, DynaMut2 and webPSN v2.0 results will show whether 1-copy vs 2-copy drugs reshape flexibility and α10 → His132 paths.</span></div>
+      <div class="r three st d4"><span class="n">D</span><span class="t">Optional water check</span><span class="sub">If Step D runs, independent MD replicates test whether server-predicted shifts survive thermal water motion.</span></div>
     </div>
   </div>
 </section>
 
 <!-- 16 SUMMARY -->
 <section class="slide has3d" id="s-summary" data-tone="dark" data-scene="summary" data-label="Summary"
-  data-src="Full 33-paper bibliography on Backup B2 (press G) · PDB 6VEI">
+  data-src="Full 34-paper bibliography on Backup B2 (press G) · PDB 6VEI">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; gap:calc(var(--u)*1.4)">
       <div class="eyebrow st d1">Closing</div>
       <h2 class="ttl st d2">Summary</h2>
       <div class="rows">
-        <div class="r three st d2" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Literature</span><span class="sub" style="color:var(--ink-d)">Three approved R132H drugs differ in Lipinski size, stoichiometry and α10 contacts.</span></div>
-        <div class="r three st d3" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Servers</span><span class="sub" style="color:var(--ink-d)">ChimeraX, PLIP, CavityPlus, PASSer, iMODS, DynaMut2 and webPSN v2.0 with 6ADG &amp; 9YHA controls.</span></div>
-        <div class="r three st d4" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Plan</span><span class="sub" style="color:var(--ink-d)">Core Stages 1–3 finish the core question cleanly; replicated MD stays an optional bonus.</span></div>
+        <div class="r three st d2" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Literature</span><span class="sub" style="color:var(--ink-d)">Three approved R132H drugs share one pocket yet differ in size, copy number and α10 anchors.</span></div>
+        <div class="r three st d3" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Review</span><span class="sub" style="color:var(--ink-d)">Selected ChimeraX, PLIP, CavityPlus, PASSer, iMODS, DynaMut2 &amp; webPSN v2.0 over alternatives.</span></div>
+        <div class="r three st d4" style="grid-template-columns:calc(var(--u)*10.5) minmax(0,1fr)"><span class="lbl">Plan</span><span class="sub" style="color:var(--ink-d)">Core Steps A–C with 6ADG &amp; 9YHA controls guarantee a clear answer; water-box MD stays optional.</span></div>
       </div>
       <p class="st d5" style="font:400 calc(var(--u)*2.75)/1.18 var(--editorial); letter-spacing:-0.015em; margin-top:calc(var(--u)*0.3); color:var(--ink-d)">Thank you. Questions welcome<span style="color:var(--a10)">.</span></p>
     </div>
@@ -1444,18 +1457,18 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- B2 BACKUP: FULL 33 LITERATURE REFERENCES -->
-<section class="slide" id="s-b2" data-tone="light" data-scene="" data-label="Backup B2: 33 References"
-  data-src="100% matched to the written Literature Review & Project Plan (33 verified peer-reviewed references)">
+<!-- B2 BACKUP: FULL 34 LITERATURE REFERENCES -->
+<section class="slide" id="s-b2" data-tone="light" data-scene="" data-label="Backup B2: 34 References"
+  data-src="100% matched to the written Literature Review & Project Plan (34 verified peer-reviewed references)">
   <div class="col" style="gap:calc(var(--u)*1.05)">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap">
       <div style="display:grid; gap:calc(var(--u)*0.45)">
         <div class="eyebrow">Backup B2 / Bibliography</div>
-        <h2 class="ttl sm">Literature references (<span id="refCount">33</span>)</h2>
+        <h2 class="ttl sm">Literature references (<span id="refCount">34</span>)</h2>
       </div>
       <div class="seg i" id="refFilter" data-seg>
-        <button data-cat="all" aria-pressed="true">All (33)</button>
-        <button data-cat="bio" aria-pressed="false">Biology &amp; Clinical (8)</button>
+        <button data-cat="all" aria-pressed="true">All (34)</button>
+        <button data-cat="bio" aria-pressed="false">Biology &amp; Clinical (9)</button>
         <button data-cat="str" aria-pressed="false">Structure &amp; Drugs (11)</button>
         <button data-cat="srv" aria-pressed="false">Servers &amp; Methods (14)</button>
         <span class="seg-bar"></span>
@@ -1473,7 +1486,7 @@ td.c { color: var(--dim); }
       <h2 class="ttl sm">Scope and methodological boundaries</h2>
     </div>
     <div class="rows">
-      <div class="r three"><span class="n">01</span><span class="t">Harmonic server models</span><span class="sub">NMA and static networks omit explicit water; optional Stage 4 MD checks persistence in solution.</span></div>
+      <div class="r three"><span class="n">01</span><span class="t">Harmonic server models</span><span class="sub">NMA and static networks omit explicit water; optional Step D MD checks persistence in solution.</span></div>
       <div class="r three"><span class="n">02</span><span class="t">Crystal packing &amp; cofactors</span><span class="sub">Crystals vary in lattice and NADP⁺/NADPH state; 6ADG and cryo-EM 9YHA act as controls.</span></div>
       <div class="r three"><span class="n">03</span><span class="t">Binding affinity ≠ activity</span><span class="sub">Equilibrium KD and catalytic IC50 measure distinct properties (Liu et al., 2023).</span></div>
       <div class="r three"><span class="n">04</span><span class="t">Resistance outside scope</span><span class="sub">S280F crystals carry R132C (not R132H), and IDH2 switching lies outside any IDH1 model.</span></div>
@@ -1524,7 +1537,7 @@ td.c { color: var(--dim); }
 <script>
 (() => {
 "use strict";
-const NOTES = ["Good morning. My name is Ilias Kubedinov, supervised by Aaron Maguire.\nThis presentation outlines my literature review and computational project plan on mutant IDH1 R132H — the protein rotating here, bound to the allosteric drug vorasidenib.", "The talk follows the same simple five-part structure as my written Literature Review Plan: first, the biological and clinical literature I read; second, the dimer target, approved inhibitors and their pocket contacts; third, the specific gap that literature reveals; fourth, a comparative review of computational web servers explaining why I chose each tool; and fifth, the proposed core workflow and expected outcomes.", "Normal IDH1 converts isocitrate into alpha-ketoglutarate, or alpha-KG. In gliomas and acute myeloid leukaemia, the R132H mutation changes a single catalytic reaction: instead of making alpha-KG, it reduces alpha-KG's C2 ketone into a chiral hydroxyl group — forming D-2-hydroxyglutarate, or D-2-HG (Dang et al., 2009).\nYou can toggle between the two 3D molecules right here to see that exact one-bond difference. Because D-2-HG still looks almost identical to alpha-KG, it competitively blocks TET DNA demethylases and JmjC histone demethylases (Xu et al., 2011). Methyl marks build up, differentiation stalls (Turcan et al., 2012; Lu et al., 2012), and because only tumour cells carry R132H, it makes a clean drug target.", "That rationale has translated directly into patients. In 2013, Rohle and colleagues showed a selective inhibitor lowers D-2-HG and restores glioma differentiation. In 2018, ivosidenib produced durable remissions in AML (DiNardo et al., 2018). In 2023, the phase 3 INDIGO trial showed vorasidenib significantly prolonged progression-free survival in low-grade glioma (Mellinghoff et al., 2023a,b).\nOver time, however, tumours can escape through dimer-interface mutations such as S280F or isoform switching to IDH2 (Intlekofer et al., 2018; Harding et al., 2018).", "Structurally, IDH1 functions as an obligate homodimer: Chain A in white and Chain B in charcoal. Each active site sits in a cleft near His132 that closes during catalysis.\nYang and colleagues (2010) showed that the gold segment — residues 271 to 286, called the alpha-10 helix — acts as an off-on switch between a disordered loop and an ordered helix.", "Zooming straight into the centre, all three clinical inhibitors bind between the two alpha-10 helices at the dimer interface — roughly 15 to 20 angstroms away from the active sites.\nThis is classic allosteric inhibition. Yet Liu and colleagues (2023) showed that binding affinity alone does not predict enzymatic potency, and how interface binding communicates to the active site remains unresolved.", "Here are the three approved inhibitors drawn to an identical bond scale: ivosidenib, vorasidenib and olutasidenib.\nA really useful medicinal-chemistry lens here is Lipinski's Rule of 5 (Lipinski et al., 2001): orally active drugs generally stay below 500 daltons, and crossing the blood-brain barrier favours even more compact molecules under 450 daltons. That immediately explains their clinical niches: ivosidenib at 583 daltons exceeds the 500-dalton guideline and primarily treats systemic blood cancer (AML), whereas vorasidenib was engineered down to 415 daltons specifically to penetrate the brain in glioma. Olutasidenib is smaller still at 355 daltons, and we can flip to 3D Molecules to inspect their actual crystal conformations side by side.", "Even inside the exact same pocket, their crystal contacts are completely different.\nIvosidenib binds one copy per dimer and forms a direct hydrogen bond to Ser280 (McCoy et al., 2024). Vorasidenib binds one copy and symmetrically bridges Gln277 across both chains (Konteatis et al., 2020). Olutasidenib binds two copies per dimer without hydrogen-bonding to Ser280 (Caravella et al., 2020).", "Why do such small contact differences matter? One clear clinical illustration is the S280F relapse mutation described by Intlekofer et al. (2018) and measured by Reinbold et al. (2022).\nIn glioma cells, S280F causes residual D-2-HG under ivosidenib to jump from 12.4 percent to 81.1 percent, whereas olutasidenib — which does not bond Ser280 — stays potent at 4.9 percent. Because published S280F crystals carry R132C rather than R132H, I cite S280F strictly as clinical motivation rather than part of my core computational workflow.", "Looking across the structural literature, each drug has mainly been viewed in one isolated crystal: 3MAR without drug, plus 6VEI, 8T7O and 6U4J. They differ simultaneously in resolution, stoichiometry, cofactor oxidation state and crystal packing.\nRecent 2026 papers (Hu et al., 2026; Shaldam et al., 2026) also highlight Cys269 right next to alpha-10 for endogenous palmitoylation and covalent drugs, reinforcing how central this region is.", "That literature exposes three clear gaps: single crystals confound drug effects with crystal packing; the three complexes have rarely been compared side by side under one uniform toolkit; and how interface binding reaches the distant active site remains unresolved.\nMy core, achievable research question is therefore: do ivosidenib, vorasidenib and olutasidenib differ in how they shape the structure, collective motions and residue networks of IDH1 R132H? My hypothesis is that their distinct stoichiometry and alpha-10 contacts produce measurable shifts exceeding the crystal-packing baseline between 6VEI and 6ADG.", "Because this is an in silico project, choosing the right web servers based on literature evidence is central to my plan.\nFor Stage 1A (visualisation and contacts), I reviewed PyMOL, VMD and LigPlot+ and chose UCSF ChimeraX plus PLIP. Meng et al. (2023) and Li & Wei (2024) highlight ChimeraX's unified X-ray and cryo-EM tools, while Adasme et al. (2021) designed PLIP for rule-based 3D contact detection. I picked them because: (a) ChimeraX is free academically and views cryo-EM control 9YHA natively; (b) PLIP detects fluorine and chlorine halogen bonds; and (c) scripted cutoffs remove human bias across 1-copy and 2-copy dimers.\nFor Stage 1B (pockets), Le Guilloux et al. (2009) built Fpocket for pure geometric shape, whereas Xu et al. (2018) added motion-coupled allostery (CorrSite) in CavityPlus and Tian et al. (2023) built ML ensembles in PASSer. Pairing CavityPlus and PASSer gives a physics-plus-ML dual check gated strictly to the crystal site.", "For dynamic motions, networks and optional MD, I compared the leading servers for each step.\nIn Stage 2 (Motions), Suhre & Sanejouand (2004) built ElNemo and Eyal et al. (2015) built ANM 2.0 in Cartesian coordinates, which can distort bond geometry during large swings. Instead I chose iMODS (Lopez-Blanco et al., 2014) — which uses internal dihedral coordinates — paired with DynaMut2 (Rodrigues et al., 2021) so two orthogonal servers cross-check flexibility. Conceptually, normal mode analysis treats residues as masses joined by harmonic springs, revealing slow dimer opening in minutes before investing compute in water-box MD.\nIn Stage 3 (Networks), Clementel et al. (2022) built RING 3.0 for local bond typing, whereas Felline et al. (2020) engineered webPSN v2.0 specifically to trace correlated shortest allosteric paths from alpha-10 to His132.\nFinally, if compute permits, Stage 4 uses open-source OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015) for replicated explicit-solvent MD.", "Putting those servers together gives a clean, tiered four-stage plan. Core Stages 1, 2 and 3 run entirely via free web servers and ChimeraX, guaranteeing I can fully answer my core question within the project timeline. Optional Stage 4 adds replicated explicit-solvent MD only if time and GPU capacity permit.\nThroughout all stages, two published controls guard against crystal artefacts: PDB 6ADG (a second crystal of vorasidenib giving a packing baseline) and PDB 9YHA (an inhibitor-free cryo-EM structure with no crystal lattice).", "Every stage yields a clear, falsifiable reading — and no custom simulations have been run yet.\nFirst, if cross-drug differences exceed the 6VEI-versus-6ADG packing baseline, that supports genuine drug-specific states; if not, static crystals alone cannot distinguish them.\nSecond, consensus iMODS, DynaMut2 and webPSN v2.0 results will reveal whether 1-copy versus 2-copy drugs remodel collective motions and candidate alpha-10-to-His132 pathways differently.\nThird, optional MD will verify whether those predictions persist in explicit water.", "To summarise: the literature shows that IDH1 R132H produces D-2-HG and three approved drugs target its dimer interface with different Lipinski profiles, stoichiometries and alpha-10 contacts.\nI have compared candidate servers across the literature and selected a controlled core plan — ChimeraX, PLIP, CavityPlus, PASSer, iMODS, DynaMut2 and webPSN v2.0 — anchored by 6ADG and cryo-EM 9YHA, with optional MD in OpenMM or GROMACS.\nThank you, and I welcome your questions.", "Backup B1 lists all six published RCSB PDB depositions planned for the study: four core R132H dimers (3MAR, 6VEI, 8T7O, 6U4J) plus the two explicit controls — 6ADG for crystal-to-crystal baseline and 9YHA for lattice-free cryo-EM reference.", "Backup B2 displays all 33 peer-reviewed references matched one-to-one with my written Literature Review and Project Plan, filterable across disease biology, structural chemistry and computational servers.", "Backup B3 summarises four honest methodological boundaries: NMA and static networks assume a harmonic basin without explicit water (why optional MD is planned); crystals differ in lattice and cofactor oxidation state (handled via 6ADG and 9YHA); binding KD and catalytic IC50 are never equated directly; and resistance mutations such as R132C/S280F or IDH2 switching lie outside the core R132H model."];
+const NOTES = ["Good morning. My name is Ilias Kubedinov, supervised by Aaron Maguire.\nThis presentation sets out my Literature Review and Project Plan on mutant IDH1 R132H — shown rotating here bound to the allosteric inhibitor vorasidenib.", "I kept the structure intentionally simple — literally Literature, Gap & Question, Software Review, and Project Plan:\nFirst, what I read in the literature about IDH1 R132H and the three approved drugs. Second, the clear gap that literature leaves open and my achievable research question. Third, the computational software categories I reviewed and why I chose these exact servers. And fourth, my doable step-by-step plan — Steps A, B and C — with controls and clear outcomes.", "IDH1 stands for isocitrate dehydrogenase 1, a normal metabolic enzyme that produces alpha-ketoglutarate, or alpha-KG. In gliomas and acute myeloid leukaemia, a single amino-acid swap at position 132 — arginine to histidine, R132H — changes its reaction. Instead of making alpha-KG, it reduces alpha-KG's ketone into a chiral hydroxyl group, producing the oncometabolite D-2-hydroxyglutarate, or D-2-HG (Dang et al., 2009).\nToggling between the two 3D molecules shows that single-bond shift. Because D-2-HG mimics alpha-KG, it jams TET DNA demethylases and JmjC histone demethylases (Xu et al., 2011). Methyl marks accumulate, cells fail to mature (Turcan et al., 2012; Lu et al., 2012), and because only tumour cells carry R132H, it is an ideal drug target.", "That biology has translated into three approved drugs. In 2013, Rohle and colleagues showed selective R132H inhibition cuts D-2-HG and restores glioma differentiation. In 2018 and 2022, ivosidenib and olutasidenib were both approved for IDH1-mutant acute myeloid leukaemia, achieving durable remissions (DiNardo et al., 2018; de Botton et al., 2023). Then in 2023, the phase 3 INDIGO trial showed vorasidenib cuts glioma 2-HG by over 90 percent and prolongs progression-free survival (Mellinghoff et al., 2023a,b).\nHowever, tumours can eventually escape through second-site pocket mutations or switching to IDH2 (Intlekofer et al., 2018; Harding et al., 2018).", "Structurally, IDH1 operates as an obligate homodimer: Chain A in white and Chain B in charcoal. Each active site sits near His132 and closes during catalysis.\nYang and colleagues (2010) showed that the golden alpha-10 helix — residues 271 to 286 right between the two chains — acts as an off-on switch controlling those distant active sites.", "Zooming into the centre, all three clinical drugs bind in the hidden pocket between the two alpha-10 helices — 15 to 20 angstroms away from the active sites.\nThis is classic allosteric inhibition. Crucially, Liu and colleagues (2023) showed that binding affinity (KD) and enzyme inhibition (IC50) do not always match: binding tightly does not automatically explain how strongly the enzyme shuts off. That is why static binding alone is not the full story.", "Here are the three approved drugs drawn at identical bond scale: ivosidenib, vorasidenib and olutasidenib.\nNotice their sizes on the ruler below. As clinical background from Lipinski's Rule of 5 (Lipinski et al., 2001): ivosidenib at 583 daltons exceeds the 500-dalton guideline yet still works orally for blood leukaemia (AML). By contrast, vorasidenib was engineered down to 415 daltons — below the 450-dalton blood-brain barrier threshold — specifically so it reaches brain gliomas (Konteatis et al., 2020). Olutasidenib is smaller still at 355 daltons, so two copies fit inside the same pocket. I can also switch to 3D conformations to compare their crystal shapes directly. Note that Lipinski is background context only — my project focuses on how these differences affect the protein.", "Inside the exact same pocket, their crystal contacts are strikingly different.\nIvosidenib binds one copy per dimer and forms a direct hydrogen bond to Ser280 (McCoy et al., 2024). Vorasidenib binds one copy and symmetrically bridges Gln277 across both chains (Konteatis et al., 2020). Olutasidenib binds two copies per dimer and skips Ser280 completely (Caravella et al., 2020).", "Why do these subtle contact differences matter? One clear clinical example is the S280F relapse mutation (Intlekofer et al., 2018; Reinbold et al., 2022).\nAt 5 micromolar in glioma cells, losing that single Ser280 anchor makes residual D-2-HG under ivosidenib jump from 12.4 percent to 81.1 percent, whereas olutasidenib stays potent at 4.9 percent. Because published S280F crystals carry R132C rather than R132H, S280F stays outside my core workflow — but it illustrates why comparing all three approved drugs systematically is worth doing.", "Looking at the published structural record, each drug is mostly known from one frozen X-ray crystal: 3MAR without drug, plus 6VEI, 8T7O and 6U4J. They vary in resolution, copy number and crystal packing.\nTo separate genuine drug effects from crystal-packing artefacts, I will include two published controls right from the start: PDB 6ADG — a second independent crystal of vorasidenib giving a crystal-packing baseline — and PDB 9YHA — a 2026 crystal-free cryo-EM structure of inhibitor-free IDH1 R132H (Hu et al., 2026).", "Putting that literature together reveals three clear gaps: single crystals confound drug shifts with packing; the three drugs are rarely compared under one standardised toolkit; and how the shut-off signal travels from alpha-10 to His132 remains unresolved.\nMy focused, achievable research question is: do ivosidenib, vorasidenib and olutasidenib differ in how they shape the structure, flexibility and residue networks of IDH1 R132H? My hypothesis is that their distinct copy numbers and alpha-10 contacts produce measurable shifts larger than our crystal-packing control between 6VEI and 6ADG.", "That brings me to the Software Review — comparing available tools and justifying every choice for Steps A, B and C.\nFor Step A — what each drug touches and how the pocket shifts — I compared PyMOL, VMD and LigPlot+ against UCSF ChimeraX and PLIP. Meng et al. (2023) and Li & Wei (2024) highlight ChimeraX's unified X-ray and cryo-EM environment, while Adasme et al. (2021) built PLIP for rule-based 3D contact profiling. I chose ChimeraX plus PLIP because they are free academically, view cryo-EM control 9YHA cleanly, detect fluorine and chlorine halogen bonds missed by 2D plots, and apply identical automated rules to 1-copy and 2-copy dimers.\nFor allosteric pockets, Le Guilloux et al. (2009) built Fpocket for shape only, whereas Xu et al. (2018) added motion-coupled allostery in CavityPlus and Tian et al. (2023) trained machine-learning ensembles in PASSer — giving a fast physics-plus-ML cross-check validated against the crystal site.", "For Step B — how the dimer flexes — I compared Cartesian servers ElNemo (Suhre & Sanejouand, 2004) and ANM 2.0 (Eyal et al., 2015) against iMODS (Lopez-Blanco et al., 2014) and DynaMut2 (Rodrigues et al., 2021). I chose iMODS because internal dihedral coordinates avoid bond distortion and its Heavy-Atom mode keeps the bound drug, paired with DynaMut2's standalone NMA mode to cross-check flexibility across dimers without requiring a mutation. Conceptually, normal mode analysis models residues as masses joined by harmonic springs, revealing slow hinge motions in minutes before investing compute in explicit water.\nFor Step C — how the signal travels — Clementel et al. (2022) built RING 3.0 for local edge typing, whereas Felline et al. (2020) built webPSN v2.0 specifically to parameterise bound drugs as network nodes, compute apo-versus-bound differences, and trace shortest correlated paths from alpha-10 to His132.\nFinally, Optional Step D uses open-source OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015) only if GPU time allows.", "Everything comes together into a realistic, unambiguous project plan.\nCore Steps A, B and C — Structure, Flexibility, and Networks — run entirely on free web servers and ChimeraX across six published PDBs, meaning the core research question is 100 percent doable within my project timeline. Optional Step D adds explicit-water MD only as a bounded bonus.\nEvery step is guarded by our two controls: 6ADG for crystal-packing noise, and cryo-EM 9YHA as a crystal-free reference.", "Every step yields a clear, testable answer — and no custom calculations have been run yet.\nIn Step A, cross-drug structural differences must exceed the 6VEI-versus-6ADG packing baseline to support drug-specific conformations; otherwise we honestly conclude static crystals alone cannot separate them.\nIn Steps B and C, consensus iMODS, DynaMut2 and webPSN v2.0 results will show whether 1-copy and 2-copy inhibitors reshape dimer flexibility and alpha-10-to-His132 pathways differently. And if Step D runs, replicated water-box MD checks whether those predictions hold at physiological temperature.", "To summarise literally as Literature, Review, and Plan:\nThe literature shows three approved R132H drugs share one allosteric pocket yet differ in size, copy number and alpha-10 contacts.\nMy software review selects ChimeraX, PLIP, CavityPlus, PASSer, iMODS, DynaMut2 and webPSN v2.0 over alternatives based on published capabilities.\nAnd my core Steps A, B and C — anchored by 6ADG and cryo-EM 9YHA — guarantee a clear, rigorous answer within the project timeframe, with water-box MD kept strictly optional. Thank you, and questions are very welcome.", "Backup B1 lists all six published RCSB PDB depositions planned for the study: four core R132H dimers (3MAR, 6VEI, 8T7O, 6U4J) plus the two explicit controls — 6ADG for crystal-to-crystal baseline and 9YHA for lattice-free cryo-EM reference.", "Backup B2 displays all 34 peer-reviewed references matched one-to-one with my written Literature Review and Project Plan, filterable across disease biology, structural chemistry and computational servers.", "Backup B3 summarises four honest methodological boundaries: NMA and static networks assume a harmonic basin without explicit water (why optional Step D MD is planned); crystals differ in lattice and cofactor oxidation state (handled via 6ADG and 9YHA); binding KD and catalytic IC50 measure distinct properties and are never equated; and clinical resistance variants such as R132C/S280F or IDH2 switching lie outside the core R132H model."];
 const SMALL_MOLS = {"akg": "HETATM    1  O1  AKG     1       2.693  -0.460  -1.157  1.00  0.00           O  \nHETATM    2  C1  AKG     1       2.319   0.112  -0.148  1.00  0.00           C  \nHETATM    3  O2  AKG     1       3.179   0.833   0.595  1.00  0.00           O  \nHETATM    4  C2  AKG     1       0.930   0.136   0.421  1.00  0.00           C  \nHETATM    5  C3  AKG     1      -0.006  -0.745  -0.391  1.00  0.00           C  \nHETATM    6  C4  AKG     1      -1.376  -0.767   0.233  1.00  0.00           C  \nHETATM    7  O3  AKG     1      -1.731  -1.624   1.032  1.00  0.00           O  \nHETATM    8  C5  AKG     1      -2.310   0.389  -0.160  1.00  0.00           C  \nHETATM    9  O4  AKG     1      -1.949   1.359  -0.798  1.00  0.00           O  \nHETATM   10  O5  AKG     1      -3.566   0.231   0.265  1.00  0.00           O  \nHETATM   11  H1  AKG     1       4.037   0.746   0.129  1.00  0.00           H  \nHETATM   12  H2  AKG     1       0.575   1.172   0.423  1.00  0.00           H  \nHETATM   13  H3  AKG     1       0.973  -0.220   1.457  1.00  0.00           H  \nHETATM   14  H4  AKG     1      -0.081  -0.411  -1.432  1.00  0.00           H  \nHETATM   15  H5  AKG     1       0.364  -1.777  -0.428  1.00  0.00           H  \nHETATM   16  H6  AKG     1      -4.051   1.025  -0.040  1.00  0.00           H  \nCONECT    1    2    2\nCONECT    2    3    4\nCONECT    3   11\nCONECT    4    5   12   13\nCONECT    5    6   14   15\nCONECT    6    7    7    8\nCONECT    8    9    9   10\nCONECT   10   16\nEND\n", "d2hg": "HETATM    1  O1  2HG     1      -2.850  -0.653   1.217  1.00  0.00           O  \nHETATM    2  C1  2HG     1      -2.575   0.013   0.235  1.00  0.00           C  \nHETATM    3  O2  2HG     1      -3.540   0.668  -0.441  1.00  0.00           O  \nHETATM    4  C2  2HG     1      -1.217   0.239  -0.372  1.00  0.00           C  \nHETATM    5  C3  2HG     1      -0.160  -0.657   0.274  1.00  0.00           C  \nHETATM    6  C4  2HG     1       1.222  -0.493  -0.357  1.00  0.00           C  \nHETATM    7  O3  2HG     1       1.997  -1.643   0.001  1.00  0.00           O  \nHETATM    8  C5  2HG     1       1.927   0.786   0.107  1.00  0.00           C  \nHETATM    9  O4  2HG     1       1.425   1.864   0.372  1.00  0.00           O  \nHETATM   10  O5  2HG     1       3.272   0.624   0.160  1.00  0.00           O  \nHETATM   11  H1  2HG     1      -4.360   0.456   0.053  1.00  0.00           H  \nHETATM   12  H2  2HG     1      -0.968   1.296  -0.245  1.00  0.00           H  \nHETATM   13  H3  2HG     1      -1.280   0.014  -1.443  1.00  0.00           H  \nHETATM   14  H4  2HG     1      -0.105  -0.454   1.351  1.00  0.00           H  \nHETATM   15  H5  2HG     1      -0.477  -1.705   0.190  1.00  0.00           H  \nHETATM   16  H6  2HG     1       1.160  -0.470  -1.450  1.00  0.00           H  \nHETATM   17  H7  2HG     1       2.931  -1.382  -0.122  1.00  0.00           H  \nHETATM   18  H8  2HG     1       3.600   1.496   0.470  1.00  0.00           H  \nCONECT    1    2    2\nCONECT    2    3    4\nCONECT    3   11\nCONECT    4    5   12   13\nCONECT    5    6   14   15\nCONECT    6    7    8   16\nCONECT    7   17\nCONECT    8    9    9   10\nCONECT   10   18\nEND\n"};
 const PDBS = null;
 const DATA_DIR = "";
@@ -1547,23 +1560,23 @@ const MOL_INFO = {
   olu: { title: "Olutasidenib (PWV · 355 Da)", dot: COL.olu, img: "olutasidenib.svg", meta: "354.79 Da (< 500 Da) · 2 copies per dimer · AML · no Ser280 H-bond · PDB 6U4J (Caravella et al., 2020)" }
 };
 const STAGE_NOTES = [
-  ["Deliverable · 01", "Cα–Cα distance matrices, PLIP halogen/H-bond tables, and pocket druggability scores across all six PDBs."],
-  ["Deliverable · 02", "Side-by-side iMODS deformability curves and DynaMut2 α10 flexibility profiles, keeping consensus shifts only."],
-  ["Deliverable · 03", "Homodimer hub rankings and shortest correlated pathways from α10 (Gln277, Ser280) to His132 in webPSN v2.0."],
-  ["Deliverable · 04", "Optional: independent explicit-water replicate trajectories in OpenMM or GROMACS to verify solution stability."]
+  ["Deliverable · A", "Cα–Cα distance matrices, PLIP halogen/H-bond tables, and pocket allostery scores across all six PDBs."],
+  ["Deliverable · B", "Side-by-side iMODS (Heavy-Atom) deformability curves and DynaMut2 standalone NMA flexibility profiles, keeping consensus shifts only."],
+  ["Deliverable · C", "Homodimer hub rankings, apo-vs-bound network differences and shortest α10 → His132 paths in webPSN v2.0."],
+  ["Deliverable · D", "Optional: independent explicit-water replicate trajectories in OpenMM or GROMACS if time and GPU allow."]
 ];
 const SRV2_TABS = [
   {
     alt: "vs. ElNémo (2004) · ANM 2.0 (2015) · López-Blanco (2014), Rodrigues (2021)",
     chosen: "iMODS + DynaMut2",
     reasons: [
-      "Internal φ/ψ dihedral angles prevent bond distortion in hinge motion",
-      "Two independent servers cross-check flexibility to filter bias",
-      "Runs in minutes per dimer across all six crystal & cryo-EM structures"
+      "Internal angles avoid distortion; Heavy-Atom mode keeps bound drugs",
+      "DynaMut2 standalone NMA cross-checks flexibility without mutations",
+      "Fast web servers: runs in minutes across all six dimers"
     ],
     asideK: "Concept · Why NMA before MD",
     asideH: "Harmonic springs first, explicit water second",
-    asideP: "Elastic springs capture slow dimer opening in minutes; optional Stage 4 MD tests whether those shifts survive in explicit water.",
+    asideP: "Elastic springs capture slow dimer opening in minutes; optional Step D MD checks whether shifts survive in explicit water.",
     svg: `<svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Animated elastic network harmonic springs diagram">
       <line class="anim-spring" x1="68" y1="54" x2="132" y2="54" stroke="#F5F2EB" stroke-width="1.4" stroke-dasharray="4 3"/>
       <line class="anim-spring" x1="168" y1="54" x2="232" y2="54" stroke="#F5F2EB" stroke-width="1.4" stroke-dasharray="4 3"/>
@@ -1587,9 +1600,9 @@ const SRV2_TABS = [
     alt: "vs. RING 3.0 (Clementel, 2022) · Felline, Seeber & Fanelli (2020)",
     chosen: "webPSN v2.0",
     reasons: [
-      "Traces shortest paths from α10 (Gln277, Ser280) to His132",
-      "Weights contact graphs with elastic-network motion correlations",
-      "Handles multi-chain homodimers natively (1-copy vs 2-copy)"
+      "Natively parameterises bound drugs (HETATM) as real network nodes",
+      "Computes direct apo-vs-bound network differences across both chains",
+      "Traces shortest correlated paths from α10 (Gln277, Ser280) to His132"
     ],
     asideK: "Allosteric Routing · 15–20 Å",
     asideH: "Linking the interface to the active site",
@@ -1623,11 +1636,11 @@ const SRV2_TABS = [
     reasons: [
       "Free open-source GPU engines suited to college workstations",
       "Standard force fields for halogenated drugs and NADP(H)",
-      "Independent replicates test whether shifts persist in explicit water"
+      "Strictly optional bonus — core project succeeds without MD"
     ],
-    asideK: "Optional Stage 04 · Bounded Risk",
+    asideK: "Optional Step D · Bounded Risk",
     asideH: "Explicit-solvent check if compute permits",
-    asideP: "Keeping MD strictly optional guarantees core completion in Stages 1–3, with explicit-solvent validation as an extension.",
+    asideP: "Keeping MD strictly optional guarantees core completion in Steps A–C, with explicit-solvent validation as an extension.",
     svg: `<svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Animated explicit solvent molecular dynamics box">
       <rect x="44" y="14" width="252" height="78" rx="4" fill="none" stroke="rgba(245,242,235,0.42)" stroke-width="1.2" stroke-dasharray="4 3"/>
       <g class="anim-md-a">
@@ -1650,13 +1663,14 @@ const SRV2_TABS = [
   }
 ];
 
-/* 33 verified peer-reviewed references matching Kubedinov_IDH1_Literature_Review.docx 1:1 */
+/* 34 verified peer-reviewed references matching Kubedinov_IDH1_Literature_Review.docx 1:1 */
 const REFS_33 = [
   ["srv", "Abraham, M.J. et al. (2015)", "GROMACS: High performance molecular simulations through multi-level parallelism from laptops to supercomputers", "SoftwareX, 1–2, pp. 19–25."],
   ["srv", "Adasme, M.F. et al. (2021)", "PLIP 2021: expanding the scope of the protein–ligand interaction profiler to DNA and RNA", "Nucleic Acids Res., 49(W1), W530–W534."],
   ["str", "Caravella, J.A. et al. (2020)", "Structure-based design and identification of FT-2102 (olutasidenib), a potent mutant-selective IDH1 inhibitor", "J. Med. Chem., 63(4), 1612–1623."],
   ["srv", "Clementel, D. et al. (2022)", "RING 3.0: fast generation of probabilistic residue interaction networks from structural ensembles", "Nucleic Acids Res., 50(W1), W651–W656."],
   ["bio", "Dang, L. et al. (2009)", "Cancer-associated IDH1 mutations produce 2-hydroxyglutarate", "Nature, 462, 739–744."],
+  ["bio", "de Botton, S. et al. (2023)", "Olutasidenib (FT-2102) induces durable complete remissions in patients with relapsed or refractory IDH1-mutated AML", "Blood Adv., 7(13), 3117–3127."],
   ["bio", "DiNardo, C.D. et al. (2018)", "Durable remissions with ivosidenib in IDH1-mutated relapsed or refractory AML", "N. Engl. J. Med., 378, 2386–2398."],
   ["srv", "Eastman, P. et al. (2017)", "OpenMM 7: Rapid development of high performance algorithms for molecular dynamics", "PLOS Comput. Biol., 13(7), e1005659."],
   ["srv", "Eyal, E., Lum, G. & Bahar, I. (2015)", "The anisotropic network model web server at 2015 (ANM 2.0)", "Bioinformatics, 31(14), 2387–2389."],
