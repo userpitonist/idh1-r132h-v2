@@ -74,9 +74,9 @@ html, body {
 }
 body.tone-keynote #bg-keynote { opacity: 1; }
 
-/* Starfield + Interactive Cover Wordmark Canvas (Cover, Question, Summary) */
+/* GPT-6.3 Astra 3D Star-Dome + Interactive Cover Wordmark Canvas (Cover, Question, Summary) */
 #sky-canvas {
-  position: fixed; inset: 0; z-index: 6; pointer-events: none;
+  position: fixed; inset: 0; z-index: 4; pointer-events: none;
   opacity: 0; transition: opacity .34s var(--ease);
 }
 #sky-canvas.on { opacity: 1; }
@@ -494,18 +494,59 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 .plan-ctl b { color: #FFFFFF; }
 
-/* ── 14 CONTROLS & INTERPRETATION CRITERIA (Zero Numbering · Strict Monochrome Spec Ledger) ── */
+/* ── 14 CONTROLS & INTERPRETATION CRITERIA + SCIENTIFIC TELEMETRY SCOPES (Slides 10 & 14) ── */
+.ctrl-split {
+  display: grid; grid-template-columns: 1.04fr 0.96fr; gap: calc(var(--u) * 1.65); align-items: stretch;
+}
 .dec-rows {
   display: grid;
   border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
 }
 .dec-row {
-  display: grid; grid-template-columns: 270px 1fr; gap: calc(var(--u) * 1.8); align-items: baseline;
-  padding: calc(var(--u) * 1.8) calc(var(--u) * 1.6); border-bottom: 1px dotted var(--hair-dot);
+  display: grid; gap: 5px; align-content: center;
+  padding: calc(var(--u) * 1.15) calc(var(--u) * 1.4); border-bottom: 1px dotted var(--hair-dot);
 }
 .dec-row:last-child { border-bottom: none; }
-.dec-row .t { font: 600 calc(var(--u) * 1.9)/1.12 var(--sans); letter-spacing: -0.028em; color: #FFFFFF; }
-.dec-row .s { font: 400 max(18px, calc(var(--u) * 1.52))/1.4 var(--sans); color: var(--body); }
+.dec-row .t { font: 600 calc(var(--u) * 1.72)/1.12 var(--sans); letter-spacing: -0.024em; color: #FFFFFF; }
+.dec-row .s { font: 400 max(16.5px, calc(var(--u) * 1.36))/1.38 var(--sans); color: var(--body); }
+
+.scope-stack { display: grid; gap: calc(var(--u) * 1.05); align-content: space-between; }
+.scope-card {
+  background: #07090C; border: 1px solid var(--hair); border-top: 2px solid #FFFFFF;
+  padding: calc(var(--u) * .95) calc(var(--u) * 1.15);
+  display: grid; gap: calc(var(--u) * .62); align-content: start;
+}
+.scope-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+}
+.scope-title {
+  font: 600 max(13.5px, calc(var(--u) * 1.14))/1.15 var(--mono); color: #FFFFFF; letter-spacing: -0.01em;
+}
+.scope-tag {
+  font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 6px; border: 1px solid rgba(255, 255, 255, 0.28); color: #D8DCE4;
+}
+.scope-tag.real { border-color: rgba(118, 219, 158, 0.55); color: #76DB9E; background: rgba(118, 219, 158, 0.08); }
+.scope-tag.sim { border-color: rgba(227, 168, 78, 0.58); color: #E3A84E; background: rgba(227, 168, 78, 0.08); }
+.scope-box {
+  background: #05070A; border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 6px 4px; line-height: 0;
+}
+.scope-box canvas, .scope-box svg { display: block; width: 100%; height: auto; }
+.scope-leg {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  font: 400 11px/1.2 var(--mono); color: #9EA6B4;
+}
+.scope-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.scope-leg i { display: inline-block; width: 11px; height: 2px; flex: 0 0 auto; }
+.scope-leg i.dash { background: none !important; border-top: 2px dashed #E3A84E; height: 0; }
+.scope-leg i.sq { width: 8px; height: 8px; }
+.scope-readout {
+  background: #05070A; border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 10px;
+  font: 400 max(11.5px, calc(var(--u) * .96))/1.35 var(--mono); color: #D4DBE6;
+}
+.scope-readout b { color: #FFFFFF; font-weight: 600; }
 
 /* ── BACKUPS B1, B2, B3 (Strict Monochrome 0px Spec Sheets) ── */
 .seg { display: inline-flex; border: 1px solid var(--hair-strong); background: var(--sheet); }
@@ -593,11 +634,12 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   .slide { padding-top: calc(env(safe-area-inset-top, 0px) + var(--u) * 2.3); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 3.1); }
   .md-cell { padding: calc(var(--u) * 1.1) calc(var(--u) * 1.25); }
   .dl-row { padding: calc(var(--u) * 1.05) 0; }
-  .dec-row { padding: calc(var(--u) * 1.35) calc(var(--u) * 1.4); }
+  .dec-row { padding: calc(var(--u) * .92) calc(var(--u) * 1.25); }
+  .scope-card { padding: calc(var(--u) * .78) calc(var(--u) * 1.0); gap: calc(var(--u) * .48); }
 }
 @media (max-width: 820px) {
   :root { --u: 11.5px; }
-  .grid6, .mat-2col, .dark-split, .md-grid, .md-scale, .plan-steps, .drug-grid, .four-grid, .ctrl-strip, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .grid6, .mat-2col, .dark-split, .ctrl-split, .md-grid, .md-scale, .plan-steps, .drug-grid, .four-grid, .ctrl-strip, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
   .grid6 > * { grid-column: 1 / -1 !important; }
   .slide { overflow-y: auto; padding-top: 24px; }
   .slide.has3d { top: 46vh; padding-top: 16px; }
@@ -866,22 +908,21 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <div class="dl-row"><span class="k">DynaMut2</span><span class="v">Standalone Cα NMA (Bio3D); homodimer behaviour checked first</span></div>
       </div>
 
-      <div class="bp-panel">
-        <span class="mono-lbl">Predicted harmonic flexibility</span>
-        <h3>Two NMA representations</h3>
-        <div class="bp-svg">
-          <svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Harmonic spring dimer motion schematic">
-            <line class="anim-spring" x1="70" y1="54" x2="132" y2="54" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <line class="anim-spring" x1="168" y1="54" x2="230" y2="54" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <path class="anim-spring" d="M54,37 Q150,7 246,37" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
-            <path class="anim-spring" d="M54,71 Q150,101 246,71" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
-            <g class="anim-nma-l"><circle cx="54" cy="54" r="16" fill="#050506" stroke="#FFFFFF" stroke-width="1.5"/><text x="54" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">H132</text></g>
-            <circle cx="150" cy="54" r="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.6"/><text x="150" y="58" text-anchor="middle" fill="#000000" font-weight="700" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <g class="anim-nma-r"><circle cx="246" cy="54" r="16" fill="#050506" stroke="#FFFFFF" stroke-width="1.5"/><text x="246" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">H132</text></g>
-            <text x="150" y="113" text-anchor="middle" fill="#C4C8D0" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">Predicted harmonic modes · no explicit solvent</text>
-          </svg>
+      <div class="scope-card" style="align-content:space-between">
+        <div class="scope-head">
+          <span class="scope-title">Planned NMA Profile (Res 1–414)</span>
+          <span class="scope-tag sim">Illustrative · no runs yet</span>
         </div>
-        <p>Outputs represent predicted flexibility, not measured dynamics (Bahar, 2010); disagreements are not assumed causal.</p>
+        <div class="scope-box">
+          <canvas id="scope-nma" width="460" height="176" role="img" aria-label="Illustrative NMA flexibility profile schematic across residues 1 to 414"></canvas>
+        </div>
+        <div class="scope-leg">
+          <span><i style="background:#76DB9E"></i>iMODS (HA)</span>
+          <span><i style="background:#4A745E"></i>DynaMut2 (Cα)</span>
+          <span><i class="dash"></i>α10 (271–286)</span>
+          <span><i style="background:rgba(255,255,255,0.65)"></i>H132</span>
+        </div>
+        <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements are not assumed causal (Bahar, 2010).</div>
       </div>
     </div>
   </div>
@@ -1023,16 +1064,101 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (CRZ.STUDIO Shiny Liquid-Mercury · Zero Numbering) -->
-<section class="slide" id="s-outcomes" data-tone="content" data-bg="mercury" data-scene="" data-label="Controls & criteria"
-  data-src="Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026) · Proposal stage only">
-  <div class="col" style="gap:calc(var(--u)*1.45)">
+<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (Pure Black + Scientific Instrument Telemetry · Zero Numbering) -->
+<section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & criteria"
+  data-src="RCSB PDB records · Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026) · Proposal stage only">
+  <div class="col" style="gap:calc(var(--u)*1.25)">
     <h2 class="ttl sm st d1">Controls and Interpretation Criteria</h2>
-    <div class="dec-rows">
-      <div class="dec-row st d1"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG sets a practical reference (not a statistical threshold); comparable differences are inconclusive.</span></div>
-      <div class="dec-row st d2"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA checks method consistency on matched resolved residues (packing not isolated).</span></div>
-      <div class="dec-row st d3"><span class="t">Server limits</span><span class="s">Agreement does not prove accuracy; server disagreements are reported alongside model assumptions.</span></div>
-      <div class="dec-row st d4"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium KD is not equated to IC50; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
+    <div class="ctrl-split">
+      <div class="dec-rows st d2">
+        <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG sets a practical reference (not a statistical threshold); comparable differences are inconclusive.</span></div>
+        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA checks method consistency on matched resolved residues (packing not isolated).</span></div>
+        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement does not prove accuracy; server disagreements are reported alongside model assumptions.</span></div>
+        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium KD is not equated to IC50; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
+      </div>
+
+      <div class="scope-stack st d3">
+        <div class="scope-card">
+          <div class="scope-head">
+            <span class="scope-title">Published α10 Coverage (Res 262–300)</span>
+            <span class="scope-tag real">Real RCSB PDB</span>
+          </div>
+          <div class="scope-box">
+            <svg viewBox="0 0 420 132" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
+              <rect x="131.1" y="4" width="147.7" height="106" fill="rgba(227,168,78,0.09)" stroke="#E3A84E" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+              <text x="205" y="15" text-anchor="middle" fill="#E3A84E" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">α10 helix: 271–286</text>
+              <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
+                <line x1="48" y1="27" x2="408" y2="27"/><line x1="48" y1="41" x2="408" y2="41"/>
+                <line x1="48" y1="55" x2="408" y2="55"/><line x1="48" y1="69" x2="408" y2="69"/>
+                <line x1="48" y1="83" x2="408" y2="83"/><line x1="48" y1="97" x2="408" y2="97"/>
+              </g>
+              <g fill="#C4C8D0" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace" text-anchor="end">
+                <text x="42" y="30">3MAR</text><text x="42" y="44">6VEI</text>
+                <text x="42" y="58">8T7O</text><text x="42" y="72">6U4J</text>
+                <text x="42" y="86">6ADG</text><text x="42" y="100">9YHA</text>
+              </g>
+              <rect x="48" y="23.5" width="92.3" height="2.8" fill="#76DB9E"/>
+              <rect x="140.3" y="23.5" width="110.8" height="2.8" fill="#E05A47"/>
+              <rect x="251.1" y="23.5" width="156.9" height="2.8" fill="#76DB9E"/>
+              <rect x="48" y="27.8" width="92.3" height="2.8" fill="#3F7D5B"/>
+              <rect x="140.3" y="27.8" width="129.2" height="2.8" fill="#D97855"/>
+              <rect x="269.5" y="27.8" width="138.5" height="2.8" fill="#3F7D5B"/>
+              <rect x="48" y="37.5" width="360" height="2.8" fill="#76DB9E"/>
+              <rect x="48" y="41.8" width="360" height="2.8" fill="#3F7D5B"/>
+              <rect x="48" y="51.5" width="92.3" height="2.8" fill="#76DB9E"/>
+              <rect x="140.3" y="51.5" width="18.5" height="2.8" fill="#E05A47"/>
+              <rect x="158.8" y="51.5" width="249.2" height="2.8" fill="#76DB9E"/>
+              <rect x="48" y="55.8" width="92.3" height="2.8" fill="#3F7D5B"/>
+              <rect x="140.3" y="55.8" width="138.5" height="2.8" fill="#D97855"/>
+              <rect x="278.8" y="55.8" width="129.2" height="2.8" fill="#3F7D5B"/>
+              <rect x="48" y="65.5" width="360" height="2.8" fill="#76DB9E"/>
+              <rect x="48" y="69.8" width="360" height="2.8" fill="#3F7D5B"/>
+              <rect x="48" y="79.5" width="360" height="2.8" fill="#76DB9E"/>
+              <rect x="48" y="83.8" width="360" height="2.8" fill="#3F7D5B"/>
+              <rect x="48" y="93.5" width="92.3" height="2.8" fill="#76DB9E"/>
+              <rect x="140.3" y="93.5" width="138.5" height="2.8" fill="#E05A47"/>
+              <rect x="278.8" y="93.5" width="129.2" height="2.8" fill="#76DB9E"/>
+              <rect x="48" y="97.8" width="92.3" height="2.8" fill="#3F7D5B"/>
+              <rect x="140.3" y="97.8" width="138.5" height="2.8" fill="#D97855"/>
+              <rect x="278.8" y="97.8" width="129.2" height="2.8" fill="#3F7D5B"/>
+              <line x1="48" y1="112" x2="408" y2="112" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+              <rect x="140.3" y="113.5" width="18.5" height="3.2" fill="#E05A47"/>
+              <rect x="160.8" y="113.5" width="90.3" height="3.2" fill="#E05A47"/>
+              <rect x="253.1" y="113.5" width="25.7" height="3.2" fill="#E3A84E"/>
+              <g fill="#9EA6B4" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
+                <text x="42" y="128" text-anchor="end">Res</text>
+                <text x="80.3" y="128">265</text>
+                <text x="135.7" y="128">271</text>
+                <text x="218.8" y="128">280</text>
+                <text x="274.2" y="128">286</text>
+                <text x="357.2" y="128">295</text>
+              </g>
+            </svg>
+          </div>
+          <div class="scope-leg">
+            <span><i class="sq" style="background:#76DB9E"></i>Chain A</span>
+            <span><i class="sq" style="background:#3F7D5B"></i>Chain B</span>
+            <span><i class="sq" style="background:#E05A47"></i>Unresolved gap</span>
+            <span><i class="dash"></i>α10 (271–286)</span>
+          </div>
+        </div>
+
+        <div class="scope-card">
+          <div class="scope-head">
+            <span class="scope-title">Variability Reference Rule</span>
+            <span class="scope-tag sim">Illustrative · no runs yet</span>
+          </div>
+          <div class="scope-box">
+            <canvas id="scope-ctrl" width="440" height="94" role="img" aria-label="Illustrative variability reference threshold diagram"></canvas>
+          </div>
+          <div class="scope-leg">
+            <span><i style="background:#76DB9E"></i>Planned comparison</span>
+            <span><i style="background:#406E58"></i>Reference</span>
+            <span><i class="dash"></i>6VEI–6ADG ref.</span>
+          </div>
+          <div class="scope-readout"><b>Decision:</b> ≤ ref. → inconclusive · &gt; ref. → inspect confounders</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1395,26 +1521,79 @@ const FluidBg = (() => {
   return { resize, setActive, start, stop };
 })();
 
-/* ────────────── Twinkling Starfield + Cursor-Reactive Cover Wordmark ────────────── */
+/* ────────────── GPT-6.3 Astra 3D Star-Dome + Cursor-Reactive Cover Wordmark ────────────── */
 const Sky = (() => {
   const cvs = $("#sky-canvas"), ctx = cvs.getContext("2d");
-  let W = 0, H = 0, dpr = 1, wordDots = [], stars = [], raf = 0, activeMode = "";
+  let W = 0, H = 0, dpr = 1, wordDots = [], bgStars = [], domePts = [], raf = 0, activeMode = "";
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false, nx: 0, ny: 0 };
 
-  function makeStars(count, maxY) {
-    stars = [];
-    for (let i = 0; i < count; i++) {
-      const sx = ((i * 7919 + 313) % 10007) / 10007 * W;
-      const sy = ((i * 6271 + 911) % 9973) / 9973 * maxY;
-      const tier = i % 19 === 0 ? 2 : (i % 5 === 0 ? 1 : 0);
-      stars.push({
-        x: sx, y: sy,
-        r: tier === 2 ? 1.35 : (tier === 1 ? 0.92 : 0.55),
-        baseA: tier === 2 ? 0.78 : (tier === 1 ? 0.48 : 0.28),
-        twSpd: 0.7 + ((i * 37) % 23) * 0.08,
-        phase: (i * 1.618) % 6.283,
-        depth: tier === 2 ? 14 : (tier === 1 ? 7 : 3),
-        glint: tier === 2
+  function makeGlowSprite(coreRgb, midRgb, outerRgb) {
+    const c = document.createElement("canvas");
+    c.width = 32; c.height = 32;
+    const g = c.getContext("2d");
+    const rad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    rad.addColorStop(0.00, `rgba(${coreRgb},1.00)`);
+    rad.addColorStop(0.18, `rgba(${coreRgb},0.88)`);
+    rad.addColorStop(0.42, `rgba(${midRgb},0.34)`);
+    rad.addColorStop(0.74, `rgba(${outerRgb},0.07)`);
+    rad.addColorStop(1.00, `rgba(${outerRgb},0.00)`);
+    g.fillStyle = rad;
+    g.fillRect(0, 0, 32, 32);
+    return c;
+  }
+
+  const SPR = [
+    makeGlowSprite("225,244,255", "72,162,255", "20,76,198"),
+    makeGlowSprite("255,255,255", "196,230,255", "74,148,248"),
+    makeGlowSprite("255,246,226", "255,186,112", "196,98,38")
+  ];
+
+  function buildDomePoints() {
+    const baseCount = W < 820 ? 950 : (GPU.soft ? 1650 : 2800);
+    const rimCount = W < 820 ? 320 : (GPU.soft ? 650 : 1200);
+    const total = baseCount + rimCount;
+    domePts = [];
+    const golden = 2.399963229728653;
+    for (let i = 0; i < total; i++) {
+      const isRim = i >= baseCount;
+      const f = isRim ? ((i - baseCount + 0.5) / rimCount) : ((i + 0.5) / baseCount);
+      // Base hemisphere + dense sparkling sapphire-diamond upper crest rim (GPT-6.3 Astra look)
+      const phi = isRim
+        ? Math.acos(1 - Math.pow(f, 0.92) * 0.42)
+        : Math.acos(1 - Math.pow(f, 0.78) * 0.96);
+      const theta = i * golden + ((i * 197) % 100) * 0.005;
+      const rJitter = isRim ? (0.94 + ((i * 389) % 120) / 1000) : (0.84 + ((i * 521) % 300) / 1000);
+      const sinP = Math.sin(phi) * rJitter;
+      const cosP = Math.cos(phi) * rJitter;
+      const h1 = (i * 937 + 17) % 100;
+      const colIdx = isRim ? (h1 < 58 ? 0 : (h1 < 90 ? 1 : 2)) : (h1 < 56 ? 0 : (h1 < 85 ? 1 : 2));
+      const hero = !isRim && (i % 41 === 0);
+      const mid = !hero && (i % 8 === 0);
+      domePts.push({
+        sx: sinP * Math.cos(theta),
+        sy: cosP,
+        sz: sinP * Math.sin(theta),
+        col: colIdx,
+        size: hero ? (8.2 + ((i * 29) % 23) * 0.24) : (isRim ? (2.4 + ((i * 53) % 19) * 0.14) : (mid ? (4.4 + ((i * 37) % 17) * 0.16) : (2.3 + ((i * 43) % 19) * 0.12))),
+        baseA: hero ? 0.96 : (isRim ? (0.52 + ((i * 67) % 44) * 0.011) : (mid ? 0.76 : (0.44 + ((i * 71) % 45) * 0.011))),
+        twSpd: 0.75 + ((i * 31) % 29) * 0.085,
+        phase: (i * 1.61803) % 6.283,
+        hero
+      });
+    }
+    const bgCount = W < 820 ? 55 : 115;
+    bgStars = [];
+    for (let i = 0; i < bgCount; i++) {
+      const h = (i * 419 + 11) % 100;
+      bgStars.push({
+        x: ((i * 7919 + 313) % 10007) / 10007 * W,
+        y: ((i * 6271 + 911) % 9973) / 9973 * H * 0.74,
+        col: h < 42 ? 1 : (h < 72 ? 0 : 2),
+        size: h % 13 === 0 ? 7.8 : (h % 4 === 0 ? 4.4 : 2.5),
+        baseA: h % 13 === 0 ? 0.90 : (0.38 + (h % 35) * 0.013),
+        twSpd: 0.55 + ((i * 23) % 19) * 0.07,
+        phase: (i * 2.17) % 6.283,
+        depth: h % 13 === 0 ? 11 : 5
       });
     }
   }
@@ -1423,7 +1602,7 @@ const Sky = (() => {
     wordDots = [];
     const padX = Math.max(28, W * 0.034);
     const availW = W - padX * 2;
-    const bandH = Math.min(H * 0.25, availW * 0.158);
+    const bandH = Math.min(H * 0.24, availW * 0.152);
     const yBottom = H - Math.max(46, H * 0.064);
     const yTop = yBottom - bandH;
 
@@ -1455,15 +1634,15 @@ const Sky = (() => {
       const a = img[(Math.min(oH - 1, sy) * oW + Math.min(oW - 1, sx)) * 4 + 3];
       if (a > 105) {
         const px = ox0 + c * step, py = oy0 + r * step;
-        wordDots.push({ ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, rad: step * 0.275, baseA: 0.74 + (a / 255) * 0.26, phase: c * 0.19 + r * 0.31 });
+        wordDots.push({ ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, rad: step * 0.285, baseA: 0.78 + (a / 255) * 0.22, phase: c * 0.19 + r * 0.31 });
       }
     }
-    makeStars(W < 820 ? 80 : 170, yTop - 10);
+    buildDomePoints();
   }
 
   function buildStarSky() {
     wordDots = [];
-    makeStars(W < 820 ? 90 : 190, H);
+    buildDomePoints();
   }
 
   function resize() {
@@ -1477,27 +1656,120 @@ const Sky = (() => {
     if (activeMode) drawFrame(performance.now(), true);
   }
 
+  function drawApexFlare(ax, ay, pulse, strength) {
+    const rOuter = Math.min(W, H) * 0.16 * (0.94 + pulse * 0.08);
+    const halo = ctx.createRadialGradient(ax, ay, 0, ax, ay, rOuter);
+    halo.addColorStop(0.00, `rgba(255,255,255,${(0.95 * strength).toFixed(3)})`);
+    halo.addColorStop(0.10, `rgba(182,226,255,${(0.70 * strength).toFixed(3)})`);
+    halo.addColorStop(0.32, `rgba(62,146,255,${(0.24 * strength).toFixed(3)})`);
+    halo.addColorStop(1.00, "rgba(18,64,172,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(ax, ay, rOuter, 0, Math.PI * 2); ctx.fill();
+
+    const hLen = Math.min(W * 0.16, 175) * (0.92 + pulse * 0.12);
+    const vLen = Math.min(H * 0.19, 145) * (0.92 + pulse * 0.12);
+    const gH = ctx.createLinearGradient(ax - hLen, ay, ax + hLen, ay);
+    gH.addColorStop(0, "rgba(130,200,255,0)");
+    gH.addColorStop(0.40, `rgba(170,222,255,${(0.45 * strength).toFixed(3)})`);
+    gH.addColorStop(0.50, `rgba(255,255,255,${(0.95 * strength).toFixed(3)})`);
+    gH.addColorStop(0.60, `rgba(170,222,255,${(0.45 * strength).toFixed(3)})`);
+    gH.addColorStop(1, "rgba(130,200,255,0)");
+    ctx.fillStyle = gH;
+    ctx.fillRect(ax - hLen, ay - 1.35, hLen * 2, 2.7);
+
+    const gV = ctx.createLinearGradient(ax, ay - vLen, ax, ay + vLen);
+    gV.addColorStop(0, "rgba(130,200,255,0)");
+    gV.addColorStop(0.40, `rgba(170,222,255,${(0.38 * strength).toFixed(3)})`);
+    gV.addColorStop(0.50, `rgba(255,255,255,${(0.90 * strength).toFixed(3)})`);
+    gV.addColorStop(0.60, `rgba(170,222,255,${(0.38 * strength).toFixed(3)})`);
+    gV.addColorStop(1, "rgba(130,200,255,0)");
+    ctx.fillStyle = gV;
+    ctx.fillRect(ax - 1.25, ay - vLen, 2.5, vLen * 2);
+  }
+
   function drawFrame(now, staticOnly = false) {
     ctx.clearRect(0, 0, W, H);
     const t = now * 0.001;
+    const isCover = activeMode === "cover";
     const pxOff = REDUCED ? 0 : mouse.nx, pyOff = REDUCED ? 0 : mouse.ny;
-    for (let i = 0; i < stars.length; i++) {
-      const s = stars[i];
+
+    const domeCx = W * (isCover ? 0.47 : 0.50) - pxOff * (isCover ? 16 : 12);
+    const domeRx = Math.max(W * (isCover ? 0.64 : 0.66), H * 0.82);
+    const domeRy = isCover ? H * 0.62 : H * 0.44;
+    const domeCy = isCover ? (H * 1.14 - pyOff * 10) : (H * 1.28 - pyOff * 6);
+    const tiltX = 0.25 + pyOff * 0.06;
+    const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+    const crestPersp = 1.44 / (1.56 - sinX * 0.48);
+    const apexY = domeCy - cosX * crestPersp * domeRy;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+
+    // Rich sapphire atmospheric horizon glow hugging the dome crest
+    const atm = ctx.createRadialGradient(domeCx, apexY + domeRy * 0.18, 16, domeCx, domeCy - domeRy * 0.18, domeRx * 0.88);
+    const atmMul = isCover ? 1.0 : 0.58;
+    atm.addColorStop(0.00, `rgba(62,150,255,${(0.24 * atmMul).toFixed(3)})`);
+    atm.addColorStop(0.36, `rgba(28,86,198,${(0.14 * atmMul).toFixed(3)})`);
+    atm.addColorStop(0.72, `rgba(12,40,110,${(0.05 * atmMul).toFixed(3)})`);
+    atm.addColorStop(1.00, "rgba(0,0,0,0)");
+    ctx.fillStyle = atm;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer deep-space bokeh stars
+    for (let i = 0; i < bgStars.length; i++) {
+      const s = bgStars[i];
       const tw = REDUCED ? 0 : Math.sin(t * s.twSpd + s.phase);
-      const alpha = Math.max(0.08, Math.min(0.95, s.baseA + tw * 0.24));
       const sx = s.x - pxOff * s.depth, sy = s.y - pyOff * s.depth;
-      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
-      if (s.glint && alpha > 0.55) {
-        const arm = s.r * (2.6 + tw * 1.1);
-        ctx.strokeStyle = `rgba(255,255,255,${(alpha * 0.42).toFixed(3)})`;
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(sx - arm, sy); ctx.lineTo(sx + arm, sy);
-        ctx.moveTo(sx, sy - arm); ctx.lineTo(sx, sy + arm);
-        ctx.stroke();
-      }
+      let a = Math.max(0.10, Math.min(0.95, s.baseA + tw * 0.22));
+      if (isCover && sx < W * 0.46 && sy < H * 0.44) a *= 0.40;
+      ctx.globalAlpha = a * (isCover ? 0.92 : 0.72);
+      const sz = s.size * (0.94 + tw * 0.08);
+      ctx.drawImage(SPR[s.col], sx - sz, sy - sz, sz * 2, sz * 2);
     }
+
+    // Lush 3D rotating GPT-6.3 Astra star-dome (sapphire + ice-white + warm-amber bokeh)
+    const rotY = (REDUCED ? 0.2 : t * 0.052) + pxOff * 0.16;
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const domeMul = isCover ? 1.0 : 0.64;
+
+    for (let i = 0; i < domePts.length; i++) {
+      const p = domePts[i];
+      const x1 = p.sx * cosY - p.sz * sinY;
+      const z1 = p.sx * sinY + p.sz * cosY;
+      const y2 = p.sy * cosX - z1 * sinX;
+      const z2 = p.sy * sinX + z1 * cosX;
+      if (y2 < -0.05) continue;
+
+      const persp = 1.44 / (1.56 - z2 * 0.48);
+      const px = domeCx + x1 * domeRx * persp;
+      const py = domeCy - y2 * domeRy * persp;
+      if (px < -24 || px > W + 24 || py < -24 || py > H + 24) continue;
+
+      // Upper-crest limb brightening matches OpenAI GPT-6.3 Astra silhouette
+      const crest = Math.max(0, Math.min(1, (y2 - 0.08) / 0.92));
+      const depthFade = Math.max(0.24, Math.min(1, (z2 + 0.92) / 1.78));
+      const tw = REDUCED ? 0 : Math.sin(t * p.twSpd + p.phase);
+      let alpha = p.baseA * (0.28 + crest * 0.88) * depthFade * (0.84 + tw * 0.22) * domeMul;
+
+      if (isCover) {
+        if (px < W * 0.46 && py < H * 0.43) alpha *= 0.25;
+        if (py > H * 0.72) alpha *= Math.max(0.46, 1 - ((py - H * 0.72) / (H * 0.28)) * 0.54);
+      } else if (py < H * 0.80) {
+        alpha *= 0.28;
+      }
+
+      if (alpha < 0.04) continue;
+      const sz = p.size * persp * (p.hero ? (1.0 + tw * 0.14) : 1.0);
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.drawImage(SPR[p.col], px - sz, py - sz, sz * 2, sz * 2);
+    }
+
+    // 4-point celestial starburst crowning the exact top crest of the star-dome
+    ctx.globalAlpha = 1;
+    const pulse = REDUCED ? 0 : Math.sin(t * 1.45);
+    drawApexFlare(domeCx, apexY + (isCover ? 2 : 6), pulse, isCover ? 1.0 : 0.36);
+    ctx.restore();
+
     if (wordDots.length) {
       const radius = 118, r2 = radius * radius;
       for (let i = 0; i < wordDots.length; i++) {
@@ -1516,7 +1788,7 @@ const Sky = (() => {
           d.x += d.vx; d.y += d.vy;
         }
         const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
-        const alpha = Math.max(0.18, Math.min(1, d.baseA + Math.sin(t * 1.5 + d.phase) * 0.06 + Math.min(0.28, disp * 0.012)));
+        const alpha = Math.max(0.32, Math.min(1, d.baseA + 0.08 + Math.sin(t * 1.5 + d.phase) * 0.04 + Math.min(0.20, disp * 0.012)));
         ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
         ctx.beginPath(); ctx.arc(d.x, d.y, d.rad + Math.min(1.0, disp * 0.018), 0, Math.PI * 2); ctx.fill();
       }
@@ -1524,14 +1796,23 @@ const Sky = (() => {
     }
   }
 
-  function loop(now) { raf = 0; if (!activeMode || document.hidden) return; drawFrame(now, false); raf = requestAnimationFrame(loop); }
+  let softLast = 0;
+  function loop(now) {
+    raf = 0;
+    if (!activeMode || document.hidden) return;
+    if (GPU.soft && now - softLast < 48) { raf = requestAnimationFrame(loop); return; }
+    softLast = now;
+    drawFrame(now, false);
+    raf = requestAnimationFrame(loop);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function start() { if (activeMode && !REDUCED && !document.hidden && !raf) raf = requestAnimationFrame(loop); }
   function setMode(mode) {
     if (activeMode === mode) return;
-    activeMode = mode; cancelAnimationFrame(raf); raf = 0;
+    activeMode = mode; stop();
     cvs.classList.toggle("on", Boolean(mode));
     if (!mode) { ctx.clearRect(0, 0, W, H); return; }
-    resize();
-    if (!REDUCED) raf = requestAnimationFrame(loop);
+    resize(); start();
   }
 
   window.addEventListener("pointermove", e => {
@@ -1544,7 +1825,178 @@ const Sky = (() => {
   }, { passive: true });
   window.addEventListener("pointerleave", () => { mouse.inside = false; });
 
-  return { setMode, resize };
+  return { setMode, resize, start, stop };
+})();
+
+/* ────────────── Scientific Oscilloscope Plots (Slides 10 & 14 · Illustrative) ────────────── */
+const Scopes = (() => {
+  let activeId = "", raf = 0, softLast = 0;
+  const MONO = '10px "SFMono-Regular", Menlo, Consolas, monospace';
+
+  function prepCanvas(el) {
+    if (!el) return null;
+    const dpr = Math.min(REAL_DPR, 2);
+    if (el._dpr !== dpr) {
+      const baseW = parseInt(el.getAttribute("width"), 10) || 440;
+      const baseH = parseInt(el.getAttribute("height"), 10) || 160;
+      el._w = baseW; el._h = baseH; el._dpr = dpr;
+      el.width = Math.round(baseW * dpr); el.height = Math.round(baseH * dpr);
+    }
+    const ctx = el.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: el._w, h: el._h };
+  }
+
+  function drawNma(t) {
+    const p = prepCanvas($("#scope-nma")); if (!p) return;
+    const { ctx, w, h } = p;
+    const L = 34, R = w - 12, T = 14, B = h - 22, pw = R - L, ph = B - T;
+    ctx.fillStyle = "#05070A"; ctx.fillRect(0, 0, w, h);
+
+    ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let k = 0; k <= 4; k++) {
+      const y = B - (k / 4) * ph;
+      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+      ctx.fillStyle = "#7C8696"; ctx.fillText(String(k * 10), L - 6, y);
+    }
+
+    const xOf = res => L + ((res - 1) / 413) * pw;
+    const ax1 = xOf(271), ax2 = xOf(286);
+    ctx.fillStyle = "rgba(227,168,78,0.10)";
+    ctx.fillRect(ax1, T, ax2 - ax1, ph);
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1;
+    ctx.strokeRect(ax1, T, ax2 - ax1, ph); ctx.restore();
+    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "center"; ctx.fillText("α10", (ax1 + ax2) / 2, T + 9);
+
+    const xH = xOf(132);
+    ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(xH, T); ctx.lineTo(xH, B); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = "#C4CCD8"; ctx.textAlign = "center"; ctx.fillText("H132", xH, T + 9);
+
+    const N = 138;
+    const breath = REDUCED ? 0 : Math.sin(t * 1.35) * 0.10;
+    const breath2 = REDUCED ? 0 : Math.cos(t * 1.10) * 0.08;
+    function curveVal(u, mode) {
+      const res = 1 + u * 413;
+      const g = (c, s, amp) => amp * Math.exp(-((res - c) * (res - c)) / (2 * s * s));
+      const base = 0.14 + 0.05 * Math.sin(u * 26 + (mode === 0 ? t * 0.6 : -t * 0.4)) + 0.03 * Math.cos(u * 61);
+      const p1 = g(72, 18, 0.22) + g(132, 14, 0.28 + breath2) + g(210, 22, 0.18);
+      const a10Peak = mode === 0 ? g(278, 9, 0.56 + breath) : g(278, 12, 0.38 - breath * 0.5);
+      const tail = g(358, 18, 0.24) + g(404, 10, 0.30);
+      return Math.max(0.05, Math.min(0.95, base + p1 + a10Peak + tail));
+    }
+
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, x = L + u * pw, y = B - curveVal(u, 1) * ph;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "#4A745E"; ctx.lineWidth = 1.4; ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, x = L + u * pw, y = B - curveVal(u, 0) * ph;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "#76DB9E"; ctx.lineWidth = 1.85; ctx.stroke();
+
+    ctx.fillStyle = "#8B94A4"; ctx.textBaseline = "top"; ctx.textAlign = "center";
+    [[1, "1"], [132, "132"], [278, "271–286"], [414, "414"]].forEach(([r, lbl]) => {
+      ctx.fillText(lbl, xOf(r), B + 6);
+    });
+  }
+
+  function drawCtrl(t) {
+    const p = prepCanvas($("#scope-ctrl")); if (!p) return;
+    const { ctx, w, h } = p;
+    const L = 30, R = w - 10, T = 10, B = h - 18, pw = R - L, ph = B - T;
+    ctx.fillStyle = "#05070A"; ctx.fillRect(0, 0, w, h);
+
+    ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let k = 0; k <= 3; k++) {
+      const y = B - (k / 3) * ph;
+      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+      ctx.fillStyle = "#7C8696"; ctx.fillText(String(k * 10), L - 5, y);
+    }
+
+    const threshY = B - ph * 0.46;
+    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(L, threshY); ctx.lineTo(R, threshY); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "left"; ctx.fillText("6VEI–6ADG ref.", L + 6, threshY - 7);
+
+    const N = 128;
+    const pulse = REDUCED ? 0 : Math.sin(t * 1.6) * 0.05;
+    const peaks = [
+      { u: 0.64, s: 0.011, a: 0.72 + pulse },
+      { u: 0.71, s: 0.012, a: 0.58 - pulse * 0.6 },
+      { u: 0.78, s: 0.011, a: 0.50 + pulse * 0.5 }
+    ];
+    function sig(u, refMode) {
+      let v = 0.14 + 0.06 * Math.sin(u * 38 + (refMode ? 1.2 : t * 0.7)) + 0.035 * Math.cos(u * 93 - u * 7);
+      if (!refMode) {
+        for (const pk of peaks) v += pk.a * Math.exp(-((u - pk.u) ** 2) / (2 * pk.s * pk.s));
+      } else {
+        v += 0.14 * Math.exp(-((u - 0.64) ** 2) / (2 * 0.015 * 0.015));
+      }
+      return Math.max(0.04, Math.min(0.96, v));
+    }
+
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, x = L + u * pw, y = B - sig(u, true) * ph;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "#406E58"; ctx.lineWidth = 1.2; ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, x = L + u * pw, y = B - sig(u, false) * ph;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "#76DB9E"; ctx.lineWidth = 1.65; ctx.stroke();
+
+    ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1;
+    for (const pk of peaks) {
+      const x = L + pk.u * pw, yTop = B - sig(pk.u, false) * ph;
+      ctx.beginPath(); ctx.moveTo(x, threshY); ctx.lineTo(x, yTop); ctx.stroke();
+      ctx.fillStyle = "#E3A84E"; ctx.beginPath(); ctx.arc(x, yTop, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.fillStyle = "#8B94A4"; ctx.textBaseline = "top"; ctx.textAlign = "center";
+    [[0.04, "Res 1"], [0.32, "His132"], [0.68, "α10 region"], [0.95, "414"]].forEach(([u, lbl]) => {
+      ctx.fillText(lbl, L + u * pw, B + 4);
+    });
+  }
+
+  function render(now) {
+    const t = now * 0.001;
+    if (activeId === "s-nma") drawNma(t);
+    else if (activeId === "s-outcomes") drawCtrl(t);
+  }
+  function loop(now) {
+    raf = 0;
+    if (!activeId || document.hidden) return;
+    if (GPU.soft && now - softLast < 55) { raf = requestAnimationFrame(loop); return; }
+    softLast = now;
+    render(now);
+    raf = requestAnimationFrame(loop);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function start() {
+    if (!activeId) return;
+    render(performance.now());
+    if (!REDUCED && !document.hidden && !raf) raf = requestAnimationFrame(loop);
+  }
+  function setSlide(id) {
+    const next = (id === "s-nma" || id === "s-outcomes") ? id : "";
+    if (activeId === next) { if (next) render(performance.now()); return; }
+    activeId = next; stop();
+    if (activeId) start();
+  }
+  return { setSlide, start, stop };
 })();
 
 /* ───────────────────────── Slide Engine ───────────────────────── */
@@ -1600,6 +2052,7 @@ function show(i) {
   try { history.replaceState(null, "", `#slide-${i + 1}`); } catch (e) {}
 
   Sky.setMode(s.id === "s-cover" ? "cover" : (tone === "keynote" ? "stars" : ""));
+  Scopes.setSlide(s.id);
   scene(s.dataset.scene || "", s.id);
   MiniRig.activate(s.dataset.mini || "");
 }
@@ -2001,8 +2454,8 @@ const m = /slide-(\d+)/.exec(location.hash || "");
 show(m ? +m[1] - 1 : 0);
 window.addEventListener("hashchange", () => { jumpDrawer.hidden = true; const h = /slide-(\d+)/.exec(location.hash || ""); if (h) show(+h[1] - 1); });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { FluidBg.stop(); Rig.stop(); MiniRig.stopLoop(); }
-  else { FluidBg.start(); if (stageVisible) Rig.beginIdle(); MiniRig.startLoop(); }
+  if (document.hidden) { FluidBg.stop(); Sky.stop(); Scopes.stop(); Rig.stop(); MiniRig.stopLoop(); }
+  else { FluidBg.start(); Sky.start(); Scopes.start(); if (stageVisible) Rig.beginIdle(); MiniRig.startLoop(); }
 });
 })();
 </script>
