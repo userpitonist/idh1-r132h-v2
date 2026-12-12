@@ -291,8 +291,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   border-top: 1px solid var(--hair); background: var(--sheet-2);
 }
 .four-id { font: 700 calc(var(--u) * 1.85)/1 var(--mono); color: #FFFFFF; display: inline-flex; align-items: center; }
-.four-d1 { font: 500 max(15.5px, calc(var(--u) * 1.30))/1.22 var(--sans); color: var(--body); }
-.four-d2 { font: 400 max(13.5px, calc(var(--u) * 1.08))/1.22 var(--mono); color: var(--dim); }
+.four-d1 { font: 500 max(16px, calc(var(--u) * 1.32))/1.22 var(--sans); color: var(--body); }
+.four-d2 { font: 400 max(14.5px, calc(var(--u) * 1.15))/1.22 var(--mono); color: var(--dim); }
 
 .ctrl-strip {
   display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: calc(var(--u) * 1.4);
@@ -300,23 +300,37 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   padding: calc(var(--u) * .9) calc(var(--u) * 1.25);
   align-items: center;
 }
-.ctrl-item { font: 400 max(15.5px, calc(var(--u) * 1.26))/1.32 var(--sans); color: var(--body); }
-.ctrl-item b { font: 600 max(14.5px, calc(var(--u) * 1.18))/1 var(--mono); color: #FFFFFF; margin-right: 8px; }
+.ctrl-item { font: 400 max(16px, calc(var(--u) * 1.28))/1.32 var(--sans); color: var(--body); }
+.ctrl-item b { font: 600 max(15px, calc(var(--u) * 1.20))/1 var(--mono); color: #FFFFFF; margin-right: 8px; }
 .ctrl-scope {
   border-left: 1px dotted var(--hair-dot); padding-left: 14px;
-  font: 500 max(15px, calc(var(--u) * 1.24))/1.3 var(--sans); color: #FFFFFF;
+  font: 500 max(15.5px, calc(var(--u) * 1.26))/1.3 var(--sans); color: #FFFFFF;
 }
 
-/* ── 06 & 15 PIVOT SLIDES (Monochrome Typography over Flowing Grey Liquid + Starfield) ── */
+/* ── 06 & 15 PIVOT SLIDES (Apple Keynote Midnight-Slate Horizon · Clean Typography) ── */
 .keynote-center {
   width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
   position: relative; z-index: 12;
 }
-.keynote-inner { display: grid; gap: calc(var(--u) * 2.1); justify-items: center; max-width: min(1080px, 88vw); }
+.keynote-inner { display: grid; gap: calc(var(--u) * 1.9); justify-items: center; max-width: min(1080px, 88vw); }
 .keynote-q {
-  font: 500 clamp(30px, calc(var(--u) * 3.45), 54px)/1.15 var(--sans);
-  letter-spacing: -0.038em; color: #FFFFFF; text-wrap: balance; max-width: 28ch;
+  font: 500 clamp(30px, calc(var(--u) * 3.35), 52px)/1.16 var(--sans);
+  letter-spacing: -0.036em; color: #FFFFFF; text-wrap: balance; max-width: 29ch;
 }
+.q-pillars {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(860px, 84vw);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.q-pil {
+  padding: calc(var(--u) * .95) calc(var(--u) * 1.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid; gap: 4px; text-align: center;
+}
+.q-pil:last-child { border-right: none; }
+.q-pil b { font: 600 max(17px, calc(var(--u) * 1.38))/1.15 var(--sans); color: #FFFFFF; letter-spacing: -0.015em; }
+.q-pil span { font: 400 max(13.5px, calc(var(--u) * 1.06))/1.2 var(--mono); color: var(--dim); }
 .keynote-sub {
   font: 400 max(18px, calc(var(--u) * 1.48))/1.46 var(--sans);
   color: var(--dim); max-width: 58ch;
@@ -496,23 +510,23 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .pstep .h { font: 600 calc(var(--u) * 2.05)/1.06 var(--sans); letter-spacing: -0.03em; color: #FFFFFF; }
 .pstep ul { list-style: none; display: grid; gap: 7px; align-content: start; }
 .pstep li {
-  font: 400 max(15.5px, calc(var(--u) * 1.28))/1.34 var(--sans); color: var(--body);
+  font: 400 max(16.5px, calc(var(--u) * 1.34))/1.34 var(--sans); color: var(--body);
   padding-left: 14px; position: relative;
 }
 .pstep li::before { content: "–"; position: absolute; left: 0; color: var(--dim); }
 .pstep .tl {
-  font: 500 max(13px, calc(var(--u) * 1.04))/1.4 var(--mono); color: var(--dim);
+  font: 500 max(14px, calc(var(--u) * 1.10))/1.4 var(--mono); color: var(--dim);
   padding-top: 10px; border-top: 1px dotted var(--hair-dot);
 }
 .plan-ctl {
   border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
   padding: calc(var(--u) * .85) calc(var(--u) * 1.25);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  font: 400 max(15.5px, calc(var(--u) * 1.28))/1.35 var(--sans); color: var(--body);
+  font: 400 max(16.5px, calc(var(--u) * 1.32))/1.35 var(--sans); color: var(--body);
 }
 .plan-ctl b { color: #FFFFFF; }
 
-/* ── 14 CONTROLS & INTERPRETATION CRITERIA + SCIENTIFIC TELEMETRY SCOPES (Slides 10 & 14) ── */
+/* ── 14 CONTROLS & INTERPRETATION CRITERIA + SCIENTIFIC TELEMETRY SCOPES (Slides 09, 10, 11, 14) ── */
 .ctrl-split {
   display: grid; grid-template-columns: 1.04fr 0.96fr; gap: calc(var(--u) * 1.65); align-items: stretch;
 }
@@ -525,10 +539,10 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   padding: calc(var(--u) * 1.15) calc(var(--u) * 1.4); border-bottom: 1px dotted var(--hair-dot);
 }
 .dec-row:last-child { border-bottom: none; }
-.dec-row .t { font: 600 calc(var(--u) * 1.72)/1.12 var(--sans); letter-spacing: -0.024em; color: #FFFFFF; }
-.dec-row .s { font: 400 max(16.5px, calc(var(--u) * 1.36))/1.38 var(--sans); color: var(--body); }
+.dec-row .t { font: 600 calc(var(--u) * 1.78)/1.12 var(--sans); letter-spacing: -0.024em; color: #FFFFFF; }
+.dec-row .s { font: 400 max(17px, calc(var(--u) * 1.40))/1.38 var(--sans); color: var(--body); }
 
-.scope-stack { display: grid; gap: calc(var(--u) * 1.05); align-content: space-between; }
+.scope-stack { display: grid; gap: calc(var(--u) * 1.0); align-content: space-between; }
 .scope-card {
   background: #07090C; border: 1px solid var(--hair); border-top: 2px solid #FFFFFF;
   padding: calc(var(--u) * .95) calc(var(--u) * 1.15);
@@ -538,14 +552,14 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
 }
 .scope-title {
-  font: 600 max(13.5px, calc(var(--u) * 1.14))/1.15 var(--mono); color: #FFFFFF; letter-spacing: -0.01em;
+  font: 600 max(14.5px, calc(var(--u) * 1.18))/1.15 var(--mono); color: #FFFFFF; letter-spacing: -0.01em;
 }
 .scope-tag {
-  font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
-  padding: 3px 6px; border: 1px solid rgba(255, 255, 255, 0.28); color: #D8DCE4;
+  font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em;
+  padding: 4px 7px; border: 1px solid rgba(255, 255, 255, 0.28); color: #D8DCE4;
 }
-.scope-tag.real { border-color: rgba(118, 219, 158, 0.55); color: #76DB9E; background: rgba(118, 219, 158, 0.08); }
-.scope-tag.sim { border-color: rgba(227, 168, 78, 0.58); color: #E3A84E; background: rgba(227, 168, 78, 0.08); }
+.scope-tag.real { border-color: rgba(118, 219, 158, 0.62); color: #76DB9E; background: rgba(118, 219, 158, 0.09); }
+.scope-tag.sim { border-color: rgba(227, 168, 78, 0.62); color: #E3A84E; background: rgba(227, 168, 78, 0.09); }
 .scope-box {
   background: #05070A; border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 6px 6px 4px; line-height: 0;
@@ -553,16 +567,16 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .scope-box canvas, .scope-box svg { display: block; width: 100%; height: auto; }
 .scope-leg {
   display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
-  font: 400 11px/1.2 var(--mono); color: #9EA6B4;
+  font: 400 12.5px/1.2 var(--mono); color: #B4BCC8;
 }
-.scope-leg span { display: inline-flex; align-items: center; gap: 5px; }
-.scope-leg i { display: inline-block; width: 11px; height: 2px; flex: 0 0 auto; }
+.scope-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.scope-leg i { display: inline-block; width: 12px; height: 2px; flex: 0 0 auto; }
 .scope-leg i.dash { background: none !important; border-top: 2px dashed #E3A84E; height: 0; }
-.scope-leg i.sq { width: 8px; height: 8px; }
+.scope-leg i.sq { width: 9px; height: 9px; }
 .scope-readout {
-  background: #05070A; border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 7px 10px;
-  font: 400 max(11.5px, calc(var(--u) * .96))/1.35 var(--mono); color: #D4DBE6;
+  background: #05070A; border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 8px 11px;
+  font: 400 max(13px, calc(var(--u) * 1.04))/1.36 var(--mono); color: #DCE2EC;
 }
 .scope-readout b { color: #FFFFFF; font-weight: 600; }
 
@@ -821,7 +835,12 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   <div class="keynote-center">
     <div class="keynote-inner">
       <h2 class="keynote-q st d1">Do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H versus inhibitor-free structures?</h2>
-      <p class="keynote-sub st d2">Assessed alongside 6ADG &amp; cryo-EM 9YHA controls · S280F resistance excluded.</p>
+      <div class="q-pillars st d2">
+        <div class="q-pil"><b>Conformations</b><span>ChimeraX · PLIP · Pockets</span></div>
+        <div class="q-pil"><b>Predicted Motions</b><span>iMODS (HA) · DynaMut2</span></div>
+        <div class="q-pil"><b>Residue Networks</b><span>webPSN v2.0 (α10 → H132)</span></div>
+      </div>
+      <p class="keynote-sub st d3">Assessed alongside 6ADG &amp; cryo-EM 9YHA controls · S280F resistance excluded.</p>
     </div>
   </div>
 </section>
@@ -834,11 +853,11 @@ body.tone-keynote #bg-keynote { opacity: 1; }
     <table class="spec-table st d2">
       <thead><tr><th>Step</th><th>Task</th><th>Alternatives</th><th>Proposed Tool</th><th>Rationale</th></tr></thead>
       <tbody>
-        <tr><td><span class="ref-tag">A1</span></td><td>Structure</td><td class="dim">PyMOL, VMD</td><td><b>ChimeraX (+ Python)</b></td><td>Free X-ray/cryo-EM viewer, command log, Cα matrices</td></tr>
+        <tr><td><span class="ref-tag">A1</span></td><td>Structure</td><td class="dim">PyMOL, VMD</td><td><b>ChimeraX (+ Python)</b></td><td>X-ray + cryo-EM, logging, Python Cα</td></tr>
         <tr><td><span class="ref-tag">A1</span></td><td>Contacts</td><td class="dim">LigPlot+</td><td><b>PLIP</b></td><td>3D contact rules including halogen bonds</td></tr>
-        <tr><td><span class="ref-tag">A2</span></td><td>Pockets</td><td class="dim">Fpocket</td><td><b>CavityPlus + PASSer</b></td><td>His132 coupling (CorrSite) + ML pocket scoring</td></tr>
-        <tr><td><span class="ref-tag">B</span></td><td>Motions</td><td class="dim">ElNémo, ANM 2.0</td><td><b>iMODS (HA) + DynaMut2</b></td><td>Dihedral heavy-atom NMA + standalone Cα NMA</td></tr>
-        <tr><td><span class="ref-tag">C</span></td><td>Networks</td><td class="dim">RING 3.0</td><td><b>webPSN v2.0</b></td><td>Ligand nodes &amp; potential α10–His132 pathways</td></tr>
+        <tr><td><span class="ref-tag">A2</span></td><td>Pockets</td><td class="dim">Fpocket</td><td><b>CavityPlus + PASSer</b></td><td>His132 coupling (CorrSite) + ML score</td></tr>
+        <tr><td><span class="ref-tag">B</span></td><td>Motions</td><td class="dim">ElNémo, ANM 2.0</td><td><b>iMODS (HA) + DynaMut2</b></td><td>Dihedral heavy-atom + standalone Cα</td></tr>
+        <tr><td><span class="ref-tag">C</span></td><td>Networks</td><td class="dim">RING 3.0</td><td><b>webPSN v2.0</b></td><td>Ligand nodes &amp; α10–His132 paths</td></tr>
         <tr><td><span class="ref-tag">D*</span></td><td>Solvent MD</td><td class="dim">AMBER, NAMD</td><td><b>OpenMM / GROMACS</b></td><td>Open-source GPU engines (optional)</td></tr>
       </tbody>
     </table>
@@ -856,13 +875,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <table class="mat-tbl">
           <thead><tr><th>Criterion</th><th class="win">ChimeraX</th><th>PyMOL</th><th>VMD</th></tr></thead>
           <tbody>
-            <tr><td>Free academic use</td><td class="win">Yes</td><td>Paid</td><td>Yes</td></tr>
-            <tr><td>X-ray + cryo-EM</td><td class="win">Native</td><td>Basic</td><td>MD</td></tr>
-            <tr><td>Command logging</td><td class="win">Built-in</td><td>Scripted</td><td>Tcl</td></tr>
+            <tr><td>Free academic use</td><td class="win">Yes</td><td>Paid / OSS</td><td>Yes</td></tr>
+            <tr><td>X-ray + cryo-EM</td><td class="win">Built-in</td><td>Supported</td><td>MD-focused</td></tr>
+            <tr><td>Command logging</td><td class="win">Automatic</td><td>Scripted</td><td>Tcl script</td></tr>
             <tr><td>Cα–Cα matrices</td><td class="win">Python script</td><td>Plugin</td><td>Script</td></tr>
           </tbody>
         </table>
-        <div class="mat-foot"><b>ChimeraX (+ Python):</b> native X-ray + cryo-EM, built-in logging, reference-free Cα matrices.</div>
+        <div class="mat-foot"><b>ChimeraX (+ Python):</b> native X-ray + cryo-EM, automatic log, reference-free Cα matrices.</div>
       </div>
 
       <div class="mat-box">
@@ -873,10 +892,10 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <tr><td>Halogen bonds</td><td class="win">Geometric rules</td><td>Not native</td></tr>
             <tr><td>Input format</td><td class="win">Direct 3D PDB</td><td>2D diagram</td></tr>
             <tr><td>1- &amp; 2-copy dimers</td><td class="win">Fixed cutoffs</td><td>Manual</td></tr>
-            <tr><td>Output</td><td class="win">Tables + 3D</td><td>2D image</td></tr>
+            <tr><td>Output</td><td class="win">Tables + 3D</td><td>2D plot</td></tr>
           </tbody>
         </table>
-        <div class="mat-foot"><b>PLIP:</b> fixed-cutoff 3D contacts including Cl/F halogen bonds where criteria are met.</div>
+        <div class="mat-foot"><b>PLIP:</b> fixed-cutoff 3D contacts including potential halogen bonds where criteria are met.</div>
       </div>
     </div>
   </div>
@@ -897,46 +916,43 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
       <div class="scope-card" style="align-content:space-between">
         <div class="scope-head">
-          <span class="scope-title">Pocket Coupling Model (CavityPlus + PASSer)</span>
+          <span class="scope-title">Pocket Coupling (CavityPlus + PASSer)</span>
           <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 156" role="img" aria-label="Pocket to active site elastic-network and ML coupling schematic">
-            <g stroke="rgba(255,255,255,0.07)" stroke-width="0.8">
-              <line x1="16" y1="30" x2="404" y2="30"/><line x1="16" y1="74" x2="404" y2="74"/><line x1="16" y1="118" x2="404" y2="118"/>
+          <svg viewBox="0 0 420 162" role="img" aria-label="Pocket to active site elastic-network and ML coupling schematic">
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
+              <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
             </g>
-            <!-- Coupling vectors -->
-            <line x1="90" y1="74" x2="148" y2="74" stroke="#76DB9E" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <line x1="272" y1="74" x2="330" y2="74" stroke="#76DB9E" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <text x="119" y="65" text-anchor="middle" fill="#76DB9E" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <text x="301" y="65" text-anchor="middle" fill="#76DB9E" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <!-- Central α10 pocket box -->
-            <rect x="148" y="38" width="124" height="72" fill="rgba(227,168,78,0.09)" stroke="#E3A84E" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <text x="210" y="66" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
-            <text x="210" y="83" text-anchor="middle" fill="#E3A84E" font-size="9.4" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
-            <text x="210" y="99" text-anchor="middle" fill="#9EA6B4" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">CorrSite + PASSer ML</text>
-            <!-- Twin His132 active-site nodes -->
-            <circle cx="64" cy="74" r="24" fill="#07090C" stroke="#FFFFFF" stroke-width="1.5"/>
-            <text x="64" y="72" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="64" y="85" text-anchor="middle" fill="#9EA6B4" font-size="8.4" font-family="SFMono-Regular,Menlo,monospace">Chain A</text>
-            <circle cx="356" cy="74" r="24" fill="#07090C" stroke="#FFFFFF" stroke-width="1.5"/>
-            <text x="356" y="72" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="356" y="85" text-anchor="middle" fill="#9EA6B4" font-size="8.4" font-family="SFMono-Regular,Menlo,monospace">Chain B</text>
-            <text x="210" y="143" text-anchor="middle" fill="#8B94A4" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">Crystals establish site · testing score shifts (free vs bound)</text>
+            <line x1="92" y1="78" x2="146" y2="78" stroke="#76DB9E" stroke-width="2.0" stroke-dasharray="5 3"/>
+            <line x1="274" y1="78" x2="328" y2="78" stroke="#76DB9E" stroke-width="2.0" stroke-dasharray="5 3"/>
+            <text x="119" y="67" text-anchor="middle" fill="#76DB9E" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <text x="301" y="67" text-anchor="middle" fill="#76DB9E" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <rect x="146" y="36" width="128" height="82" fill="rgba(227,168,78,0.10)" stroke="#E3A84E" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="210" y="65" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
+            <text x="210" y="85" text-anchor="middle" fill="#E3A84E" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
+            <text x="210" y="104" text-anchor="middle" fill="#B4BCC8" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
+            <circle cx="62" cy="78" r="28" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="62" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <text x="62" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain A</text>
+            <circle cx="358" cy="78" r="28" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="358" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <text x="358" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain B</text>
+            <text x="210" y="150" text-anchor="middle" fill="#B4BCC8" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">Crystals establish site · testing free vs bound shifts</text>
           </svg>
         </div>
         <div class="scope-leg">
           <span><i class="dash"></i>α10 interface</span>
           <span><i style="background:#76DB9E"></i>CorrSite coupling</span>
-          <span><i style="background:#FFFFFF"></i>Defined His132 target</span>
+          <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
-        <div class="scope-readout"><b>Scope:</b> evaluate predicted score shifts between inhibitor-free &amp; bound dimers.</div>
+        <div class="scope-readout"><b>Scope:</b> test predicted score shifts between inhibitor-free &amp; bound dimers.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10 STEP B: NORMAL MODE ANALYSIS (Unified Scientific Instrument Panel + Neuralink Split Header) -->
+<!-- 10 STEP B: NORMAL MODE ANALYSIS (Honest 2-Model Visual Schematic — Zero Fake Numbers!) -->
 <section class="slide" id="s-nma" data-tone="content" data-scene="" data-label="Step B: Normal Mode Analysis"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Suhre & Sanejouand (2004) · Eyal, Lum & Bahar (2015)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
@@ -951,17 +967,54 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
       <div class="scope-card" style="align-content:space-between">
         <div class="scope-head">
-          <span class="scope-title">Planned NMA Profile (Res 1–414)</span>
-          <span class="scope-tag sim">Illustrative · no runs yet</span>
+          <span class="scope-title">Two NMA Representations</span>
+          <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
-          <canvas id="scope-nma" width="460" height="176" role="img" aria-label="Illustrative NMA flexibility profile schematic across residues 1 to 414"></canvas>
+          <svg viewBox="0 0 420 162" role="img" aria-label="Comparison of iMODS heavy-atom dihedral NMA with ligand versus DynaMut2 C-alpha elastic network NMA">
+            <!-- Row 1: iMODS (HA) -->
+            <text x="16" y="22" fill="#76DB9E" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
+            <g stroke="#76DB9E" stroke-width="2.2" fill="none">
+              <polyline points="26,56 76,40 128,58 184,42 238,56"/>
+            </g>
+            <!-- Rigid angle arcs -->
+            <path d="M68,45 A10,10 0 0,1 84,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+            <path d="M120,53 A10,10 0 0,0 136,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+            <text x="76" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
+            <text x="128" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
+            <!-- Heavy-atom nodes -->
+            <g fill="#07090C" stroke="#76DB9E" stroke-width="1.8">
+              <circle cx="26" cy="56" r="5"/><circle cx="76" cy="40" r="5"/><circle cx="128" cy="58" r="5"/><circle cx="184" cy="42" r="5"/><circle cx="238" cy="56" r="5"/>
+            </g>
+            <!-- Retained inhibitor badge -->
+            <rect x="260" y="34" width="144" height="32" fill="rgba(227,168,78,0.12)" stroke="#E3A84E" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="332" y="48" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
+            <text x="332" y="60" text-anchor="middle" fill="#B4BCC8" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">retention checked</text>
+
+            <!-- Mid divider -->
+            <line x1="16" y1="84" x2="404" y2="84" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
+
+            <!-- Row 2: DynaMut2 (Cα) -->
+            <text x="16" y="106" fill="#C8D0DC" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">2 · DynaMut2 — Cα elastic springs (Bio3D)</text>
+            <g stroke="#6C7D76" stroke-width="1.6" stroke-dasharray="4 3">
+              <line x1="34" y1="136" x2="104" y2="128"/><line x1="104" y1="128" x2="174" y2="142"/><line x1="174" y1="142" x2="238" y2="132"/>
+              <line x1="34" y1="136" x2="174" y2="142" opacity="0.45"/><line x1="104" y1="128" x2="238" y2="132" opacity="0.45"/>
+            </g>
+            <g fill="#07090C" stroke="#C8D0DC" stroke-width="1.8">
+              <circle cx="34" cy="136" r="7.5"/><circle cx="104" cy="128" r="7.5"/><circle cx="174" cy="142" r="7.5"/><circle cx="238" cy="132" r="7.5"/>
+            </g>
+            <g fill="#FFFFFF" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
+              <text x="34" y="139">Cα</text><text x="104" y="131">Cα</text><text x="174" y="145">Cα</text><text x="238" y="135">Cα</text>
+            </g>
+            <rect x="260" y="118" width="144" height="32" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+            <text x="332" y="132" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">Protein backbone</text>
+            <text x="332" y="144" text-anchor="middle" fill="#B4BCC8" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">typically ligand-free</text>
+          </svg>
         </div>
         <div class="scope-leg">
-          <span><i style="background:#76DB9E"></i>iMODS (HA)</span>
-          <span><i style="background:#4A745E"></i>DynaMut2 (Cα)</span>
-          <span><i class="dash"></i>α10 (271–286)</span>
-          <span><i style="background:rgba(255,255,255,0.65)"></i>H132</span>
+          <span><i style="background:#76DB9E"></i>Internal φ/ψ angles</span>
+          <span><i class="dash"></i>HETATM ligands</span>
+          <span><i style="background:#C8D0DC"></i>Cα coarse springs</span>
         </div>
         <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements not assumed causal (Bahar, 2010).</div>
       </div>
@@ -988,36 +1041,30 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 156" role="img" aria-label="Animated residue network shortest path schematic">
-            <g stroke="rgba(255,255,255,0.07)" stroke-width="0.8">
-              <line x1="16" y1="30" x2="404" y2="30"/><line x1="16" y1="74" x2="404" y2="74"/><line x1="16" y1="118" x2="404" y2="118"/>
+          <svg viewBox="0 0 420 162" role="img" aria-label="Animated residue network shortest path schematic">
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
+              <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
             </g>
-            <!-- Background residue contact graph -->
-            <g stroke="rgba(255,255,255,0.20)" stroke-width="1">
-              <line x1="66" y1="74" x2="146" y2="34"/><line x1="146" y1="34" x2="254" y2="34"/><line x1="254" y1="34" x2="350" y2="74"/>
-              <line x1="66" y1="74" x2="146" y2="114"/><line x1="146" y1="114" x2="254" y2="114"/><line x1="254" y1="114" x2="350" y2="74"/>
-              <line x1="146" y1="34" x2="162" y2="74"/><line x1="254" y1="34" x2="258" y2="74"/>
-              <line x1="146" y1="114" x2="162" y2="74"/><line x1="254" y1="114" x2="258" y2="74"/>
+            <g stroke="rgba(255,255,255,0.22)" stroke-width="1.1">
+              <line x1="66" y1="78" x2="146" y2="34"/><line x1="146" y1="34" x2="254" y2="34"/><line x1="254" y1="34" x2="352" y2="78"/>
+              <line x1="66" y1="78" x2="146" y2="120"/><line x1="146" y1="120" x2="254" y2="120"/><line x1="254" y1="120" x2="352" y2="78"/>
+              <line x1="146" y1="34" x2="162" y2="78"/><line x1="254" y1="34" x2="258" y2="78"/>
+              <line x1="146" y1="120" x2="162" y2="78"/><line x1="254" y1="120" x2="258" y2="78"/>
             </g>
-            <!-- Potential shortest path track -->
-            <line x1="66" y1="74" x2="350" y2="74" stroke="#3F7D5B" stroke-width="2.2"/>
-            <line class="anim-net-pulse" x1="66" y1="74" x2="350" y2="74" stroke="#76DB9E" stroke-width="3.0" stroke-linecap="square"/>
-            <!-- Secondary nodes -->
-            <g fill="#6E7787">
-              <circle cx="146" cy="34" r="4"/><circle cx="254" cy="34" r="4"/>
-              <circle cx="146" cy="114" r="4"/><circle cx="254" cy="114" r="4"/>
+            <line x1="66" y1="78" x2="352" y2="78" stroke="#3F7D5B" stroke-width="2.4"/>
+            <line class="anim-net-pulse" x1="66" y1="78" x2="352" y2="78" stroke="#76DB9E" stroke-width="3.2" stroke-linecap="square"/>
+            <g fill="#7C8696">
+              <circle cx="146" cy="34" r="4.5"/><circle cx="254" cy="34" r="4.5"/>
+              <circle cx="146" cy="120" r="4.5"/><circle cx="254" cy="120" r="4.5"/>
             </g>
-            <!-- Source α10 node -->
-            <circle cx="66" cy="74" r="22" fill="rgba(227,168,78,0.16)" stroke="#E3A84E" stroke-width="1.6"/>
-            <text x="66" y="78" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <!-- Intermediate hub nodes -->
-            <circle cx="162" cy="74" r="6.5" fill="#07090C" stroke="#76DB9E" stroke-width="1.8"/>
-            <circle cx="258" cy="74" r="6.5" fill="#07090C" stroke="#76DB9E" stroke-width="1.8"/>
-            <!-- Target His132 node -->
-            <circle class="anim-net-ring" cx="350" cy="74" r="22" fill="none" stroke="#76DB9E" stroke-width="1.2"/>
-            <circle cx="350" cy="74" r="22" fill="#07090C" stroke="#FFFFFF" stroke-width="1.6"/>
-            <text x="350" y="78" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="210" y="143" text-anchor="middle" fill="#8B94A4" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">Contact graph weighted by correlated motions</text>
+            <circle cx="66" cy="78" r="25" fill="rgba(227,168,78,0.16)" stroke="#E3A84E" stroke-width="1.8"/>
+            <text x="66" y="82" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <circle cx="162" cy="78" r="7" fill="#07090C" stroke="#76DB9E" stroke-width="2"/>
+            <circle cx="258" cy="78" r="7" fill="#07090C" stroke="#76DB9E" stroke-width="2"/>
+            <circle class="anim-net-ring" cx="352" cy="78" r="25" fill="none" stroke="#76DB9E" stroke-width="1.3"/>
+            <circle cx="352" cy="78" r="25" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="352" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <text x="210" y="150" text-anchor="middle" fill="#B4BCC8" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">Contact graph weighted by correlated motions</text>
           </svg>
         </div>
         <div class="scope-leg">
@@ -1140,7 +1187,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG sets a practical reference (not a statistical threshold); comparable shifts are inconclusive.</span></div>
         <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA checks method consistency on matched residues (packing not isolated).</span></div>
         <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement does not prove accuracy; disagreements reported alongside model assumptions.</span></div>
-        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium KD ≠ IC50; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
+        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium K<sub>D</sub> ≠ IC<sub>50</sub>; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
       </div>
 
       <div class="scope-stack st d3">
@@ -1150,54 +1197,54 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <span class="scope-tag real">Real RCSB PDB</span>
           </div>
           <div class="scope-box">
-            <svg viewBox="0 0 420 132" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
-              <rect x="131.1" y="4" width="147.7" height="106" fill="rgba(227,168,78,0.09)" stroke="#E3A84E" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-              <text x="205" y="15" text-anchor="middle" fill="#E3A84E" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">α10 helix: 271–286</text>
+            <svg viewBox="0 0 420 140" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
+              <rect x="131.1" y="4" width="147.7" height="112" fill="rgba(227,168,78,0.10)" stroke="#E3A84E" stroke-width="1.0" stroke-dasharray="3 2.5"/>
+              <text x="205" y="16" text-anchor="middle" fill="#E3A84E" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">α10 helix: 271–286</text>
               <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
-                <line x1="48" y1="27" x2="408" y2="27"/><line x1="48" y1="41" x2="408" y2="41"/>
-                <line x1="48" y1="55" x2="408" y2="55"/><line x1="48" y1="69" x2="408" y2="69"/>
-                <line x1="48" y1="83" x2="408" y2="83"/><line x1="48" y1="97" x2="408" y2="97"/>
+                <line x1="48" y1="29" x2="408" y2="29"/><line x1="48" y1="43" x2="408" y2="43"/>
+                <line x1="48" y1="57" x2="408" y2="57"/><line x1="48" y1="71" x2="408" y2="71"/>
+                <line x1="48" y1="85" x2="408" y2="85"/><line x1="48" y1="99" x2="408" y2="99"/>
               </g>
-              <g fill="#C4C8D0" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace" text-anchor="end">
-                <text x="42" y="30">3MAR</text><text x="42" y="44">6VEI</text>
-                <text x="42" y="58">8T7O</text><text x="42" y="72">6U4J</text>
-                <text x="42" y="86">6ADG</text><text x="42" y="100">9YHA</text>
+              <g fill="#DCE2EC" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace" text-anchor="end">
+                <text x="42" y="32">3MAR</text><text x="42" y="46">6VEI</text>
+                <text x="42" y="60">8T7O</text><text x="42" y="74">6U4J</text>
+                <text x="42" y="88">6ADG</text><text x="42" y="102">9YHA</text>
               </g>
-              <rect x="48" y="23.5" width="92.3" height="2.8" fill="#76DB9E"/>
-              <rect x="140.3" y="23.5" width="110.8" height="2.8" fill="#E05A47"/>
-              <rect x="251.1" y="23.5" width="156.9" height="2.8" fill="#76DB9E"/>
-              <rect x="48" y="27.8" width="92.3" height="2.8" fill="#3F7D5B"/>
-              <rect x="140.3" y="27.8" width="129.2" height="2.8" fill="#D97855"/>
-              <rect x="269.5" y="27.8" width="138.5" height="2.8" fill="#3F7D5B"/>
-              <rect x="48" y="37.5" width="360" height="2.8" fill="#76DB9E"/>
-              <rect x="48" y="41.8" width="360" height="2.8" fill="#3F7D5B"/>
-              <rect x="48" y="51.5" width="92.3" height="2.8" fill="#76DB9E"/>
-              <rect x="140.3" y="51.5" width="18.5" height="2.8" fill="#E05A47"/>
-              <rect x="158.8" y="51.5" width="249.2" height="2.8" fill="#76DB9E"/>
-              <rect x="48" y="55.8" width="92.3" height="2.8" fill="#3F7D5B"/>
-              <rect x="140.3" y="55.8" width="138.5" height="2.8" fill="#D97855"/>
-              <rect x="278.8" y="55.8" width="129.2" height="2.8" fill="#3F7D5B"/>
-              <rect x="48" y="65.5" width="360" height="2.8" fill="#76DB9E"/>
-              <rect x="48" y="69.8" width="360" height="2.8" fill="#3F7D5B"/>
-              <rect x="48" y="79.5" width="360" height="2.8" fill="#76DB9E"/>
-              <rect x="48" y="83.8" width="360" height="2.8" fill="#3F7D5B"/>
-              <rect x="48" y="93.5" width="92.3" height="2.8" fill="#76DB9E"/>
-              <rect x="140.3" y="93.5" width="138.5" height="2.8" fill="#E05A47"/>
-              <rect x="278.8" y="93.5" width="129.2" height="2.8" fill="#76DB9E"/>
-              <rect x="48" y="97.8" width="92.3" height="2.8" fill="#3F7D5B"/>
-              <rect x="140.3" y="97.8" width="138.5" height="2.8" fill="#D97855"/>
-              <rect x="278.8" y="97.8" width="129.2" height="2.8" fill="#3F7D5B"/>
-              <line x1="48" y1="112" x2="408" y2="112" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-              <rect x="140.3" y="113.5" width="18.5" height="3.2" fill="#E05A47"/>
-              <rect x="160.8" y="113.5" width="90.3" height="3.2" fill="#E05A47"/>
-              <rect x="253.1" y="113.5" width="25.7" height="3.2" fill="#E3A84E"/>
-              <g fill="#9EA6B4" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
-                <text x="42" y="128" text-anchor="end">Res</text>
-                <text x="80.3" y="128">265</text>
-                <text x="135.7" y="128">271</text>
-                <text x="218.8" y="128">280</text>
-                <text x="274.2" y="128">286</text>
-                <text x="357.2" y="128">295</text>
+              <rect x="48" y="25" width="92.3" height="3.4" fill="#76DB9E"/>
+              <rect x="140.3" y="25" width="110.8" height="3.4" fill="#E05A47"/>
+              <rect x="251.1" y="25" width="156.9" height="3.4" fill="#76DB9E"/>
+              <rect x="48" y="29.6" width="92.3" height="3.4" fill="#3F7D5B"/>
+              <rect x="140.3" y="29.6" width="129.2" height="3.4" fill="#D97855"/>
+              <rect x="269.5" y="29.6" width="138.5" height="3.4" fill="#3F7D5B"/>
+              <rect x="48" y="39" width="360" height="3.4" fill="#76DB9E"/>
+              <rect x="48" y="43.6" width="360" height="3.4" fill="#3F7D5B"/>
+              <rect x="48" y="53" width="92.3" height="3.4" fill="#76DB9E"/>
+              <rect x="140.3" y="53" width="18.5" height="3.4" fill="#E05A47"/>
+              <rect x="158.8" y="53" width="249.2" height="3.4" fill="#76DB9E"/>
+              <rect x="48" y="57.6" width="92.3" height="3.4" fill="#3F7D5B"/>
+              <rect x="140.3" y="57.6" width="138.5" height="3.4" fill="#D97855"/>
+              <rect x="278.8" y="57.6" width="129.2" height="3.4" fill="#3F7D5B"/>
+              <rect x="48" y="67" width="360" height="3.4" fill="#76DB9E"/>
+              <rect x="48" y="71.6" width="360" height="3.4" fill="#3F7D5B"/>
+              <rect x="48" y="81" width="360" height="3.4" fill="#76DB9E"/>
+              <rect x="48" y="85.6" width="360" height="3.4" fill="#3F7D5B"/>
+              <rect x="48" y="95" width="92.3" height="3.4" fill="#76DB9E"/>
+              <rect x="140.3" y="95" width="138.5" height="3.4" fill="#E05A47"/>
+              <rect x="278.8" y="95" width="129.2" height="3.4" fill="#76DB9E"/>
+              <rect x="48" y="99.6" width="92.3" height="3.4" fill="#3F7D5B"/>
+              <rect x="140.3" y="99.6" width="138.5" height="3.4" fill="#D97855"/>
+              <rect x="278.8" y="99.6" width="129.2" height="3.4" fill="#3F7D5B"/>
+              <line x1="48" y1="116" x2="408" y2="116" stroke="rgba(255,255,255,0.18)" stroke-width="0.9"/>
+              <rect x="140.3" y="117.5" width="18.5" height="3.4" fill="#E05A47"/>
+              <rect x="160.8" y="117.5" width="90.3" height="3.4" fill="#E05A47"/>
+              <rect x="253.1" y="117.5" width="25.7" height="3.4" fill="#E3A84E"/>
+              <g fill="#B4BCC8" font-size="10" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
+                <text x="42" y="135" text-anchor="end">Res</text>
+                <text x="80.3" y="135">265</text>
+                <text x="135.7" y="135">271</text>
+                <text x="218.8" y="135">280</text>
+                <text x="274.2" y="135">286</text>
+                <text x="357.2" y="135">295</text>
               </g>
             </svg>
           </div>
@@ -1212,15 +1259,14 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <div class="scope-card">
           <div class="scope-head">
             <span class="scope-title">Variability Reference Rule</span>
-            <span class="scope-tag sim">Illustrative · no runs yet</span>
+            <span class="scope-tag sim">Decision rule · schematic</span>
           </div>
           <div class="scope-box">
-            <canvas id="scope-ctrl" width="440" height="94" role="img" aria-label="Illustrative variability reference threshold diagram"></canvas>
+            <canvas id="scope-ctrl" width="440" height="94" role="img" aria-label="Qualitative variability reference decision-rule schematic with no arbitrary units"></canvas>
           </div>
           <div class="scope-leg">
             <span><i style="background:#76DB9E"></i>Planned comparison</span>
-            <span><i style="background:#406E58"></i>Reference</span>
-            <span><i class="dash"></i>6VEI–6ADG ref.</span>
+            <span><i class="dash"></i>6VEI–6ADG ref. band</span>
           </div>
           <div class="scope-readout"><b>Decision:</b> ≤ ref. → inconclusive · &gt; ref. → inspect confounders</div>
         </div>
@@ -1237,7 +1283,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.2),60px)">Summary</h2>
       <div class="keynote-sum-list st d2">
         <div class="keynote-sum-item"><b>Target</b><span>Six published IDH1 R132H structures span three approved inhibitors and two controls.</span></div>
-        <div class="keynote-sum-item"><b>Software</b><span>Free tools benchmarked from literature, with explicit-solvent MD limits evaluated upfront.</span></div>
+        <div class="keynote-sum-item"><b>Software</b><span>Free tools selected from published literature; explicit-solvent MD limits assessed upfront.</span></div>
         <div class="keynote-sum-item"><b>Plan</b><span>Core Steps A–C provide a realistic workflow to test next; Step D stays optional.</span></div>
       </div>
       <div class="keynote-end st d3" style="margin-top:calc(var(--u)*.4)">Questions</div>
@@ -1290,10 +1336,10 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="b3-card">
         <h3>S280F cellular data (LN18, 5 µM)</h3>
         <div style="display:grid; gap:10px">
-          <div style="font:600 15.5px/1.25 var(--sans); color:#FFF">Ivosidenib (IC50: 2.9 nM → no inhibition)</div>
+          <div style="font:600 15.5px/1.25 var(--sans); color:#FFF">Ivosidenib (IC<sub>50</sub>: 2.9 nM → no inhibition)</div>
           <div class="bar-row"><span>R132H</span><div class="bar-rail"><div class="bar-fill" style="width:12.4%;background:#8D94A2"></div></div><span>12.4%</span></div>
           <div class="bar-row"><span>R132H+S280F</span><div class="bar-rail"><div class="bar-fill" style="width:81.1%;background:#FFFFFF"></div></div><span style="color:#FFFFFF;font-weight:700">81.1%</span></div>
-          <div style="font:600 15.5px/1.25 var(--sans); color:#FFF; padding-top:8px; border-top:1px dotted var(--hair-dot)">Olutasidenib (IC50: 10 → 76 nM)</div>
+          <div style="font:600 15.5px/1.25 var(--sans); color:#FFF; padding-top:8px; border-top:1px dotted var(--hair-dot)">Olutasidenib (IC<sub>50</sub>: 10 → 76 nM)</div>
           <div class="bar-row"><span>R132H</span><div class="bar-rail"><div class="bar-fill" style="width:9.1%;background:#8D94A2"></div></div><span>9.1%</span></div>
           <div class="bar-row"><span>R132H+S280F</span><div class="bar-rail"><div class="bar-fill" style="width:4.9%;background:#FFFFFF"></div></div><span style="color:#FFFFFF;font-weight:700">4.9%</span></div>
         </div>
@@ -1732,17 +1778,17 @@ const Sky = (() => {
   return { setMode, resize, start, stop };
 })();
 
-/* ────────────── Scientific Oscilloscope Plots (Slides 10 & 14 · Illustrative) ────────────── */
+/* ────────────── Qualitative Variability-Rule Schematic (Slide 14 · Zero Arbitrary Units) ────────────── */
 const Scopes = (() => {
   let activeId = "", raf = 0, softLast = 0;
-  const MONO = '10px "SFMono-Regular", Menlo, Consolas, monospace';
+  const MONO = '10.5px "SFMono-Regular", Menlo, Consolas, monospace';
 
   function prepCanvas(el) {
     if (!el) return null;
     const dpr = Math.min(REAL_DPR, 2);
     if (el._dpr !== dpr) {
       const baseW = parseInt(el.getAttribute("width"), 10) || 440;
-      const baseH = parseInt(el.getAttribute("height"), 10) || 160;
+      const baseH = parseInt(el.getAttribute("height"), 10) || 94;
       el._w = baseW; el._h = baseH; el._dpr = dpr;
       el.width = Math.round(baseW * dpr); el.height = Math.round(baseH * dpr);
     }
@@ -1751,134 +1797,68 @@ const Scopes = (() => {
     return { ctx, w: el._w, h: el._h };
   }
 
-  function drawNma(t) {
-    const p = prepCanvas($("#scope-nma")); if (!p) return;
-    const { ctx, w, h } = p;
-    const L = 34, R = w - 12, T = 20, B = h - 22, pw = R - L, ph = B - T;
-    ctx.fillStyle = "#05070A"; ctx.fillRect(0, 0, w, h);
-
-    ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
-    for (let k = 0; k <= 4; k++) {
-      const y = B - (k / 4) * ph;
-      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.08)";
-      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
-      ctx.fillStyle = "#7C8696"; ctx.fillText(String(k * 10), L - 6, y);
-    }
-
-    const xOf = res => L + ((res - 1) / 413) * pw;
-    const ax1 = xOf(271), ax2 = xOf(286);
-    ctx.fillStyle = "rgba(227,168,78,0.10)";
-    ctx.fillRect(ax1, T, ax2 - ax1, ph);
-    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1;
-    ctx.strokeRect(ax1, T, ax2 - ax1, ph); ctx.restore();
-    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "center"; ctx.fillText("α10", (ax1 + ax2) / 2, T - 9);
-
-    const xH = xOf(132);
-    ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(xH, T); ctx.lineTo(xH, B); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = "#C4CCD8"; ctx.textAlign = "center"; ctx.fillText("H132", xH, T - 9);
-
-    const N = 138;
-    const breath = REDUCED ? 0 : Math.sin(t * 1.35) * 0.10;
-    const breath2 = REDUCED ? 0 : Math.cos(t * 1.10) * 0.08;
-    function curveVal(u, mode) {
-      const res = 1 + u * 413;
-      const g = (c, s, amp) => amp * Math.exp(-((res - c) * (res - c)) / (2 * s * s));
-      const base = 0.14 + 0.05 * Math.sin(u * 26 + (mode === 0 ? t * 0.6 : -t * 0.4)) + 0.03 * Math.cos(u * 61);
-      const p1 = g(72, 18, 0.22) + g(132, 14, 0.28 + breath2) + g(210, 22, 0.18);
-      const a10Peak = mode === 0 ? g(278, 9, 0.56 + breath) : g(278, 12, 0.38 - breath * 0.5);
-      const tail = g(358, 18, 0.24) + g(404, 10, 0.30);
-      return Math.max(0.05, Math.min(0.95, base + p1 + a10Peak + tail));
-    }
-
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const u = i / N, x = L + u * pw, y = B - curveVal(u, 1) * ph;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = "#4A745E"; ctx.lineWidth = 1.4; ctx.stroke();
-
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const u = i / N, x = L + u * pw, y = B - curveVal(u, 0) * ph;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = "#76DB9E"; ctx.lineWidth = 1.85; ctx.stroke();
-
-    ctx.fillStyle = "#8B94A4"; ctx.textBaseline = "top"; ctx.textAlign = "center";
-    [[1, "1"], [132, "132"], [278, "271–286"], [414, "414"]].forEach(([r, lbl]) => {
-      ctx.fillText(lbl, xOf(r), B + 6);
-    });
-  }
-
   function drawCtrl(t) {
     const p = prepCanvas($("#scope-ctrl")); if (!p) return;
     const { ctx, w, h } = p;
-    const L = 30, R = w - 10, T = 10, B = h - 18, pw = R - L, ph = B - T;
+    const L = 34, R = w - 10, T = 10, B = h - 20, pw = R - L, ph = B - T;
     ctx.fillStyle = "#05070A"; ctx.fillRect(0, 0, w, h);
 
-    ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
-    for (let k = 0; k <= 3; k++) {
-      const y = B - (k / 3) * ph;
-      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.08)";
-      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
-      ctx.fillStyle = "#7C8696"; ctx.fillText(String(k * 10), L - 5, y);
-    }
+    // Subtle shaded inconclusive band below the 6VEI-6ADG reference line
+    const threshY = B - ph * 0.48;
+    ctx.fillStyle = "rgba(227,168,78,0.06)";
+    ctx.fillRect(L, threshY, pw, B - threshY);
 
-    const threshY = B - ph * 0.46;
-    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1.25;
+    ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    [[0, "Low"], [0.48, "Ref"], [1, "High"]].forEach(([frac, lbl]) => {
+      const y = B - frac * ph;
+      ctx.strokeStyle = frac === 0 ? "rgba(255,255,255,0.20)" : "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+      ctx.fillStyle = frac === 0.48 ? "#E3A84E" : "#8B94A4";
+      ctx.fillText(lbl, L - 6, y);
+    });
+
+    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(L, threshY); ctx.lineTo(R, threshY); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "left"; ctx.fillText("6VEI–6ADG ref.", L + 6, threshY - 7);
+    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "left";
+    ctx.fillText("6VEI–6ADG ref. (inconclusive below)", L + 6, threshY - 8);
 
     const N = 128;
-    const pulse = REDUCED ? 0 : Math.sin(t * 1.6) * 0.05;
+    const pulse = REDUCED ? 0 : Math.sin(t * 1.5) * 0.04;
     const peaks = [
-      { u: 0.64, s: 0.011, a: 0.72 + pulse },
-      { u: 0.71, s: 0.012, a: 0.58 - pulse * 0.6 },
-      { u: 0.78, s: 0.011, a: 0.50 + pulse * 0.5 }
+      { u: 0.67, s: 0.013, a: 0.68 + pulse },
+      { u: 0.75, s: 0.013, a: 0.56 - pulse * 0.6 }
     ];
-    function sig(u, refMode) {
-      let v = 0.14 + 0.06 * Math.sin(u * 38 + (refMode ? 1.2 : t * 0.7)) + 0.035 * Math.cos(u * 93 - u * 7);
-      if (!refMode) {
-        for (const pk of peaks) v += pk.a * Math.exp(-((u - pk.u) ** 2) / (2 * pk.s * pk.s));
-      } else {
-        v += 0.14 * Math.exp(-((u - 0.64) ** 2) / (2 * 0.015 * 0.015));
-      }
-      return Math.max(0.04, Math.min(0.96, v));
+    function sig(u) {
+      let v = 0.16 + 0.055 * Math.sin(u * 36 + t * 0.6) + 0.03 * Math.cos(u * 85);
+      for (const pk of peaks) v += pk.a * Math.exp(-((u - pk.u) ** 2) / (2 * pk.s * pk.s));
+      return Math.max(0.05, Math.min(0.95, v));
     }
 
     ctx.beginPath();
     for (let i = 0; i <= N; i++) {
-      const u = i / N, x = L + u * pw, y = B - sig(u, true) * ph;
+      const u = i / N, x = L + u * pw, y = B - sig(u) * ph;
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#406E58"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = "#76DB9E"; ctx.lineWidth = 1.75; ctx.stroke();
 
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const u = i / N, x = L + u * pw, y = B - sig(u, false) * ph;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = "#76DB9E"; ctx.lineWidth = 1.65; ctx.stroke();
-
-    ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1;
+    ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1.1;
     for (const pk of peaks) {
-      const x = L + pk.u * pw, yTop = B - sig(pk.u, false) * ph;
+      const x = L + pk.u * pw, yTop = B - sig(pk.u) * ph;
       ctx.beginPath(); ctx.moveTo(x, threshY); ctx.lineTo(x, yTop); ctx.stroke();
-      ctx.fillStyle = "#E3A84E"; ctx.beginPath(); ctx.arc(x, yTop, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#E3A84E"; ctx.beginPath(); ctx.arc(x, yTop, 2.4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
+    ctx.fillStyle = "#DCE2EC"; ctx.textAlign = "left";
+    ctx.fillText("Inspect", L + 0.79 * pw, T + 9);
 
-    ctx.fillStyle = "#8B94A4"; ctx.textBaseline = "top"; ctx.textAlign = "center";
-    [[0.04, "Res 1"], [0.32, "His132"], [0.68, "α10 region"], [0.95, "414"]].forEach(([u, lbl]) => {
-      ctx.fillText(lbl, L + u * pw, B + 4);
+    ctx.fillStyle = "#B4BCC8"; ctx.textBaseline = "top"; ctx.textAlign = "center";
+    [[0.06, "Res 1"], [0.33, "His132"], [0.71, "α10 region"], [0.95, "414"]].forEach(([u, lbl]) => {
+      ctx.fillText(lbl, L + u * pw, B + 5);
     });
   }
 
   function render(now) {
-    const t = now * 0.001;
-    if (activeId === "s-nma") drawNma(t);
-    else if (activeId === "s-outcomes") drawCtrl(t);
+    if (activeId === "s-outcomes") drawCtrl(now * 0.001);
   }
   function loop(now) {
     raf = 0;
@@ -1895,7 +1875,7 @@ const Scopes = (() => {
     if (!REDUCED && !document.hidden && !raf) raf = requestAnimationFrame(loop);
   }
   function setSlide(id) {
-    const next = (id === "s-nma" || id === "s-outcomes") ? id : "";
+    const next = id === "s-outcomes" ? id : "";
     if (activeId === next) { if (next) render(performance.now()); return; }
     activeId = next; stop();
     if (activeId) start();
