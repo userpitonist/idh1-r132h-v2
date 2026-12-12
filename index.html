@@ -148,6 +148,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.85);
 }
 .ttl.sm { font-size: var(--t-sm); line-height: 1.07; letter-spacing: -0.036em; }
+.ttl .sep { font-weight: 300; color: rgba(255, 255, 255, 0.30); margin: 0 0.22em; }
+.ttl .sub { font-weight: 400; color: #9DA6B6; }
 .mono-lbl {
   font: 500 var(--t-xs)/1.1 var(--mono); letter-spacing: .08em;
   text-transform: uppercase; color: var(--dim);
@@ -434,38 +436,54 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .anim-net-pulse { stroke-dasharray: 42 198; animation: netPulse 2.3s linear infinite; }
 .anim-net-ring { transform-box: fill-box; transform-origin: center; animation: netRing 2.3s ease-out infinite; }
 
-/* ── 12 MD TECHNICAL LIMITS (Strict Monochrome 2x2 Spec Sheet) ── */
-.md-scale { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.2); }
+/* ── 12 MD TECHNICAL LIMITS (Neuralink Open Hairline 2x2 Architectural Grid) ── */
+.md-scale {
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.8);
+  padding-bottom: calc(var(--u) * .35);
+}
 .md-scale > div {
-  padding: calc(var(--u) * .9) calc(var(--u) * 1.25);
-  border: 1px solid var(--hair); background: var(--sheet);
+  padding: calc(var(--u) * .85) 0 calc(var(--u) * .45);
+  border-top: 2px solid #FFFFFF;
   display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
 }
-.md-scale > div:first-child { background: #FFFFFF; border-color: #FFFFFF; }
-.md-scale > div:first-child b { color: #000000; }
-.md-scale > div:first-child span { color: #262930; }
-.md-scale b { font: 600 max(16px, calc(var(--u) * 1.34))/1.2 var(--sans); color: #FFFFFF; }
+.md-scale > div:last-child { border-top: 1.5px dotted rgba(255, 255, 255, 0.38); }
+.md-scale b { font: 600 max(16.5px, calc(var(--u) * 1.38))/1.2 var(--sans); color: #FFFFFF; }
+.md-scale > div:last-child b { color: #C2C8D4; font-weight: 500; }
 .md-scale span { font: 500 max(12.5px, calc(var(--u) * 1.02))/1 var(--mono); color: var(--dim); }
 
-.md-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
+.md-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+}
 .md-cell {
-  padding: calc(var(--u) * 1.35) calc(var(--u) * 1.45);
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  display: grid; gap: 8px; align-content: start;
+  padding: calc(var(--u) * 1.85) calc(var(--u) * 2.1);
+  display: grid; gap: 10px; align-content: start;
 }
-.md-cell .mc-k { font: 600 max(12px, calc(var(--u) * .98))/1 var(--mono); color: var(--dim); letter-spacing: .07em; text-transform: uppercase; }
-.md-cell .mc-t { font: 600 calc(var(--u) * 1.78)/1.12 var(--sans); letter-spacing: -0.026em; color: #FFFFFF; }
-.md-cell .mc-p { font: 400 max(16.5px, calc(var(--u) * 1.38))/1.4 var(--sans); color: var(--body); }
+.md-cell:nth-child(odd) { border-right: 1px solid var(--hair); padding-left: 0; }
+.md-cell:nth-child(even) { padding-right: 0; }
+.md-cell:nth-child(1), .md-cell:nth-child(2) { border-bottom: 1px solid var(--hair); }
+.md-cell .mc-k { font: 600 max(12px, calc(var(--u) * .96))/1 var(--mono); color: var(--dim); letter-spacing: .09em; text-transform: uppercase; }
+.md-cell .mc-t { font: 500 calc(var(--u) * 2.02)/1.12 var(--sans); letter-spacing: -0.03em; color: #FFFFFF; }
+.md-cell .mc-p { font: 400 max(17px, calc(var(--u) * 1.42))/1.42 var(--sans); color: var(--body); max-width: 44ch; }
 
-/* ── 13 PROPOSED PROJECT PLAN (Strict Monochrome 4-Column Catalog) ── */
-.tier-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
-.tier-bar .tb {
-  font: 600 max(12.5px, calc(var(--u) * 1.02))/1 var(--mono); text-transform: uppercase; letter-spacing: .07em;
-  padding: 8px 12px; background: var(--sheet);
+/* ── 13 PROPOSED PROJECT PLAN (Neuralink Visual Pipeline Flow + 4-Column Spec Catalog) ── */
+.pipe-flow {
+  display: grid; grid-template-columns: auto 18px 1fr 18px 1fr 18px 1fr 18px 1fr;
+  align-items: center; gap: 6px;
+  padding: calc(var(--u) * .62) calc(var(--u) * .95);
+  background: var(--sheet); border: 1px solid var(--hair); border-left: 3px solid #FFFFFF;
 }
-.tier-bar .tb.core { grid-column: 1 / span 3; border-bottom: 2px solid #FFFFFF; color: #FFFFFF; display: flex; justify-content: space-between; }
-.tier-bar .tb.core span:last-child { color: var(--body); }
-.tier-bar .tb.opt { grid-column: 4 / span 1; border-bottom: 1.5px dotted var(--hair-strong); color: var(--body); }
+.pf-node {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border: 1px solid var(--hair-strong); background: rgba(6, 7, 9, 0.92);
+  font: 500 max(12.5px, calc(var(--u) * 1.02))/1.1 var(--mono); color: #FFFFFF; white-space: nowrap;
+}
+.pf-node b { font-weight: 700; color: #FFFFFF; }
+.pf-node span { color: var(--dim); font-size: .92em; }
+.pf-node.src { border-color: rgba(118, 219, 158, 0.55); color: #76DB9E; }
+.pf-node.opt { border-style: dotted; border-color: rgba(255, 255, 255, 0.34); color: var(--dim); }
+.pf-node.opt b { color: #C4CAD4; }
+.pf-arr { text-align: center; font: 400 13px/1 var(--mono); color: rgba(255, 255, 255, 0.45); user-select: none; }
 
 .plan-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
 .pstep {
@@ -632,7 +650,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 @media (min-width: 821px) and (max-height: 790px) {
   .slide { padding-top: calc(env(safe-area-inset-top, 0px) + var(--u) * 2.3); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 3.1); }
-  .md-cell { padding: calc(var(--u) * 1.1) calc(var(--u) * 1.25); }
+  .md-cell { padding: calc(var(--u) * 1.3) calc(var(--u) * 1.6); }
   .dl-row { padding: calc(var(--u) * 1.05) 0; }
   .dec-row { padding: calc(var(--u) * .92) calc(var(--u) * 1.25); }
   .scope-card { padding: calc(var(--u) * .78) calc(var(--u) * 1.0); gap: calc(var(--u) * .48); }
@@ -640,12 +658,15 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 @media (max-width: 820px) {
   :root { --u: 11.5px; }
   .grid6, .mat-2col, .dark-split, .ctrl-split, .md-grid, .md-scale, .plan-steps, .drug-grid, .four-grid, .ctrl-strip, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .md-cell:nth-child(odd) { border-right: none; padding: 12px 0; }
+  .md-cell:nth-child(even) { padding: 12px 0; }
+  .md-cell { border-bottom: 1px solid var(--hair); }
   .grid6 > * { grid-column: 1 / -1 !important; }
   .slide { overflow-y: auto; padding-top: 24px; }
   .slide.has3d { top: 46vh; padding-top: 16px; }
   .dc-3d, .four-3d { min-height: 200px; }
   .ledger-row, .dec-row { grid-template-columns: minmax(0,1fr); gap: 6px; }
-  .tier-bar, #src { display: none; }
+  .pipe-flow, #src { display: none; }
 }
 </style>
 </head>
@@ -688,14 +709,14 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   data-src="Dang (2009) · Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
   <div class="grid6">
     <div class="col" style="grid-column:1 / span 3; max-width:40ch; gap:calc(var(--u)*1.3)">
-      <h2 class="ttl sm st d1">Target Protein: IDH1 R132H</h2>
+      <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">IDH1 R132H</span></h2>
       <div class="rxn-box st d2">
         <div class="rxn-line"><span>α-KG (C2=O)</span><span>→</span><span>D-2-HG (C2–OH)</span></div>
-        <div class="rxn-sub">R132H impairs normal catalysis and reduces α-KG using NADPH (Dang et al., 2009).</div>
+        <div class="rxn-sub">R132H impairs normal catalysis and reduces α-KG via NADPH (Dang et al., 2009).</div>
       </div>
       <div class="target-points st d3">
-        <p>Homodimer (Chain A &amp; B) with two active sites near His132.</p>
-        <p>All three inhibitors bind between the α10 helices (271–286), separated from His132.</p>
+        <p>Homodimer (Chains A &amp; B); two active sites near His132.</p>
+        <p>All three drugs bind between the α10 helices (271–286), separated from His132.</p>
       </div>
       <div class="legend-min st d4">
         <span><i class="dot" style="background:#F2F0EA"></i>Chain A</span>
@@ -712,7 +733,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <section class="slide" id="s-drugs" data-tone="content" data-scene="" data-mini="drugs" data-label="Three inhibitors"
   data-src="RCSB PDB · DiNardo (2018) · de Botton (2023) · Mellinghoff (2023a,b) · Konteatis (2020) · Caravella (2020) · McCoy (2024)">
   <div class="col">
-    <h2 class="ttl sm st d1">The Three Approved Inhibitors</h2>
+    <h2 class="ttl sm st d1">Inhibitors <span class="sep">|</span> <span class="sub">Three Approved Drugs</span></h2>
     <div class="drug-grid st d2">
       <div class="drug-col">
         <div class="dc-head"><span class="dc-nm"><i class="dot" style="background:var(--mol-ivo)"></i>Ivosidenib</span><span class="ref-tag">PDB 8T7O</span></div>
@@ -751,7 +772,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <section class="slide" id="s-dataset" data-tone="content" data-scene="" data-mini="dataset" data-label="6 PDB structures"
   data-src="Yang (2010) · Ma & Yun (2018) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · Hu (2026)">
   <div class="col">
-    <h2 class="ttl sm st d1">Available Structures (6 PDBs)</h2>
+    <h2 class="ttl sm st d1">Dataset <span class="sep">|</span> <span class="sub">Six Published PDBs</span></h2>
     <div class="four-grid st d2">
       <div class="four-card">
         <div class="four-3d"><div class="mini-3d" id="d-3mar"></div></div>
@@ -794,41 +815,41 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 06 RESEARCH QUESTION (Apple Keynote Midnight-Slate Horizon Glow + Starfield) -->
+<!-- 06 RESEARCH QUESTION (Apple Keynote Midnight-Slate Horizon Glow · Clean, No Stars) -->
 <section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Research question"
   data-src="Core research question · Proposal stage only — no computational analyses performed yet">
   <div class="keynote-center">
     <div class="keynote-inner">
       <h2 class="keynote-q st d1">Do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H versus inhibitor-free structures?</h2>
-      <p class="keynote-sub st d2">Evaluated alongside 6ADG and cryo-EM 9YHA controls · Resistance mutations (S280F) excluded.</p>
+      <p class="keynote-sub st d2">Assessed alongside 6ADG &amp; cryo-EM 9YHA controls · S280F resistance excluded.</p>
     </div>
   </div>
 </section>
 
-<!-- 07 SOFTWARE AND WEB SERVERS OVERVIEW (CRZ.STUDIO Shiny Liquid-Mercury + ibraim.ie Spec Sheet) -->
+<!-- 07 SOFTWARE AND WEB SERVERS OVERVIEW (CRZ.STUDIO Shiny Liquid-Mercury + Neuralink Split Header) -->
 <section class="slide" id="s-stack" data-tone="content" data-bg="mercury" data-scene="" data-label="Software overview"
   data-src="Literature-based evaluation · Core Steps A–C use free tools · Optional Step D requires GPU compute">
   <div class="col" style="gap:calc(var(--u)*1.3)">
-    <h2 class="ttl sm st d1">Software and Web Servers</h2>
+    <h2 class="ttl sm st d1">Stack <span class="sep">|</span> <span class="sub">Software &amp; Web Servers</span></h2>
     <table class="spec-table st d2">
       <thead><tr><th>Step</th><th>Task</th><th>Alternatives</th><th>Proposed Tool</th><th>Rationale</th></tr></thead>
       <tbody>
-        <tr><td><span class="ref-tag">A1</span></td><td>Structure</td><td class="dim">PyMOL, VMD</td><td><b>ChimeraX (+ Python)</b></td><td>Free X-ray/cryo-EM viewing, logging &amp; scripted Cα matrices</td></tr>
-        <tr><td><span class="ref-tag">A1</span></td><td>Contacts</td><td class="dim">LigPlot+</td><td><b>PLIP</b></td><td>3D rules for potential contacts including halogen bonds</td></tr>
-        <tr><td><span class="ref-tag">A2</span></td><td>Pockets</td><td class="dim">Fpocket</td><td><b>CavityPlus + PASSer</b></td><td>Predicted His132 coupling (CorrSite) + ML pocket scores</td></tr>
+        <tr><td><span class="ref-tag">A1</span></td><td>Structure</td><td class="dim">PyMOL, VMD</td><td><b>ChimeraX (+ Python)</b></td><td>Free X-ray/cryo-EM viewer, command log, Cα matrices</td></tr>
+        <tr><td><span class="ref-tag">A1</span></td><td>Contacts</td><td class="dim">LigPlot+</td><td><b>PLIP</b></td><td>3D contact rules including halogen bonds</td></tr>
+        <tr><td><span class="ref-tag">A2</span></td><td>Pockets</td><td class="dim">Fpocket</td><td><b>CavityPlus + PASSer</b></td><td>His132 coupling (CorrSite) + ML pocket scoring</td></tr>
         <tr><td><span class="ref-tag">B</span></td><td>Motions</td><td class="dim">ElNémo, ANM 2.0</td><td><b>iMODS (HA) + DynaMut2</b></td><td>Dihedral heavy-atom NMA + standalone Cα NMA</td></tr>
-        <tr><td><span class="ref-tag">C</span></td><td>Networks</td><td class="dim">RING 3.0</td><td><b>webPSN v2.0</b></td><td>Ligand nodes &amp; potential α10-to-His132 pathways</td></tr>
-        <tr><td><span class="ref-tag">D*</span></td><td>Solvent MD</td><td class="dim">AMBER, NAMD</td><td><b>OpenMM / GROMACS</b></td><td>Open-source GPU engines (optional extension)</td></tr>
+        <tr><td><span class="ref-tag">C</span></td><td>Networks</td><td class="dim">RING 3.0</td><td><b>webPSN v2.0</b></td><td>Ligand nodes &amp; potential α10–His132 pathways</td></tr>
+        <tr><td><span class="ref-tag">D*</span></td><td>Solvent MD</td><td class="dim">AMBER, NAMD</td><td><b>OpenMM / GROMACS</b></td><td>Open-source GPU engines (optional)</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<!-- 08 STEP A1: VISUALISATION & CONTACTS (Strict Monochrome + Solid White Inverted Winner) -->
+<!-- 08 STEP A1: VISUALISATION & CONTACTS (Strict Monochrome + Neuralink Split Header) -->
 <section class="slide" id="s-stepa" data-tone="content" data-scene="" data-label="Step A1: Structure & contacts"
   data-src="Meng (2023) · Li & Wei (2024) · Humphrey (1996) · Adasme (2021) · Laskowski & Swindells (2011)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
-    <h2 class="ttl sm st d1">Step A1: Structure and Contacts</h2>
+    <h2 class="ttl sm st d1">Step A1 <span class="sep">|</span> <span class="sub">Structure &amp; Contacts</span></h2>
     <div class="mat-2col st d2">
       <div class="mat-box">
         <div class="mb-head"><h3>3D Visualisation</h3><span>Meng (2023) · Humphrey (1996)</span></div>
@@ -841,7 +862,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <tr><td>Cα–Cα matrices</td><td class="win">Python script</td><td>Plugin</td><td>Script</td></tr>
           </tbody>
         </table>
-        <div class="mat-foot"><b>Proposed: ChimeraX (+ Python).</b> Loads X-ray and cryo-EM together; Python adds reference-free Cα matrices.</div>
+        <div class="mat-foot"><b>ChimeraX (+ Python):</b> native X-ray + cryo-EM, built-in logging, reference-free Cα matrices.</div>
       </div>
 
       <div class="mat-box">
@@ -855,57 +876,77 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <tr><td>Output</td><td class="win">Tables + 3D</td><td>2D image</td></tr>
           </tbody>
         </table>
-        <div class="mat-foot"><b>Proposed: PLIP.</b> Evaluates potential 3D contacts—including Cl/F halogen bonds where criteria are met.</div>
+        <div class="mat-foot"><b>PLIP:</b> fixed-cutoff 3D contacts including Cl/F halogen bonds where criteria are met.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 09 STEP A2: POCKET SCORING (Strict Monochrome Drafting) -->
+<!-- 09 STEP A2: POCKET SCORING (Unified Scientific Instrument Panel + Neuralink Split Header) -->
 <section class="slide" id="s-pockets" data-tone="content" data-scene="" data-label="Step A2: Pocket scoring"
   data-src="Xu (2018) · Tian (2023) · Le Guilloux, Schmidtke & Tufféry (2009)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
-    <h2 class="ttl sm st d1">Step A2: Allosteric Pocket Scoring</h2>
+    <h2 class="ttl sm st d1">Step A2 <span class="sep">|</span> <span class="sub">Allosteric Pocket Scoring</span></h2>
     <div class="dark-split st d2">
       <div class="dark-ledger">
         <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>CavityPlus + PASSer</b><small>Xu et al. (2018) · Tian et al. (2023)</small></span></div>
         <div class="dl-row"><span class="k">Alternative</span><span class="v">Fpocket (2009)<small>Geometry only — no active-site coupling test</small></span></div>
-        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Tests motion correlation with a defined region around His132</span></div>
+        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Motion correlation against defined region around His132</span></div>
         <div class="dl-row"><span class="k">PASSer ML</span><span class="v">Independent ML score; agreement alone does not prove a site</span></div>
       </div>
 
-      <div class="bp-panel">
-        <span class="mono-lbl">Predicted pocket coupling</span>
-        <h3>Elastic-network &amp; ML scoring</h3>
-        <div class="bp-svg">
-          <svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Pocket to active site coupling diagram">
-            <rect x="116" y="22" width="108" height="60" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
-            <text x="170" y="48" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
-            <text x="170" y="66" text-anchor="middle" fill="#C4C8D0" font-size="9.5" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
-            <line x1="64" y1="52" x2="116" y2="52" stroke="#C4C8D0" stroke-width="1.4" stroke-dasharray="3 3"/>
-            <line x1="224" y1="52" x2="276" y2="52" stroke="#C4C8D0" stroke-width="1.4" stroke-dasharray="3 3"/>
-            <circle cx="46" cy="52" r="16" fill="#050506" stroke="#FFFFFF" stroke-width="1.5"/><text x="46" y="56" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <circle cx="294" cy="52" r="16" fill="#050506" stroke="#FFFFFF" stroke-width="1.5"/><text x="294" y="56" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="170" y="113" text-anchor="middle" fill="#C4C8D0" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">Crystals establish site · testing score shifts</text>
+      <div class="scope-card" style="align-content:space-between">
+        <div class="scope-head">
+          <span class="scope-title">Pocket Coupling Model (CavityPlus + PASSer)</span>
+          <span class="scope-tag sim">Method schematic</span>
+        </div>
+        <div class="scope-box">
+          <svg viewBox="0 0 420 156" role="img" aria-label="Pocket to active site elastic-network and ML coupling schematic">
+            <g stroke="rgba(255,255,255,0.07)" stroke-width="0.8">
+              <line x1="16" y1="30" x2="404" y2="30"/><line x1="16" y1="74" x2="404" y2="74"/><line x1="16" y1="118" x2="404" y2="118"/>
+            </g>
+            <!-- Coupling vectors -->
+            <line x1="90" y1="74" x2="148" y2="74" stroke="#76DB9E" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="272" y1="74" x2="330" y2="74" stroke="#76DB9E" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="119" y="65" text-anchor="middle" fill="#76DB9E" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <text x="301" y="65" text-anchor="middle" fill="#76DB9E" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <!-- Central α10 pocket box -->
+            <rect x="148" y="38" width="124" height="72" fill="rgba(227,168,78,0.09)" stroke="#E3A84E" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="210" y="66" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
+            <text x="210" y="83" text-anchor="middle" fill="#E3A84E" font-size="9.4" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
+            <text x="210" y="99" text-anchor="middle" fill="#9EA6B4" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace">CorrSite + PASSer ML</text>
+            <!-- Twin His132 active-site nodes -->
+            <circle cx="64" cy="74" r="24" fill="#07090C" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="64" y="72" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <text x="64" y="85" text-anchor="middle" fill="#9EA6B4" font-size="8.4" font-family="SFMono-Regular,Menlo,monospace">Chain A</text>
+            <circle cx="356" cy="74" r="24" fill="#07090C" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="356" y="72" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <text x="356" y="85" text-anchor="middle" fill="#9EA6B4" font-size="8.4" font-family="SFMono-Regular,Menlo,monospace">Chain B</text>
+            <text x="210" y="143" text-anchor="middle" fill="#8B94A4" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">Crystals establish site · testing score shifts (free vs bound)</text>
           </svg>
         </div>
-        <p>Crystals already confirm the pocket — both servers test score shifts between inhibitor-free and bound dimers.</p>
+        <div class="scope-leg">
+          <span><i class="dash"></i>α10 interface</span>
+          <span><i style="background:#76DB9E"></i>CorrSite coupling</span>
+          <span><i style="background:#FFFFFF"></i>Defined His132 target</span>
+        </div>
+        <div class="scope-readout"><b>Scope:</b> evaluate predicted score shifts between inhibitor-free &amp; bound dimers.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10 STEP B: NORMAL MODE ANALYSIS (Strict Monochrome Drafting) -->
+<!-- 10 STEP B: NORMAL MODE ANALYSIS (Unified Scientific Instrument Panel + Neuralink Split Header) -->
 <section class="slide" id="s-nma" data-tone="content" data-scene="" data-label="Step B: Normal Mode Analysis"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Suhre & Sanejouand (2004) · Eyal, Lum & Bahar (2015)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
-    <h2 class="ttl sm st d1">Step B: Normal Mode Analysis</h2>
+    <h2 class="ttl sm st d1">Step B <span class="sep">|</span> <span class="sub">Normal Mode Analysis</span></h2>
     <div class="dark-split st d2">
       <div class="dark-ledger">
         <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>iMODS (HA) + DynaMut2</b><small>López-Blanco (2014) · Rodrigues et al. (2021)</small></span></div>
         <div class="dl-row"><span class="k">Alternatives</span><span class="v">ElNémo (2004), ANM 2.0 (2015)<small>Cartesian Cα springs distort bonds &amp; omit ligands</small></span></div>
         <div class="dl-row"><span class="k">iMODS (HA)</span><span class="v">Internal φ/ψ angles; ligand retention checked first</span></div>
-        <div class="dl-row"><span class="k">DynaMut2</span><span class="v">Standalone Cα NMA (Bio3D); homodimer behaviour checked first</span></div>
+        <div class="dl-row"><span class="k">DynaMut2</span><span class="v">Standalone Cα NMA (Bio3D); homodimer checked first</span></div>
       </div>
 
       <div class="scope-card" style="align-content:space-between">
@@ -922,61 +963,79 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i class="dash"></i>α10 (271–286)</span>
           <span><i style="background:rgba(255,255,255,0.65)"></i>H132</span>
         </div>
-        <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements are not assumed causal (Bahar, 2010).</div>
+        <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements not assumed causal (Bahar, 2010).</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11 STEP C: RESIDUE NETWORKS (Strict Monochrome Drafting) -->
+<!-- 11 STEP C: RESIDUE NETWORKS (Unified Scientific Instrument Panel + Neuralink Split Header) -->
 <section class="slide" id="s-stepc" data-tone="content" data-scene="" data-label="Step C: Residue networks"
   data-src="Felline, Seeber & Fanelli (2020) · Clementel (2022) · Yang (2010)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
-    <h2 class="ttl sm st d1">Step C: Residue Interaction Networks</h2>
+    <h2 class="ttl sm st d1">Step C <span class="sep">|</span> <span class="sub">Residue Interaction Networks</span></h2>
     <div class="dark-split st d2">
       <div class="dark-ledger">
         <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>webPSN v2.0</b><small>Felline, Seeber &amp; Fanelli (2020)</small></span></div>
         <div class="dl-row"><span class="k">Alternative</span><span class="v">RING 3.0 (2022)<small>Local bond types only — no long-range paths</small></span></div>
-        <div class="dl-row"><span class="k">Ligand nodes</span><span class="v">&gt;30,000 PDB groups supported; drug &amp; cofactor normalisation checked first</span></div>
-        <div class="dl-row"><span class="k">Analysis</span><span class="v">Inhibitor-free vs bound hubs &amp; potential α10-to-His132 paths</span></div>
+        <div class="dl-row"><span class="k">Ligand nodes</span><span class="v">&gt;30,000 PDB groups; drug &amp; cofactor normalisation checked first</span></div>
+        <div class="dl-row"><span class="k">Analysis</span><span class="v">Inhibitor-free vs bound hubs &amp; potential α10–His132 paths</span></div>
       </div>
 
-      <div class="bp-panel">
-        <span class="mono-lbl">Potential allosteric pathways</span>
-        <h3>Mapping α10-to-His132 routes</h3>
-        <div class="bp-svg">
-          <svg viewBox="0 0 340 122" style="width:100%;height:auto" role="img" aria-label="Animated residue network shortest path">
-            <line x1="48" y1="54" x2="112" y2="28" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
-            <line x1="112" y1="28" x2="196" y2="28" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
-            <line x1="196" y1="28" x2="274" y2="54" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
-            <line x1="48" y1="54" x2="112" y2="80" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
-            <line x1="112" y1="80" x2="196" y2="80" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
-            <line x1="196" y1="80" x2="274" y2="54" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
-            <line x1="48" y1="54" x2="274" y2="54" stroke="rgba(255,255,255,0.42)" stroke-width="2"/>
-            <line class="anim-net-pulse" x1="48" y1="54" x2="274" y2="54" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="square"/>
-            <circle cx="48" cy="54" r="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.6"/>
-            <text x="48" y="58" text-anchor="middle" fill="#000000" font-weight="700" font-size="10" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <circle cx="112" cy="28" r="4" fill="#9A9FA8"/><circle cx="196" cy="28" r="4" fill="#9A9FA8"/>
-            <circle cx="112" cy="80" r="4" fill="#9A9FA8"/><circle cx="196" cy="80" r="4" fill="#9A9FA8"/>
-            <circle cx="128" cy="54" r="6" fill="#050506" stroke="#FFFFFF" stroke-width="1.6"/>
-            <circle cx="206" cy="54" r="6" fill="#050506" stroke="#FFFFFF" stroke-width="1.6"/>
-            <circle class="anim-net-ring" cx="274" cy="54" r="16" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-            <circle cx="274" cy="54" r="16" fill="#050506" stroke="#FFFFFF" stroke-width="1.6"/>
-            <text x="274" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="162" y="113" text-anchor="middle" fill="#C4C8D0" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">Contact graph weighted by correlated motions</text>
+      <div class="scope-card" style="align-content:space-between">
+        <div class="scope-head">
+          <span class="scope-title">Allosteric Path Model (webPSN v2.0)</span>
+          <span class="scope-tag sim">Method schematic</span>
+        </div>
+        <div class="scope-box">
+          <svg viewBox="0 0 420 156" role="img" aria-label="Animated residue network shortest path schematic">
+            <g stroke="rgba(255,255,255,0.07)" stroke-width="0.8">
+              <line x1="16" y1="30" x2="404" y2="30"/><line x1="16" y1="74" x2="404" y2="74"/><line x1="16" y1="118" x2="404" y2="118"/>
+            </g>
+            <!-- Background residue contact graph -->
+            <g stroke="rgba(255,255,255,0.20)" stroke-width="1">
+              <line x1="66" y1="74" x2="146" y2="34"/><line x1="146" y1="34" x2="254" y2="34"/><line x1="254" y1="34" x2="350" y2="74"/>
+              <line x1="66" y1="74" x2="146" y2="114"/><line x1="146" y1="114" x2="254" y2="114"/><line x1="254" y1="114" x2="350" y2="74"/>
+              <line x1="146" y1="34" x2="162" y2="74"/><line x1="254" y1="34" x2="258" y2="74"/>
+              <line x1="146" y1="114" x2="162" y2="74"/><line x1="254" y1="114" x2="258" y2="74"/>
+            </g>
+            <!-- Potential shortest path track -->
+            <line x1="66" y1="74" x2="350" y2="74" stroke="#3F7D5B" stroke-width="2.2"/>
+            <line class="anim-net-pulse" x1="66" y1="74" x2="350" y2="74" stroke="#76DB9E" stroke-width="3.0" stroke-linecap="square"/>
+            <!-- Secondary nodes -->
+            <g fill="#6E7787">
+              <circle cx="146" cy="34" r="4"/><circle cx="254" cy="34" r="4"/>
+              <circle cx="146" cy="114" r="4"/><circle cx="254" cy="114" r="4"/>
+            </g>
+            <!-- Source α10 node -->
+            <circle cx="66" cy="74" r="22" fill="rgba(227,168,78,0.16)" stroke="#E3A84E" stroke-width="1.6"/>
+            <text x="66" y="78" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <!-- Intermediate hub nodes -->
+            <circle cx="162" cy="74" r="6.5" fill="#07090C" stroke="#76DB9E" stroke-width="1.8"/>
+            <circle cx="258" cy="74" r="6.5" fill="#07090C" stroke="#76DB9E" stroke-width="1.8"/>
+            <!-- Target His132 node -->
+            <circle class="anim-net-ring" cx="350" cy="74" r="22" fill="none" stroke="#76DB9E" stroke-width="1.2"/>
+            <circle cx="350" cy="74" r="22" fill="#07090C" stroke="#FFFFFF" stroke-width="1.6"/>
+            <text x="350" y="78" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <text x="210" y="143" text-anchor="middle" fill="#8B94A4" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">Contact graph weighted by correlated motions</text>
           </svg>
         </div>
-        <p>Routes are treated as potential pathways, accounting for unresolved α10 in 3MAR, 9YHA and 8T7O Chain B.</p>
+        <div class="scope-leg">
+          <span><i style="background:#76DB9E"></i>Potential path</span>
+          <span><i class="sq" style="background:#E3A84E"></i>α10 source</span>
+          <span><i style="background:#FFFFFF"></i>His132 target</span>
+        </div>
+        <div class="scope-readout"><b>Caveat:</b> routes are potential pathways; unresolved α10 in 3MAR, 9YHA &amp; 8T7O B noted.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Strict Monochrome) -->
+<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Neuralink Open Hairline 2x2 Grid) -->
 <section class="slide" id="s-md" data-tone="content" data-scene="" data-label="Optional MD & limits"
   data-src="Eastman (2017) · Abraham (2015) · Hollingsworth & Dror (2018) · Grossfield (2018) · Wang (2004) · Boothroyd (2023)">
-  <div class="col" style="gap:calc(var(--u)*1.25)">
-    <h2 class="ttl sm st d1">Step D (Optional): Explicit-Solvent MD Limits</h2>
+  <div class="col" style="gap:calc(var(--u)*1.2)">
+    <h2 class="ttl sm st d1">Step D <span class="sep">|</span> <span class="sub">Explicit-Solvent MD Limits</span></h2>
     <div class="md-scale st d2">
       <div><b>Core · NMA &amp; networks (Steps B–C)</b><span>Minutes · no solvent</span></div>
       <div><b>Optional · Explicit-solvent MD</b><span>OpenMM / GROMACS · GPU</span></div>
@@ -985,12 +1044,12 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="md-cell">
         <span class="mc-k">Force fields</span>
         <span class="mc-t">Ligand &amp; cofactor parameters</span>
-        <span class="mc-p">Halogenated inhibitors and NADP(H) need GAFF or OpenFF 2.0 validation.</span>
+        <span class="mc-p">Halogenated inhibitors &amp; NADP(H) require GAFF or OpenFF 2.0 validation.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">Input preparation</span>
         <span class="mc-t">Unresolved α10 loops</span>
-        <span class="mc-p">3MAR, 9YHA and 8T7O Chain B require loop modelling and protonation checks.</span>
+        <span class="mc-p">3MAR, 9YHA &amp; 8T7O Chain B need loop modelling and protonation checks.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">System size</span>
@@ -1006,18 +1065,25 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 13 PROPOSED PROJECT PLAN (CRZ.STUDIO Shiny Liquid-Mercury + Strict Monochrome Catalog) -->
+<!-- 13 PROPOSED PROJECT PLAN (CRZ.STUDIO Shiny Liquid-Mercury + Neuralink Visual Pipeline Flow) -->
 <section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Project plan"
   data-src="Core Steps A–C are intended to be achievable within the project timeframe · Step D optional">
-  <div class="col" style="gap:calc(var(--u)*1.25)">
-    <h2 class="ttl sm st d1">Proposed Project Plan</h2>
-    <div class="tier-bar st d2">
-      <div class="tb core"><span>Core workflow (Steps A–C)</span><span>Free web servers + ChimeraX (+ Python)</span></div>
-      <div class="tb opt">Optional (Step D)</div>
+  <div class="col" style="gap:calc(var(--u)*1.15)">
+    <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Core Workflow &amp; Optional MD</span></h2>
+    <div class="pipe-flow st d2" aria-label="Workflow pipeline">
+      <div class="pf-node src"><b>6 PDBs</b></div>
+      <span class="pf-arr">→</span>
+      <div class="pf-node"><b>A</b><span>Align &amp; contacts</span></div>
+      <span class="pf-arr">→</span>
+      <div class="pf-node"><b>B</b><span>NMA</span></div>
+      <span class="pf-arr">→</span>
+      <div class="pf-node"><b>C</b><span>Networks</span></div>
+      <span class="pf-arr">⇢</span>
+      <div class="pf-node opt"><b>D*</b><span>Optional MD</span></div>
     </div>
     <div class="plan-steps st d2">
       <div class="pstep">
-        <span class="ix">Step A</span>
+        <span class="ix">Step A · Core</span>
         <span class="h">Structure</span>
         <ul>
           <li>Matched-residue alignments</li>
@@ -1027,7 +1093,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <span class="tl">ChimeraX (+ Python)<br>PLIP · CavityPlus · PASSer</span>
       </div>
       <div class="pstep">
-        <span class="ix">Step B</span>
+        <span class="ix">Step B · Core</span>
         <span class="h">Motions</span>
         <ul>
           <li>Ligand &amp; homodimer checks</li>
@@ -1037,7 +1103,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <span class="tl">iMODS (HA)<br>DynaMut2 (Cα NMA)</span>
       </div>
       <div class="pstep">
-        <span class="ix">Step C</span>
+        <span class="ix">Step C · Core</span>
         <span class="h">Networks</span>
         <ul>
           <li>Ligand normalisation check</li>
@@ -1059,7 +1125,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
     </div>
     <div class="plan-ctl st d3">
       <span><b>Controls across all steps:</b> 6ADG (variability ref.) &amp; 9YHA (cryo-EM ref.).</span>
-      <span>No computational analyses have been performed yet.</span>
+      <span>No computational analyses performed yet.</span>
     </div>
   </div>
 </section>
@@ -1068,13 +1134,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & criteria"
   data-src="RCSB PDB records · Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026) · Proposal stage only">
   <div class="col" style="gap:calc(var(--u)*1.25)">
-    <h2 class="ttl sm st d1">Controls and Interpretation Criteria</h2>
+    <h2 class="ttl sm st d1">Controls <span class="sep">|</span> <span class="sub">Interpretation Criteria</span></h2>
     <div class="ctrl-split">
       <div class="dec-rows st d2">
-        <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG sets a practical reference (not a statistical threshold); comparable differences are inconclusive.</span></div>
-        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA checks method consistency on matched resolved residues (packing not isolated).</span></div>
-        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement does not prove accuracy; server disagreements are reported alongside model assumptions.</span></div>
-        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium KD is not equated to IC50; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
+        <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG sets a practical reference (not a statistical threshold); comparable shifts are inconclusive.</span></div>
+        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA checks method consistency on matched residues (packing not isolated).</span></div>
+        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement does not prove accuracy; disagreements reported alongside model assumptions.</span></div>
+        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium KD ≠ IC50; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
       </div>
 
       <div class="scope-stack st d3">
@@ -1163,18 +1229,18 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 15 SUMMARY (Apple Keynote Midnight-Slate Horizon Glow + Starfield) -->
+<!-- 15 SUMMARY (Apple Keynote Midnight-Slate Horizon Glow · Clean, No Stars) -->
 <section class="slide" id="s-summary" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Summary"
   data-src="Backup slides for Q&A: B1 (6 PDBs) · B2 (40 references) · B3 (S280F & Lipinski)">
   <div class="keynote-center">
-    <div class="keynote-inner" style="max-width:none">
+    <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.3)">
       <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.2),60px)">Summary</h2>
       <div class="keynote-sum-list st d2">
-        <div class="keynote-sum-item"><b>Target</b><span>Six published IDH1 R132H structures cover three approved inhibitors and two controls.</span></div>
-        <div class="keynote-sum-item"><b>Software</b><span>Free tools evaluated from literature, with explicit-solvent MD limits assessed upfront.</span></div>
-        <div class="keynote-sum-item"><b>Plan</b><span>Core Steps A–C offer a realistic workflow to test next; Step D remains optional.</span></div>
+        <div class="keynote-sum-item"><b>Target</b><span>Six published IDH1 R132H structures span three approved inhibitors and two controls.</span></div>
+        <div class="keynote-sum-item"><b>Software</b><span>Free tools benchmarked from literature, with explicit-solvent MD limits evaluated upfront.</span></div>
+        <div class="keynote-sum-item"><b>Plan</b><span>Core Steps A–C provide a realistic workflow to test next; Step D stays optional.</span></div>
       </div>
-      <div class="keynote-end st d3">Questions</div>
+      <div class="keynote-end st d3" style="margin-top:calc(var(--u)*.4)">Questions</div>
     </div>
   </div>
 </section>
@@ -1521,79 +1587,25 @@ const FluidBg = (() => {
   return { resize, setActive, start, stop };
 })();
 
-/* ────────────── GPT-6.3 Astra 3D Star-Dome + Cursor-Reactive Cover Wordmark ────────────── */
+/* ────────────── Subtle Monochrome Pinpoint Sky + Cursor-Reactive Cover Wordmark ────────────── */
 const Sky = (() => {
   const cvs = $("#sky-canvas"), ctx = cvs.getContext("2d");
-  let W = 0, H = 0, dpr = 1, wordDots = [], bgStars = [], domePts = [], raf = 0, activeMode = "";
+  let W = 0, H = 0, dpr = 1, wordDots = [], stars = [], raf = 0, activeMode = "";
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false, nx: 0, ny: 0 };
 
-  function makeGlowSprite(coreRgb, midRgb, outerRgb) {
-    const c = document.createElement("canvas");
-    c.width = 32; c.height = 32;
-    const g = c.getContext("2d");
-    const rad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    rad.addColorStop(0.00, `rgba(${coreRgb},1.00)`);
-    rad.addColorStop(0.18, `rgba(${coreRgb},0.88)`);
-    rad.addColorStop(0.42, `rgba(${midRgb},0.34)`);
-    rad.addColorStop(0.74, `rgba(${outerRgb},0.07)`);
-    rad.addColorStop(1.00, `rgba(${outerRgb},0.00)`);
-    g.fillStyle = rad;
-    g.fillRect(0, 0, 32, 32);
-    return c;
-  }
-
-  const SPR = [
-    makeGlowSprite("225,244,255", "72,162,255", "20,76,198"),
-    makeGlowSprite("255,255,255", "196,230,255", "74,148,248"),
-    makeGlowSprite("255,246,226", "255,186,112", "196,98,38")
-  ];
-
-  function buildDomePoints() {
-    const baseCount = W < 820 ? 950 : (GPU.soft ? 1650 : 2800);
-    const rimCount = W < 820 ? 320 : (GPU.soft ? 650 : 1200);
-    const total = baseCount + rimCount;
-    domePts = [];
-    const golden = 2.399963229728653;
-    for (let i = 0; i < total; i++) {
-      const isRim = i >= baseCount;
-      const f = isRim ? ((i - baseCount + 0.5) / rimCount) : ((i + 0.5) / baseCount);
-      // Base hemisphere + dense sparkling sapphire-diamond upper crest rim (GPT-6.3 Astra look)
-      const phi = isRim
-        ? Math.acos(1 - Math.pow(f, 0.92) * 0.42)
-        : Math.acos(1 - Math.pow(f, 0.78) * 0.96);
-      const theta = i * golden + ((i * 197) % 100) * 0.005;
-      const rJitter = isRim ? (0.94 + ((i * 389) % 120) / 1000) : (0.84 + ((i * 521) % 300) / 1000);
-      const sinP = Math.sin(phi) * rJitter;
-      const cosP = Math.cos(phi) * rJitter;
-      const h1 = (i * 937 + 17) % 100;
-      const colIdx = isRim ? (h1 < 58 ? 0 : (h1 < 90 ? 1 : 2)) : (h1 < 56 ? 0 : (h1 < 85 ? 1 : 2));
-      const hero = !isRim && (i % 41 === 0);
-      const mid = !hero && (i % 8 === 0);
-      domePts.push({
-        sx: sinP * Math.cos(theta),
-        sy: cosP,
-        sz: sinP * Math.sin(theta),
-        col: colIdx,
-        size: hero ? (8.2 + ((i * 29) % 23) * 0.24) : (isRim ? (2.4 + ((i * 53) % 19) * 0.14) : (mid ? (4.4 + ((i * 37) % 17) * 0.16) : (2.3 + ((i * 43) % 19) * 0.12))),
-        baseA: hero ? 0.96 : (isRim ? (0.52 + ((i * 67) % 44) * 0.011) : (mid ? 0.76 : (0.44 + ((i * 71) % 45) * 0.011))),
-        twSpd: 0.75 + ((i * 31) % 29) * 0.085,
-        phase: (i * 1.61803) % 6.283,
-        hero
-      });
-    }
-    const bgCount = W < 820 ? 55 : 115;
-    bgStars = [];
-    for (let i = 0; i < bgCount; i++) {
-      const h = (i * 419 + 11) % 100;
-      bgStars.push({
-        x: ((i * 7919 + 313) % 10007) / 10007 * W,
-        y: ((i * 6271 + 911) % 9973) / 9973 * H * 0.74,
-        col: h < 42 ? 1 : (h < 72 ? 0 : 2),
-        size: h % 13 === 0 ? 7.8 : (h % 4 === 0 ? 4.4 : 2.5),
-        baseA: h % 13 === 0 ? 0.90 : (0.38 + (h % 35) * 0.013),
-        twSpd: 0.55 + ((i * 23) % 19) * 0.07,
-        phase: (i * 2.17) % 6.283,
-        depth: h % 13 === 0 ? 11 : 5
+  function makeStars(count, maxY) {
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      const sx = ((i * 7919 + 313) % 10007) / 10007 * W;
+      const sy = ((i * 6271 + 911) % 9973) / 9973 * maxY;
+      const tier = i % 23 === 0 ? 2 : (i % 6 === 0 ? 1 : 0);
+      stars.push({
+        x: sx, y: sy,
+        r: tier === 2 ? 1.15 : (tier === 1 ? 0.80 : 0.50),
+        baseA: tier === 2 ? 0.52 : (tier === 1 ? 0.30 : 0.16),
+        twSpd: 0.65 + ((i * 37) % 23) * 0.07,
+        phase: (i * 1.618) % 6.283,
+        depth: tier === 2 ? 10 : (tier === 1 ? 5 : 2)
       });
     }
   }
@@ -1637,12 +1649,7 @@ const Sky = (() => {
         wordDots.push({ ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, rad: step * 0.285, baseA: 0.78 + (a / 255) * 0.22, phase: c * 0.19 + r * 0.31 });
       }
     }
-    buildDomePoints();
-  }
-
-  function buildStarSky() {
-    wordDots = [];
-    buildDomePoints();
+    makeStars(W < 820 ? 60 : 120, yTop - 12);
   }
 
   function resize() {
@@ -1652,124 +1659,21 @@ const Sky = (() => {
     cvs.style.width = W + "px"; cvs.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (activeMode === "cover") buildCover();
-    else if (activeMode === "stars") buildStarSky();
     if (activeMode) drawFrame(performance.now(), true);
-  }
-
-  function drawApexFlare(ax, ay, pulse, strength) {
-    const rOuter = Math.min(W, H) * 0.16 * (0.94 + pulse * 0.08);
-    const halo = ctx.createRadialGradient(ax, ay, 0, ax, ay, rOuter);
-    halo.addColorStop(0.00, `rgba(255,255,255,${(0.95 * strength).toFixed(3)})`);
-    halo.addColorStop(0.10, `rgba(182,226,255,${(0.70 * strength).toFixed(3)})`);
-    halo.addColorStop(0.32, `rgba(62,146,255,${(0.24 * strength).toFixed(3)})`);
-    halo.addColorStop(1.00, "rgba(18,64,172,0)");
-    ctx.fillStyle = halo;
-    ctx.beginPath(); ctx.arc(ax, ay, rOuter, 0, Math.PI * 2); ctx.fill();
-
-    const hLen = Math.min(W * 0.16, 175) * (0.92 + pulse * 0.12);
-    const vLen = Math.min(H * 0.19, 145) * (0.92 + pulse * 0.12);
-    const gH = ctx.createLinearGradient(ax - hLen, ay, ax + hLen, ay);
-    gH.addColorStop(0, "rgba(130,200,255,0)");
-    gH.addColorStop(0.40, `rgba(170,222,255,${(0.45 * strength).toFixed(3)})`);
-    gH.addColorStop(0.50, `rgba(255,255,255,${(0.95 * strength).toFixed(3)})`);
-    gH.addColorStop(0.60, `rgba(170,222,255,${(0.45 * strength).toFixed(3)})`);
-    gH.addColorStop(1, "rgba(130,200,255,0)");
-    ctx.fillStyle = gH;
-    ctx.fillRect(ax - hLen, ay - 1.35, hLen * 2, 2.7);
-
-    const gV = ctx.createLinearGradient(ax, ay - vLen, ax, ay + vLen);
-    gV.addColorStop(0, "rgba(130,200,255,0)");
-    gV.addColorStop(0.40, `rgba(170,222,255,${(0.38 * strength).toFixed(3)})`);
-    gV.addColorStop(0.50, `rgba(255,255,255,${(0.90 * strength).toFixed(3)})`);
-    gV.addColorStop(0.60, `rgba(170,222,255,${(0.38 * strength).toFixed(3)})`);
-    gV.addColorStop(1, "rgba(130,200,255,0)");
-    ctx.fillStyle = gV;
-    ctx.fillRect(ax - 1.25, ay - vLen, 2.5, vLen * 2);
   }
 
   function drawFrame(now, staticOnly = false) {
     ctx.clearRect(0, 0, W, H);
     const t = now * 0.001;
-    const isCover = activeMode === "cover";
     const pxOff = REDUCED ? 0 : mouse.nx, pyOff = REDUCED ? 0 : mouse.ny;
-
-    const domeCx = W * (isCover ? 0.47 : 0.50) - pxOff * (isCover ? 16 : 12);
-    const domeRx = Math.max(W * (isCover ? 0.64 : 0.66), H * 0.82);
-    const domeRy = isCover ? H * 0.62 : H * 0.44;
-    const domeCy = isCover ? (H * 1.14 - pyOff * 10) : (H * 1.28 - pyOff * 6);
-    const tiltX = 0.25 + pyOff * 0.06;
-    const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
-    const crestPersp = 1.44 / (1.56 - sinX * 0.48);
-    const apexY = domeCy - cosX * crestPersp * domeRy;
-
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-
-    // Rich sapphire atmospheric horizon glow hugging the dome crest
-    const atm = ctx.createRadialGradient(domeCx, apexY + domeRy * 0.18, 16, domeCx, domeCy - domeRy * 0.18, domeRx * 0.88);
-    const atmMul = isCover ? 1.0 : 0.58;
-    atm.addColorStop(0.00, `rgba(62,150,255,${(0.24 * atmMul).toFixed(3)})`);
-    atm.addColorStop(0.36, `rgba(28,86,198,${(0.14 * atmMul).toFixed(3)})`);
-    atm.addColorStop(0.72, `rgba(12,40,110,${(0.05 * atmMul).toFixed(3)})`);
-    atm.addColorStop(1.00, "rgba(0,0,0,0)");
-    ctx.fillStyle = atm;
-    ctx.fillRect(0, 0, W, H);
-
-    // Outer deep-space bokeh stars
-    for (let i = 0; i < bgStars.length; i++) {
-      const s = bgStars[i];
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
       const tw = REDUCED ? 0 : Math.sin(t * s.twSpd + s.phase);
+      const alpha = Math.max(0.06, Math.min(0.70, s.baseA + tw * 0.14));
       const sx = s.x - pxOff * s.depth, sy = s.y - pyOff * s.depth;
-      let a = Math.max(0.10, Math.min(0.95, s.baseA + tw * 0.22));
-      if (isCover && sx < W * 0.46 && sy < H * 0.44) a *= 0.40;
-      ctx.globalAlpha = a * (isCover ? 0.92 : 0.72);
-      const sz = s.size * (0.94 + tw * 0.08);
-      ctx.drawImage(SPR[s.col], sx - sz, sy - sz, sz * 2, sz * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
     }
-
-    // Lush 3D rotating GPT-6.3 Astra star-dome (sapphire + ice-white + warm-amber bokeh)
-    const rotY = (REDUCED ? 0.2 : t * 0.052) + pxOff * 0.16;
-    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-    const domeMul = isCover ? 1.0 : 0.64;
-
-    for (let i = 0; i < domePts.length; i++) {
-      const p = domePts[i];
-      const x1 = p.sx * cosY - p.sz * sinY;
-      const z1 = p.sx * sinY + p.sz * cosY;
-      const y2 = p.sy * cosX - z1 * sinX;
-      const z2 = p.sy * sinX + z1 * cosX;
-      if (y2 < -0.05) continue;
-
-      const persp = 1.44 / (1.56 - z2 * 0.48);
-      const px = domeCx + x1 * domeRx * persp;
-      const py = domeCy - y2 * domeRy * persp;
-      if (px < -24 || px > W + 24 || py < -24 || py > H + 24) continue;
-
-      // Upper-crest limb brightening matches OpenAI GPT-6.3 Astra silhouette
-      const crest = Math.max(0, Math.min(1, (y2 - 0.08) / 0.92));
-      const depthFade = Math.max(0.24, Math.min(1, (z2 + 0.92) / 1.78));
-      const tw = REDUCED ? 0 : Math.sin(t * p.twSpd + p.phase);
-      let alpha = p.baseA * (0.28 + crest * 0.88) * depthFade * (0.84 + tw * 0.22) * domeMul;
-
-      if (isCover) {
-        if (px < W * 0.46 && py < H * 0.43) alpha *= 0.25;
-        if (py > H * 0.72) alpha *= Math.max(0.46, 1 - ((py - H * 0.72) / (H * 0.28)) * 0.54);
-      } else if (py < H * 0.80) {
-        alpha *= 0.28;
-      }
-
-      if (alpha < 0.04) continue;
-      const sz = p.size * persp * (p.hero ? (1.0 + tw * 0.14) : 1.0);
-      ctx.globalAlpha = Math.min(1, alpha);
-      ctx.drawImage(SPR[p.col], px - sz, py - sz, sz * 2, sz * 2);
-    }
-
-    // 4-point celestial starburst crowning the exact top crest of the star-dome
-    ctx.globalAlpha = 1;
-    const pulse = REDUCED ? 0 : Math.sin(t * 1.45);
-    drawApexFlare(domeCx, apexY + (isCover ? 2 : 6), pulse, isCover ? 1.0 : 0.36);
-    ctx.restore();
-
     if (wordDots.length) {
       const radius = 118, r2 = radius * radius;
       for (let i = 0; i < wordDots.length; i++) {
@@ -1788,7 +1692,7 @@ const Sky = (() => {
           d.x += d.vx; d.y += d.vy;
         }
         const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
-        const alpha = Math.max(0.32, Math.min(1, d.baseA + 0.08 + Math.sin(t * 1.5 + d.phase) * 0.04 + Math.min(0.20, disp * 0.012)));
+        const alpha = Math.max(0.28, Math.min(1, d.baseA + Math.sin(t * 1.5 + d.phase) * 0.05 + Math.min(0.22, disp * 0.012)));
         ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
         ctx.beginPath(); ctx.arc(d.x, d.y, d.rad + Math.min(1.0, disp * 0.018), 0, Math.PI * 2); ctx.fill();
       }
@@ -1850,7 +1754,7 @@ const Scopes = (() => {
   function drawNma(t) {
     const p = prepCanvas($("#scope-nma")); if (!p) return;
     const { ctx, w, h } = p;
-    const L = 34, R = w - 12, T = 14, B = h - 22, pw = R - L, ph = B - T;
+    const L = 34, R = w - 12, T = 20, B = h - 22, pw = R - L, ph = B - T;
     ctx.fillStyle = "#05070A"; ctx.fillRect(0, 0, w, h);
 
     ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
@@ -1867,12 +1771,12 @@ const Scopes = (() => {
     ctx.fillRect(ax1, T, ax2 - ax1, ph);
     ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1;
     ctx.strokeRect(ax1, T, ax2 - ax1, ph); ctx.restore();
-    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "center"; ctx.fillText("α10", (ax1 + ax2) / 2, T + 9);
+    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "center"; ctx.fillText("α10", (ax1 + ax2) / 2, T - 9);
 
     const xH = xOf(132);
     ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(xH, T); ctx.lineTo(xH, B); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = "#C4CCD8"; ctx.textAlign = "center"; ctx.fillText("H132", xH, T + 9);
+    ctx.fillStyle = "#C4CCD8"; ctx.textAlign = "center"; ctx.fillText("H132", xH, T - 9);
 
     const N = 138;
     const breath = REDUCED ? 0 : Math.sin(t * 1.35) * 0.10;
@@ -2051,7 +1955,7 @@ function show(i) {
   notesBodyEl.textContent = NOTES[i] || "";
   try { history.replaceState(null, "", `#slide-${i + 1}`); } catch (e) {}
 
-  Sky.setMode(s.id === "s-cover" ? "cover" : (tone === "keynote" ? "stars" : ""));
+  Sky.setMode(s.id === "s-cover" ? "cover" : "");
   Scopes.setSlide(s.id);
   scene(s.dataset.scene || "", s.id);
   MiniRig.activate(s.dataset.mini || "");
