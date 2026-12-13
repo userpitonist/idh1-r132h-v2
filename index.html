@@ -107,9 +107,16 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 #stage.on { opacity: 1; pointer-events: auto; }
 #stage:active { cursor: grabbing; }
+#stage.cover-glow::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 44% 46% at 50% 50%, rgba(162, 206, 255, 0.16) 0%, rgba(92, 152, 240, 0.06) 44%, rgba(0, 0, 0, 0) 76%);
+}
 #viewer {
-  position: absolute; left: 0; top: 0; width: 100vw; height: 100vh;
-  transform-origin: 0 0; opacity: 1; transition: opacity .15s ease;
+  position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 1;
+  transform-origin: 0 0; opacity: 1; transition: opacity .15s ease, filter .24s ease;
+}
+#stage.cover-glow #viewer {
+  filter: drop-shadow(0 0 26px rgba(140, 194, 255, 0.24)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.10));
 }
 #stage .status {
   position: absolute; inset: 0; display: grid; place-items: center;
@@ -347,18 +354,27 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   font: 400 max(19px, calc(var(--u) * 1.62))/1.4 var(--sans); color: #FFFFFF;
 }
 .keynote-sum-item b { font: 600 13px/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+.ack-title {
+  font: 500 clamp(38px, calc(var(--u) * 4.5), 66px)/1.05 var(--sans);
+  letter-spacing: -0.04em; color: #FFFFFF;
+}
+.ack-block {
+  display: grid; gap: 8px; justify-items: center;
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 2.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
 .ack-name {
-  font: 600 clamp(30px, calc(var(--u) * 3.4), 52px)/1.1 var(--sans);
-  letter-spacing: -0.034em; color: #FFFFFF;
+  font: 600 clamp(24px, calc(var(--u) * 2.45), 38px)/1.12 var(--sans);
+  letter-spacing: -0.028em; color: #FFFFFF;
 }
 .ack-role {
-  font: 400 max(18px, calc(var(--u) * 1.48))/1.4 var(--sans); color: #D4DCE8;
+  font: 400 max(17px, calc(var(--u) * 1.38))/1.4 var(--sans); color: #D4DCE8;
 }
 .keynote-end {
-  font: 500 clamp(26px, calc(var(--u) * 2.6), 40px)/1 var(--sans);
-  letter-spacing: -0.03em; color: #FFFFFF;
-  margin-top: calc(var(--u) * 1.2); padding-top: calc(var(--u) * 1.2);
-  border-top: 1px solid rgba(255, 255, 255, 0.22); min-width: 220px;
+  font: 500 clamp(24px, calc(var(--u) * 2.35), 34px)/1 var(--sans);
+  letter-spacing: -0.028em; color: #DCE4F0;
+  margin-top: calc(var(--u) * .4);
 }
 
 /* ── SWISS SPEC-SHEET TABLES (Slides 07 & B1 — Zero Cyan, 0px Sharp!) ── */
@@ -731,7 +747,6 @@ body.tone-keynote #bg-keynote { opacity: 1; }
     <div class="scope-card st d3">
       <div class="scope-head">
         <span class="scope-title">Downstream Cancer Mechanism</span>
-        <span class="scope-tag real">Published biology</span>
       </div>
       <div class="scope-box">
         <svg viewBox="0 0 860 118" role="img" aria-label="D-2-HG accumulation inhibits alpha-KG-dependent dioxygenases causing hypermethylation and differentiation block">
@@ -960,7 +975,6 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="scope-card" style="align-content:space-between">
         <div class="scope-head">
           <span class="scope-title">Pocket Coupling (CavityPlus + PASSer)</span>
-          <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
           <svg viewBox="0 0 420 162" role="img" aria-label="Animated pocket to active site elastic-network and ML coupling schematic">
@@ -1013,7 +1027,6 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="scope-card" style="align-content:space-between">
         <div class="scope-head">
           <span class="scope-title">Two NMA Representations</span>
-          <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
           <svg viewBox="0 0 420 162" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha elastic network NMA">
@@ -1081,7 +1094,6 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="scope-card" style="align-content:space-between">
         <div class="scope-head">
           <span class="scope-title">Allosteric Path Model (webPSN v2.0)</span>
-          <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
           <svg viewBox="0 0 420 162" role="img" aria-label="Animated residue network shortest path schematic">
@@ -1216,7 +1228,6 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <div class="scope-card">
           <div class="scope-head">
             <span class="scope-title">Published α10 Coverage (Res 262–300)</span>
-            <span class="scope-tag real">Real RCSB PDB</span>
           </div>
           <div class="scope-box">
             <svg viewBox="0 0 420 140" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
@@ -1281,7 +1292,6 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <div class="scope-card">
           <div class="scope-head">
             <span class="scope-title">Variability Reference Rule</span>
-            <span class="scope-tag sim">Decision rule · schematic</span>
           </div>
           <div class="scope-box">
             <canvas id="scope-ctrl" width="440" height="94" role="img" aria-label="Qualitative variability reference decision-rule schematic with no arbitrary units"></canvas>
@@ -1299,7 +1309,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
 <!-- 15 SUMMARY (Apple Keynote Midnight-Slate Horizon Glow · Concise 3-Line Recap) -->
 <section class="slide" id="s-summary" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Summary"
-  data-src="40 peer-reviewed references · Backup slides B1–B3 ready for Q&A">
+  data-src="40 peer-reviewed references">
   <div class="keynote-center">
     <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.0)">
       <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.1),58px)">Summary</h2>
@@ -1312,15 +1322,18 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 16 ACKNOWLEDGEMENTS (Apple Keynote Midnight-Slate Horizon Glow · Supervisor & Questions) -->
-<section class="slide" id="s-ack" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Acknowledgements"
-  data-src="Backup slides for Q&A: B1 (6 PDBs) · B2 (40 references) · B3 (S280F & Lipinski)">
+<!-- 16 THANK YOU & ACKNOWLEDGEMENTS (Apple Keynote Midnight-Slate Horizon Glow) -->
+<section class="slide" id="s-ack" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Thank You & Acknowledgements"
+  data-src="">
   <div class="keynote-center">
-    <div class="keynote-inner" style="gap:calc(var(--u)*1.3)">
-      <div class="q-gap st d1">Acknowledgements</div>
-      <h2 class="ack-name st d2">Aaron Maguire</h2>
-      <p class="ack-role st d2">Project Supervisor · BSc (Hons) Bioanalytical Science<br>Atlantic Technological University</p>
-      <div class="keynote-end st d3">Questions</div>
+    <div class="keynote-inner" style="gap:calc(var(--u)*1.75)">
+      <h2 class="ack-title st d1">Thank You</h2>
+      <div class="ack-block st d2">
+        <span class="q-gap">Acknowledgements</span>
+        <div class="ack-name">Aaron Maguire</div>
+        <p class="ack-role">Project Supervisor · BSc (Hons) Bioanalytical Science · Atlantic Technological University</p>
+      </div>
+      <div class="keynote-end st d3">Questions?</div>
     </div>
   </div>
 </section>
@@ -1421,7 +1434,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <script>
 (() => {
 "use strict";
-const NOTES = ["Good morning. Today I am presenting my preliminary literature review and computational project plan comparing how three approved allosteric inhibitors interact with mutant IDH1 R132H. Everything here is based on published literature, Protein Data Bank records and official software documentation — no computational runs have been carried out yet.", "To set the biological context: wild-type Isocitrate Dehydrogenase 1, or IDH1, normally converts isocitrate to alpha-ketoglutarate (alpha-KG) while producing NADPH. In gliomas and acute myeloid leukaemia, the R132H point mutation impairs that normal reaction and instead uses NADPH to reduce alpha-KG into the oncometabolite D-2-hydroxyglutarate, or D-2-HG (Dang et al., 2009).\nD-2-HG accumulates to high concentrations and competitively inhibits alpha-KG-dependent dioxygenases — including TET2 DNA demethylases and histone demethylases (Xu et al., 2011). That causes DNA and histone hypermethylation and blocks normal cell differentiation (Lu et al., 2012; Turcan et al., 2012). Inhibiting mutant IDH1 lowers D-2-HG and promotes differentiation (Rohle et al., 2013).", "Structurally, IDH1 works as a homodimer — Chain A in light grey and Chain B in darker grey — with two catalytic active sites near His132 shown in pink.\nRather than binding at His132, all three approved inhibitors sit inside an allosteric pocket right between the two golden alpha-10 helices (residues 271 to 286) at the dimer interface, spatially separated from the active sites (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Here are the three approved drugs with their 2D chemical structures and crystal binding poses inside the alpha-10 pocket: ivosidenib and olutasidenib are used in acute myeloid leukaemia, and vorasidenib in low-grade glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023a,b).\nEven though they share the same pocket, they differ clearly in size, copy number and reported contacts: ivosidenib at 583.0 daltons binds one copy and hydrogen-bonds Ser280; vorasidenib at 414.7 daltons binds one copy and bridges Gln277 across both chains; and olutasidenib at 354.8 daltons is small enough that two copies bind symmetrically per dimer with no direct Ser280 hydrogen bond.", "To compare these drugs directly, I selected six experimental Biological Assembly 1 homodimers from the RCSB Protein Data Bank — no AlphaFold predictions and no docking.\nThe four core X-ray dimers are inhibitor-free, NADP+-bound 3MAR at 3.41 angstroms, plus one ~2.1-angstrom complex for each drug: 6VEI, 8T7O and 6U4J. Alongside them are two essential reference controls: 6ADG, a second independently determined vorasidenib crystal (Ma and Yun, 2018) to gauge structural variability, and 9YHA, a 2.69-angstrom inhibitor-free cryo-EM structure (Hu et al., 2026). Note that 6VEI and 6ADG contain NADPH while the rest contain NADP+, and alpha-10 is partially unresolved in 3MAR, 9YHA and Chain B of 8T7O.", "Because these published structures were solved by different groups using different methods, it is difficult to compare the three drugs directly across studies.\nMy research question asks: do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H compared with inhibitor-free structures?\nMy hypothesis is that differences in drug size, binding stoichiometry and contacts at Gln277 and Ser280 are expected to be associated with distinct alpha-10 conformations, predicted flexibility and potential alpha-10-to-His132 pathways — interpreted alongside 6ADG and 9YHA controls, with resistance mutations such as S280F excluded.", "Because this is a computational project, evaluating software from the literature and official documentation is central to the plan. This table summarises the five analysis layers — structure and alignment, contacts, pocket scoring, collective motions and residue networks — alongside the alternatives I reviewed and why each free tool is proposed, with explicit-solvent MD kept optional.", "For Step A1, I chose UCSF ChimeraX (Meng et al., 2023) over PyMOL and VMD because it is free for academic use, handles both X-ray crystals and the cryo-EM reference 9YHA natively, and records automatic command logs to support reproducibility. Because ChimeraX lacks a built-in distance difference map tool, I will pair it with a short Python script to compute superposition-free C-alpha distance matrices on matched resolved residues.\nFor ligand contacts, I chose PLIP (Adasme et al., 2021) over LigPlot+ (Laskowski and Swindells, 2011) because PLIP evaluates 3D PDB files directly under fixed geometric cutoffs and checks potential directional halogen-bond geometries (noting chlorine in all three drugs is a much more typical halogen-bond donor than fluorine).", "For Step A2 pocket analysis, Fpocket (2009) scores static geometry alone without testing active-site coupling. I propose combining CavityPlus (Xu et al., 2018) — using CorrSite to test motion correlation against a defined region around His132 — with PASSer (Tian et al., 2023) for an independent machine-learning score. Crystals already confirm the pocket, so agreement does not prove an allosteric site; instead, both servers will test whether predicted volumes and coupling scores shift between inhibitor-free and bound dimers.", "Static structures cannot show global dimer breathing directly, so Step B uses Normal Mode Analysis to predict low-frequency harmonic flexibility rapidly without explicit solvent (Bahar et al., 2010). Older Cartesian C-alpha servers like ElNemo and ANM 2.0 can distort bond geometry and drop ligands.\nAs shown on the right, I propose comparing two distinct models: iMODS (Lopez-Blanco et al., 2014) in heavy-atom internal phi/psi dihedral angles — checking upfront whether our drugs and NADP(H) are retained — alongside DynaMut2 (Rodrigues et al., 2021), which runs standalone C-alpha elastic-network NMA via Bio3D, typically without ligands. Differences between them reflect model assumptions rather than proving direct causation.", "For Step C, RING 3.0 (Clementel et al., 2022) focuses on local contact chemistry, whereas webPSN v2.0 (Felline, Seeber and Fanelli, 2020) combines weighted residue contact graphs with correlated motions to trace potential long-range pathways across the dimer. It includes normalisation factors for over 30,000 non-protein PDB groups, though I will check upfront that our inhibitors and cofactors normalise properly, and treat any alpha-10-to-His132 routes strictly as potential pathways.", "NMA runs in minutes without solvent, whereas explicit-solvent molecular dynamics in open-source GPU engines like OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015) would capture water bridges and bond lifetimes — but adds four practical bottlenecks:\nFirst, halogenated drugs and NADP(H) require GAFF or OpenFF 2.0 parameter validation. Second, unresolved alpha-10 loops in 3MAR, 9YHA and 8T7O Chain B need loop modelling and protonation checks. Third, a solvated ~93-kilodalton dimer can reach tens of thousands to over 100,000 atoms, requiring GPU compute. Fourth, single runs are autocorrelated, so uncertainty demands multiple independent replicates (Hollingsworth and Dror, 2018; Grossfield et al., 2018). MD therefore remains optional.", "This roadmap summarises execution order. First comes Data Preparation: downloading all six Biological Assembly 1 PDBs, checking chain IDs, alternate conformations and documenting unresolved alpha-10 gaps separately.\nThen Core Steps A, B and C run across all six structures using ChimeraX, Python and free web servers — with a comparable protein-only fallback in Step B if ligand-inclusive NMA cannot be generated consistently. Optional Step D only runs if Steps A to C finish early and ligand parameters validate.", "Four controls keep the interpretation rigorous. On the top right is real published RCSB PDB coverage across residues 262 to 300: those red bars show exact unresolved alpha-10 gaps in 3MAR, 9YHA and 8T7O Chain B, which is why alignments only compare matched resolved residues.\nBelow that is the variability rule: 6VEI versus 6ADG gives a practical baseline — not a statistical threshold — so shifts comparable to that baseline are reported as inconclusive, while larger shifts are inspected alongside resolution, cofactor and crystal-packing confounders. Finally, equilibrium binding affinity KD is never equated to enzymatic IC50 (Liu et al., 2023).", "To summarise: six published IDH1 R132H structures span three approved inhibitors and two controls; free tools were selected from published literature with explicit-solvent MD limits assessed upfront; and Data Preparation plus Core Steps A to C provide a realistic workflow to test in the next phase, with Step D kept optional.", "Finally, I would like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout the literature review and project planning phase. Thank you for listening — I am happy to take any questions.", "Backup B1 lists all six RCSB PDB Biological Assembly 1 homodimers proposed for this study: inhibitor-free NADP+-bound 3MAR, the three ~2.1-angstrom inhibitor complexes (6VEI, 8T7O, 6U4J), the independent vorasidenib variability reference 6ADG (Ma and Yun, 2018), and the inhibitor-free cryo-EM reference 9YHA (Hu et al., 2026).", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan across software and MD (21), structure and drugs (10), and biology and clinical studies (9).", "Backup B3 provides supporting literature context for Q&A: S280F cellular resistance data (Reinbold et al., 2022; noting published crystals 7PJM and 7PJN carry R132C rather than R132H), plus Lipinski's Rule of 5 (2001) alongside RCSB PDB molecular weights — noting MW alone does not determine blood-brain barrier entry and in perioperative glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) reduced tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
+const NOTES = ["Good morning. Today I am presenting my preliminary literature review and computational project plan comparing how three approved allosteric inhibitors interact with mutant IDH1 R132H. Everything here is based on published literature, Protein Data Bank records and official software documentation — no computational runs have been carried out yet.", "To set the biological context: wild-type Isocitrate Dehydrogenase 1, or IDH1, normally converts isocitrate to alpha-ketoglutarate (alpha-KG) while producing NADPH. In gliomas and acute myeloid leukaemia, the R132H point mutation impairs that normal reaction and instead uses NADPH to reduce alpha-KG into the oncometabolite D-2-hydroxyglutarate, or D-2-HG (Dang et al., 2009).\nD-2-HG accumulates to high concentrations and competitively inhibits alpha-KG-dependent dioxygenases — including TET2 DNA demethylases and histone demethylases (Xu et al., 2011). That causes DNA and histone hypermethylation and blocks normal cell differentiation (Lu et al., 2012; Turcan et al., 2012). Inhibiting mutant IDH1 lowers D-2-HG and promotes differentiation (Rohle et al., 2013).", "Structurally, IDH1 works as a homodimer — Chain A in light grey and Chain B in darker grey — with two catalytic active sites near His132 shown in pink.\nRather than binding at His132, all three approved inhibitors sit inside an allosteric pocket right between the two golden alpha-10 helices (residues 271 to 286) at the dimer interface, spatially separated from the active sites (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Here are the three approved drugs with their 2D chemical structures and crystal binding poses inside the alpha-10 pocket: ivosidenib and olutasidenib are used in acute myeloid leukaemia, and vorasidenib in low-grade glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023a,b).\nEven though they share the same pocket, they differ clearly in size, copy number and reported contacts: ivosidenib at 583.0 daltons binds one copy and hydrogen-bonds Ser280; vorasidenib at 414.7 daltons binds one copy and bridges Gln277 across both chains; and olutasidenib at 354.8 daltons is small enough that two copies bind symmetrically per dimer with no direct Ser280 hydrogen bond.", "To compare these drugs directly, I selected six experimental Biological Assembly 1 homodimers from the RCSB Protein Data Bank — no AlphaFold predictions and no docking.\nFive structures come from X-ray crystallography — where proteins are packed into a repeating crystal lattice — giving inhibitor-free, NADP+-bound 3MAR at 3.41 angstroms (Yang et al., 2010), plus one ~2.1-angstrom complex per drug: 6VEI for vorasidenib (Konteatis et al., 2020), 8T7O for ivosidenib (McCoy et al., 2024), and 6U4J for olutasidenib (Caravella et al., 2020).\nAlongside them are two controls: 6ADG, a second independent vorasidenib crystal (Ma and Yun, 2018) to gauge crystal-to-crystal variability, and 9YHA, a 2.69-angstrom inhibitor-free cryo-EM structure (Hu et al., 2026) — flash-frozen in thin ice without crystal packing contacts, letting me check consistency across experimental methods. Note that 6VEI and 6ADG carry NADPH while the rest carry NADP+, and alpha-10 is partly unresolved in 3MAR, 9YHA and Chain B of 8T7O.", "Because these published structures were solved by different groups using different methods, it is difficult to compare the three drugs directly across studies.\nMy research question asks: do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H compared with inhibitor-free structures?\nMy hypothesis is that differences in drug size, binding stoichiometry and contacts at Gln277 and Ser280 are expected to be associated with distinct alpha-10 conformations, predicted flexibility and potential alpha-10-to-His132 pathways — interpreted alongside 6ADG and 9YHA controls, with resistance mutations such as S280F excluded.", "Because this is a computational project, evaluating software from the literature and official documentation is central to the plan. This table summarises the five analysis layers — structure and alignment, contacts, pocket scoring, collective motions and residue networks — alongside the alternatives I reviewed and why each free tool is proposed, with explicit-solvent MD kept optional.", "For Step A1, I chose UCSF ChimeraX (Meng et al., 2023) over PyMOL and VMD because it is free for academic use, handles both X-ray crystals and the cryo-EM reference 9YHA natively, and records automatic command logs to support reproducibility. Because ChimeraX lacks a built-in distance difference map tool, I will pair it with a short Python script to compute superposition-free C-alpha distance matrices on matched resolved residues.\nFor ligand contacts, I chose PLIP (Adasme et al., 2021) over LigPlot+ (Laskowski and Swindells, 2011) because PLIP evaluates 3D PDB files directly under fixed geometric cutoffs and checks potential directional halogen-bond geometries (noting chlorine in all three drugs is a much more typical halogen-bond donor than fluorine).", "For Step A2 pocket analysis, Fpocket (2009) scores static geometry alone without testing active-site coupling. I propose combining CavityPlus (Xu et al., 2018) — using CorrSite to test motion correlation against a defined region around His132 — with PASSer (Tian et al., 2023) for an independent machine-learning score. Crystals already confirm the pocket, so agreement does not prove an allosteric site; instead, both servers will test whether predicted volumes and coupling scores shift between inhibitor-free and bound dimers.", "Static structures cannot show global dimer breathing directly, so Step B uses Normal Mode Analysis to predict low-frequency harmonic flexibility rapidly without explicit solvent (Bahar et al., 2010). Older Cartesian C-alpha servers like ElNemo and ANM 2.0 can distort bond geometry and drop ligands.\nAs shown on the right, I propose comparing two distinct models: iMODS (Lopez-Blanco et al., 2014) in heavy-atom internal phi/psi dihedral angles — checking upfront whether our drugs and NADP(H) are retained — alongside DynaMut2 (Rodrigues et al., 2021), which runs standalone C-alpha elastic-network NMA via Bio3D, typically without ligands. Differences between them reflect model assumptions rather than proving direct causation.", "For Step C, RING 3.0 (Clementel et al., 2022) focuses on local contact chemistry, whereas webPSN v2.0 (Felline, Seeber and Fanelli, 2020) combines weighted residue contact graphs with correlated motions to trace potential long-range pathways across the dimer. It includes normalisation factors for over 30,000 non-protein PDB groups, though I will check upfront that our inhibitors and cofactors normalise properly, and treat any alpha-10-to-His132 routes strictly as potential pathways.", "NMA runs in minutes without solvent, whereas explicit-solvent molecular dynamics in open-source GPU engines like OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015) would capture water bridges and bond lifetimes — but adds four practical bottlenecks:\nFirst, halogenated drugs and NADP(H) require GAFF or OpenFF 2.0 parameter validation. Second, unresolved alpha-10 loops in 3MAR, 9YHA and 8T7O Chain B need loop modelling and protonation checks. Third, a solvated ~93-kilodalton dimer can reach tens of thousands to over 100,000 atoms, requiring GPU compute. Fourth, single runs are autocorrelated, so uncertainty demands multiple independent replicates (Hollingsworth and Dror, 2018; Grossfield et al., 2018). MD therefore remains optional.", "This roadmap summarises execution order. First comes Data Preparation: downloading all six Biological Assembly 1 PDBs, checking chain IDs, alternate conformations and documenting unresolved alpha-10 gaps separately.\nThen Core Steps A, B and C run across all six structures using ChimeraX, Python and free web servers — with a comparable protein-only fallback in Step B if ligand-inclusive NMA cannot be generated consistently. Optional Step D only runs if Steps A to C finish early and ligand parameters validate.", "Four controls keep the interpretation rigorous. On the top right is real published RCSB PDB coverage across residues 262 to 300: those red bars show exact unresolved alpha-10 gaps in 3MAR, 9YHA and 8T7O Chain B, which is why alignments only compare matched resolved residues.\nBelow that is the variability rule: 6VEI versus 6ADG gives a practical baseline — not a statistical threshold — so shifts comparable to that baseline are reported as inconclusive, while larger shifts are inspected alongside resolution, cofactor and crystal-packing confounders. Finally, equilibrium binding affinity KD is never equated to enzymatic IC50 (Liu et al., 2023).", "To summarise: six published IDH1 R132H structures span three approved inhibitors and two controls; free tools were selected from published literature with explicit-solvent MD limits assessed upfront; and Data Preparation plus Core Steps A to C provide a realistic workflow to test in the next phase, with Step D kept optional.", "Thank you for your attention. I would also like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout this literature review and project plan. I am happy to take any questions.", "Backup B1 lists all six RCSB PDB Biological Assembly 1 homodimers proposed for this study: inhibitor-free NADP+-bound 3MAR, the three ~2.1-angstrom inhibitor complexes (6VEI, 8T7O, 6U4J), the independent vorasidenib variability reference 6ADG (Ma and Yun, 2018), and the inhibitor-free cryo-EM reference 9YHA (Hu et al., 2026).", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan across software and MD (21), structure and drugs (10), and biology and clinical studies (9).", "Backup B3 provides supporting literature context for Q&A: S280F cellular resistance data (Reinbold et al., 2022; noting published crystals 7PJM and 7PJN carry R132C rather than R132H), plus Lipinski's Rule of 5 (2001) alongside RCSB PDB molecular weights — noting MW alone does not determine blood-brain barrier entry and in perioperative glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) reduced tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
 const PDBS = null;
 const DATA_DIR = "";
 
@@ -1926,7 +1939,7 @@ const srcEl = $("#src"), countEl = $("#count"), notesBodyEl = $("#notesBody");
 let cur = -1, stageVisible = false, curRect = null, activeRectKey = "", resizeT = 0;
 
 const RECT = {
-  "s-cover":  [.14, .13, .72, .58],
+  "s-cover":  [.08, .11, .84, .60],
   "s-target": [.40, 0, .60, 1]
 };
 
@@ -2178,8 +2191,9 @@ addEventListener("pointerup", () => { if (!Rig.held) return; Rig.held = false; c
 let sceneToken = 0;
 async function scene(name, sid) {
   const tok = ++sceneToken;
-  if (!name) { Rig.stop(); setStageVisible(false); return; }
+  if (!name) { Rig.stop(); stageEl.classList.remove("cover-glow"); setStageVisible(false); return; }
   Rig.stop();
+  stageEl.classList.toggle("cover-glow", name === "cover");
   const nextRect = computeRect(sid);
   const sameBox = stageVisible && nextRect && nextRect.key === activeRectKey;
   if (stageVisible && !sameBox) { setStageVisible(false); await sleep(REDUCED ? 0 : 140); if (tok !== sceneToken) return; }
@@ -2212,7 +2226,7 @@ async function scene(name, sid) {
     }
   }
 
-  const preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.28 : 1.04, rot: null };
+  const preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.44 : 1.04, rot: null };
   Rig.snapSilent(Rig.computeTarget(preset.cacheKey, m, {}, preset.zoom, null), preset);
   V.render();
   Rig.held = false; Rig.idleKind = "spin";
