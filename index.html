@@ -1493,9 +1493,8 @@ const Sky = (() => {
     const shift = 6000;
     gctx.shadowOffsetX = shift; gctx.shadowOffsetY = 0;
     [
-      ["rgba(116, 178, 255, 0.72)", 54],
-      ["rgba(168, 214, 255, 0.85)", 26],
-      ["rgba(235, 246, 255, 0.90)", 11]
+      ["rgba(130, 188, 255, 0.30)", 26],
+      ["rgba(220, 238, 255, 0.34)", 9]
     ].forEach(([col, blur]) => {
       gctx.shadowColor = col; gctx.shadowBlur = blur;
       gctx.drawImage(off, minX, minY, inkW, inkH, gPad - shift, gPad, drawW, drawH);
@@ -1519,8 +1518,8 @@ const Sky = (() => {
       const px = ox0 + c * step, py = oy0 + r * step;
       wordDots.push({
         ox: px, oy: py, x: px, y: py, vx: 0, vy: 0,
-        rad: step * (isEdge ? 0.32 : 0.265),
-        baseA: isEdge ? 0.96 : 0.70,
+        rad: step * (isEdge ? 0.305 : 0.255),
+        baseA: isEdge ? 0.90 : 0.58,
         u: (px - wordMinX) / wordSpanX,
         isEdge,
         phase: c * 0.17 + r * 0.29
@@ -1542,15 +1541,15 @@ const Sky = (() => {
     ctx.clearRect(0, 0, W, H);
     if (!wordDots.length) return;
     const t = now * 0.001;
-    // Continuous luminous aura behind IDH1 R132H with gentle breathing radiance
+    // Subtle continuous aura behind IDH1 R132H
     if (glowCvs) {
       ctx.save();
-      ctx.globalAlpha = REDUCED ? 0.85 : (0.78 + 0.18 * Math.sin(t * 1.15));
+      ctx.globalAlpha = REDUCED ? 0.48 : (0.44 + 0.14 * Math.sin(t * 1.05));
       ctx.drawImage(glowCvs, glowX, glowY, glowW, glowH);
       ctx.restore();
     }
-    // Radiant light sweep gliding across the glowing letters every ~5.4 seconds
-    const cycle = (t * 0.185) % 1.38 - 0.19;
+    // Calm light sweep gliding across the letters every ~5.8 seconds
+    const cycle = (t * 0.172) % 1.38 - 0.19;
     const radius = 118, r2 = radius * radius;
 
     for (let i = 0; i < wordDots.length; i++) {
@@ -1574,14 +1573,14 @@ const Sky = (() => {
       const wave = REDUCED ? 0 : Math.exp(-(distSweep * distSweep) / (2 * 0.068 * 0.068));
       const shimmer = REDUCED ? 0 : Math.sin(t * 1.6 + d.phase) * 0.04;
       const edgeBoost = d.isEdge ? wave * 0.42 : wave * 0.28;
-      const alpha = Math.max(0.45, Math.min(1, d.baseA + shimmer + edgeBoost + Math.min(0.26, disp * 0.014)));
-      const rad = d.rad + (d.isEdge ? wave * 0.65 : wave * 0.32) + Math.min(1.0, disp * 0.018);
+      const alpha = Math.max(0.36, Math.min(1, d.baseA + shimmer + edgeBoost + Math.min(0.24, disp * 0.014)));
+      const rad = d.rad + (d.isEdge ? wave * 0.50 : wave * 0.25) + Math.min(1.0, disp * 0.018);
 
-      // Continuous subtle perimeter glow + bright ice-white surge as the sweep passes
+      // Whisper-soft perimeter sheen that brightens gently as the sweep passes
       if (d.isEdge) {
-        const haloA = 0.20 + wave * 0.42;
-        const haloR = rad * (2.35 + wave * 1.15);
-        ctx.fillStyle = `rgba(175,216,255,${haloA.toFixed(3)})`;
+        const haloA = 0.055 + wave * 0.24;
+        const haloR = rad * (1.85 + wave * 0.85);
+        ctx.fillStyle = `rgba(185,220,255,${haloA.toFixed(3)})`;
         ctx.beginPath(); ctx.arc(d.x, d.y, haloR, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
