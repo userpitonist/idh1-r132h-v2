@@ -131,6 +131,15 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(5,5,6,0.92) 0%, rgba(5,5,6,0.88) 36%, rgba(5,5,6,0.58) 48%, rgba(5,5,6,0) 62%);
 }
+.slide[data-bg="mercury"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.18) 22%,
+    rgba(0, 0, 0, 0.12) 66%,
+    rgba(0, 0, 0, 0.84) 86%,
+    rgba(0, 0, 0, 0.94) 100%);
+}
 
 .st { opacity: 0; transform: translate3d(0, 7px, 0); transition: opacity .34s var(--ease), transform .38s var(--ease); }
 .slide.on .st { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -181,23 +190,24 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   color: var(--dim); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
 }
 
-/* ── 02 BIOLOGY & CANCER MECHANISM (Clean Split + Animated 3-Step Oncogenic Cascade) ── */
+/* ── 02 BIOLOGY & CANCER MECHANISM (Open Hairline Split + Unboxed Animated Cascade) ── */
 .bio-split {
-  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.6);
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2.8);
 }
 .bio-col {
-  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.45);
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  display: grid; gap: 8px; align-content: start;
+  padding: calc(var(--u) * 1.1) 0 calc(var(--u) * .4);
+  border-top: 2px solid #FFFFFF;
+  display: grid; gap: 10px; align-content: start;
 }
-.bio-col.mut { border-left-color: #E86352; }
-.bio-k { font: 600 max(12.5px, calc(var(--u) * 1.0))/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .07em; }
+.bio-col.mut { border-top-color: #E86352; }
+.bio-k { font: 600 max(12.5px, calc(var(--u) * 1.02))/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
 .bio-col.mut .bio-k { color: #E86352; }
-.bio-eq { font: 600 max(18px, calc(var(--u) * 1.56))/1.22 var(--mono); color: #FFFFFF; }
-.bio-p { font: 400 max(16.5px, calc(var(--u) * 1.36))/1.38 var(--sans); color: var(--body); }
+.bio-eq { font: 600 max(20px, calc(var(--u) * 1.75))/1.2 var(--mono); color: #FFFFFF; }
+.bio-p { font: 400 max(17px, calc(var(--u) * 1.40))/1.36 var(--sans); color: var(--dim); }
 .bio-abbr {
-  display: flex; flex-wrap: wrap; gap: 8px 24px;
-  font: 400 max(14px, calc(var(--u) * 1.12))/1.25 var(--mono); color: var(--dim);
+  display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: calc(var(--u) * .6);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font: 400 max(14.5px, calc(var(--u) * 1.14))/1.25 var(--mono); color: var(--dim);
 }
 .bio-abbr b { color: #FFFFFF; font-weight: 600; }
 
@@ -338,15 +348,18 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   color: var(--dim); max-width: 64ch;
 }
 .keynote-sum-list {
-  display: grid; gap: calc(var(--u) * 1.35); text-align: left; width: min(840px, 88vw);
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  padding: calc(var(--u) * 1.8) calc(var(--u) * 2.0);
+  display: grid; text-align: left; width: min(840px, 86vw);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 .keynote-sum-item {
-  display: grid; grid-template-columns: 118px 1fr; gap: 18px; align-items: baseline;
-  font: 400 max(19px, calc(var(--u) * 1.62))/1.4 var(--sans); color: #FFFFFF;
+  display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: baseline;
+  padding: calc(var(--u) * 1.35) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font: 400 max(20px, calc(var(--u) * 1.70))/1.36 var(--sans); color: #FFFFFF;
 }
-.keynote-sum-item b { font: 600 13px/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+.keynote-sum-item:last-child { border-bottom: none; }
+.keynote-sum-item b { font: 600 13.5px/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .09em; }
 .ack-title {
   font: 500 clamp(38px, calc(var(--u) * 4.5), 66px)/1.05 var(--sans);
   letter-spacing: -0.04em; color: #FFFFFF;
@@ -370,23 +383,23 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   margin-top: calc(var(--u) * .4);
 }
 
-/* ── SWISS SPEC-SHEET TABLES (Slides 07 & B1 — Zero Cyan, 0px Sharp!) ── */
+/* ── OPEN ARCHITECTURAL TABLES (Slides 07 & B1 — Zero Outer Boxes) ── */
 .spec-table {
   width: 100%; border-collapse: collapse;
-  background: var(--sheet);
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF;
+  background: rgba(5, 6, 8, 0.78);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 .spec-table th {
   text-align: left; font: 600 max(12.5px, calc(var(--u) * 1.02))/1.2 var(--mono);
-  text-transform: uppercase; letter-spacing: .07em; color: var(--dim);
-  padding: calc(var(--u) * 1.0) calc(var(--u) * 1.15);
-  border-bottom: 1.5px solid var(--hair-strong);
-  background: var(--sheet-2);
+  text-transform: uppercase; letter-spacing: .08em; color: var(--dim);
+  padding: calc(var(--u) * 1.05) calc(var(--u) * 1.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
 }
 .spec-table td {
-  padding: calc(var(--u) * 1.12) calc(var(--u) * 1.15);
-  font: 400 max(17px, calc(var(--u) * 1.44))/1.34 var(--sans); color: var(--body);
-  border-bottom: 1px dotted var(--hair-dot);
+  padding: calc(var(--u) * 1.25) calc(var(--u) * 1.15);
+  font: 400 max(18px, calc(var(--u) * 1.50))/1.32 var(--sans); color: var(--body);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   vertical-align: middle;
 }
 .spec-table tr:last-child td { border-bottom: none; }
@@ -394,56 +407,50 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .spec-table td.mono { font: 600 max(14.5px, calc(var(--u) * 1.16))/1.3 var(--mono); color: #FFFFFF; white-space: nowrap; }
 .spec-table td.dim { color: var(--dim); }
 
-/* ── SLIDE 08: DUAL COMPARISON MATRICES (Strict Monochrome + Solid White Inverted Winner Header) ── */
-.mat-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.8); align-items: stretch; }
-.mat-box {
-  background: var(--sheet); border: 1px solid var(--hair); border-left: 3px solid #FFFFFF;
-  display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
+/* ── SLIDE 08: OPEN DUAL COMPARISON (Zero Heavy Boxes, Clean Hairline Split) ── */
+.mat-2col {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 3.0); align-items: start;
 }
+.mat-box { display: grid; gap: calc(var(--u) * .85); }
 .mat-box .mb-head {
-  padding: calc(var(--u) * 1.05) calc(var(--u) * 1.25);
-  border-bottom: 1px solid var(--hair); background: var(--sheet-2);
+  padding-bottom: calc(var(--u) * .7);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.36);
   display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
 }
-.mat-box .mb-head h3 { font: 600 calc(var(--u) * 1.9)/1.1 var(--sans); letter-spacing: -0.028em; color: #FFFFFF; }
-.mat-box .mb-head span { font: 500 max(12px, calc(var(--u) * .98))/1 var(--mono); color: var(--dim); }
+.mat-box .mb-head h3 { font: 600 calc(var(--u) * 2.05)/1.1 var(--sans); letter-spacing: -0.028em; color: #FFFFFF; }
+.mat-box .mb-head span { font: 500 max(12.5px, calc(var(--u) * 1.0))/1 var(--mono); color: var(--dim); }
 .mat-tbl { width: 100%; border-collapse: collapse; }
 .mat-tbl th {
-  font: 600 max(12px, calc(var(--u) * .98))/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em;
-  text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--hair); color: var(--dim);
+  font: 600 max(12.5px, calc(var(--u) * 1.0))/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+  text-align: center; padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.20); color: var(--dim);
 }
-.mat-tbl th:first-child { text-align: left; padding-left: calc(var(--u) * 1.25); }
+.mat-tbl th:first-child { text-align: left; padding-left: 0; }
 .mat-tbl th.win { color: #000000; background: #FFFFFF; font-weight: 700; }
 .mat-tbl td {
-  font: 400 max(16px, calc(var(--u) * 1.32))/1.3 var(--sans);
-  padding: 13px 8px; text-align: center; border-bottom: 1px dotted var(--hair-dot); color: var(--dim);
+  font: 400 max(17px, calc(var(--u) * 1.40))/1.3 var(--sans);
+  padding: 16px 10px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: var(--dim);
 }
-.mat-tbl td:first-child { text-align: left; padding-left: calc(var(--u) * 1.25); color: var(--body); font-weight: 500; }
-.mat-tbl td.win { background: var(--sheet-hi); color: #FFFFFF; font-weight: 600; }
+.mat-tbl td:first-child { text-align: left; padding-left: 0; color: var(--body); font-weight: 500; }
+.mat-tbl td.win { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-weight: 600; }
 .mat-tbl tr:last-child td { border-bottom: none; }
-.mat-foot {
-  padding: calc(var(--u) * 1.0) calc(var(--u) * 1.25);
-  border-top: 1px solid var(--hair); background: var(--sheet-2);
-  font: 400 max(15.5px, calc(var(--u) * 1.32))/1.38 var(--sans); color: var(--body);
-}
-.mat-foot b { color: #FFFFFF; }
 
-/* ── MONOCHROME SPLIT SPEC PANELS (Slides 09, 10, 11 — Zero Cyan / Zero Pink!) ── */
-.dark-split { display: grid; grid-template-columns: 1.18fr .92fr; gap: calc(var(--u) * 2.0); align-items: stretch; }
+/* ── OPEN SPLIT LAYOUT (Slides 09, 10, 11 — Zero Nested Boxes!) ── */
+.dark-split { display: grid; grid-template-columns: 1.02fr 1.06fr; gap: calc(var(--u) * 2.8); align-items: center; }
 .dark-ledger {
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  padding: 0 calc(var(--u) * 1.4);
-  display: grid; align-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
 }
 .dl-row {
-  display: grid; grid-template-columns: 142px 1fr; gap: 16px; align-items: baseline;
-  padding: calc(var(--u) * 1.35) 0; border-bottom: 1px dotted var(--hair-dot);
+  display: grid; grid-template-columns: 118px 1fr; gap: 18px; align-items: baseline;
+  padding: calc(var(--u) * 1.65) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .dl-row:last-child { border-bottom: none; }
-.dl-row .k { font: 600 max(12.5px, calc(var(--u) * 1.02))/1.3 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
-.dl-row .v { font: 400 max(18px, calc(var(--u) * 1.52))/1.38 var(--sans); color: var(--body); }
-.dl-row .v b { color: #FFFFFF; }
-.dl-row .v small { display: block; color: var(--dim); font-size: .86em; margin-top: 4px; }
+.dl-row .k { font: 600 max(12.5px, calc(var(--u) * 1.02))/1.3 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .07em; }
+.dl-row .v { font: 400 max(19px, calc(var(--u) * 1.60))/1.36 var(--sans); color: var(--body); }
+.dl-row .v b { color: #FFFFFF; font-weight: 600; }
+.dl-row .v small { display: block; color: var(--dim); font-size: .82em; margin-top: 5px; }
 
 .bp-panel {
   border: 1px solid var(--hair); border-top: 2px solid #FFFFFF; padding: calc(var(--u) * 1.45);
@@ -506,88 +513,74 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .md-cell .mc-t { font: 500 calc(var(--u) * 2.02)/1.12 var(--sans); letter-spacing: -0.03em; color: #FFFFFF; }
 .md-cell .mc-p { font: 400 max(17px, calc(var(--u) * 1.42))/1.42 var(--sans); color: var(--body); max-width: 44ch; }
 
-/* ── 13 PROPOSED PROJECT PLAN (Stepped Horizontal Milestone Roadmap — Non-Boxy Swiss Layout) ── */
+/* ── 13 PROPOSED PROJECT PLAN (Open Stepped Horizontal Roadmap — Zero Outer Boxes) ── */
 .plan-rows {
   display: grid;
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
+  background: rgba(5, 6, 8, 0.78);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 .prow {
-  display: grid; grid-template-columns: 112px 235px 1fr 270px; gap: calc(var(--u) * 1.4);
+  display: grid; grid-template-columns: 88px 276px 1fr 366px; gap: calc(var(--u) * 1.35);
   align-items: baseline;
-  padding: calc(var(--u) * 1.25) calc(var(--u) * 1.5);
-  border-bottom: 1px dotted var(--hair-dot);
+  padding: calc(var(--u) * 1.35) calc(var(--u) * 1.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .prow:last-child { border-bottom: none; }
 .prow.prep { background: rgba(124, 183, 255, 0.06); }
-.prow.ext { background: rgba(7, 8, 10, 0.62); }
+.prow.ext { background: rgba(7, 8, 10, 0.42); }
 .prow .st-k { font: 700 max(13px, calc(var(--u) * 1.06))/1 var(--mono); color: #FFFFFF; text-transform: uppercase; letter-spacing: .06em; }
 .prow.prep .st-k { color: #7CB7FF; }
 .prow.ext .st-k { color: var(--dim); }
-.prow .st-h { font: 600 calc(var(--u) * 1.72)/1.12 var(--sans); letter-spacing: -0.025em; color: #FFFFFF; }
+.prow .st-h { font: 600 calc(var(--u) * 1.75)/1.12 var(--sans); letter-spacing: -0.025em; color: #FFFFFF; }
 .prow.ext .st-h { color: #C4CAD4; }
-.prow .st-d { font: 400 max(17px, calc(var(--u) * 1.38))/1.34 var(--sans); color: var(--body); }
-.prow .st-t { font: 500 max(13.5px, calc(var(--u) * 1.06))/1.3 var(--mono); color: var(--dim); text-align: right; }
+.prow .st-d { font: 400 max(17.5px, calc(var(--u) * 1.42))/1.34 var(--sans); color: var(--body); }
+.prow .st-t { font: 500 max(13.5px, calc(var(--u) * 1.06))/1.3 var(--mono); color: var(--dim); text-align: right; white-space: nowrap; }
 .plan-ctl {
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  padding: calc(var(--u) * .85) calc(var(--u) * 1.5);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  font: 400 max(16.5px, calc(var(--u) * 1.32))/1.35 var(--sans); color: var(--body);
+  padding: calc(var(--u) * .45) calc(var(--u) * 1.35) 0;
+  font: 400 max(15px, calc(var(--u) * 1.20))/1.35 var(--mono); color: #D8DFE9;
+  text-shadow: 0 1px 12px #000000, 0 0 20px #000000;
 }
 .plan-ctl b { color: #FFFFFF; }
 
-/* ── 14 CONTROLS & INTERPRETATION CRITERIA + SCIENTIFIC TELEMETRY SCOPES (Slides 09, 10, 11, 14) ── */
+/* ── 14 CONTROLS & OPEN SCIENTIFIC DIAGRAMS (Zero Nested Boxes!) ── */
 .ctrl-split {
-  display: grid; grid-template-columns: 1.04fr 0.96fr; gap: calc(var(--u) * 1.65); align-items: stretch;
+  display: grid; grid-template-columns: 0.92fr 1.08fr; gap: calc(var(--u) * 2.6); align-items: center;
 }
 .dec-rows {
   display: grid;
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 .dec-row {
   display: grid; gap: 5px; align-content: center;
-  padding: calc(var(--u) * 1.15) calc(var(--u) * 1.4); border-bottom: 1px dotted var(--hair-dot);
+  padding: calc(var(--u) * 1.35) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .dec-row:last-child { border-bottom: none; }
-.dec-row .t { font: 600 calc(var(--u) * 1.78)/1.12 var(--sans); letter-spacing: -0.024em; color: #FFFFFF; }
-.dec-row .s { font: 400 max(17px, calc(var(--u) * 1.40))/1.38 var(--sans); color: var(--body); }
+.dec-row .t { font: 600 calc(var(--u) * 1.80)/1.12 var(--sans); letter-spacing: -0.024em; color: #FFFFFF; }
+.dec-row .s { font: 400 max(17.5px, calc(var(--u) * 1.42))/1.36 var(--sans); color: var(--body); }
 
-.scope-stack { display: grid; gap: calc(var(--u) * 1.0); align-content: space-between; }
+.scope-stack { display: grid; gap: calc(var(--u) * 1.55); align-content: center; }
 .scope-card {
-  background: #07090C; border: 1px solid var(--hair); border-top: 2px solid #FFFFFF;
-  padding: calc(var(--u) * .95) calc(var(--u) * 1.15);
-  display: grid; gap: calc(var(--u) * .62); align-content: start;
+  background: #06080B; border-top: 1.5px solid rgba(255, 255, 255, 0.30);
+  padding: calc(var(--u) * .95) calc(var(--u) * 1.15) calc(var(--u) * .85);
+  display: grid; gap: calc(var(--u) * .65); align-content: start;
 }
-.scope-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
-}
+.scope-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .scope-title {
   font: 600 max(14.5px, calc(var(--u) * 1.18))/1.15 var(--mono); color: #FFFFFF; letter-spacing: -0.01em;
 }
-.scope-tag {
-  font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em;
-  padding: 4px 7px; border: 1px solid rgba(255, 255, 255, 0.28); color: #D8DCE4;
-}
-.scope-tag.real { border-color: rgba(124, 183, 255, 0.62); color: #7CB7FF; background: rgba(124, 183, 255, 0.09); }
-.scope-tag.sim { border-color: rgba(255, 255, 255, 0.45); color: #E4EAF2; background: rgba(255, 255, 255, 0.07); }
-.scope-box {
-  background: #05070A; border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 6px 6px 4px; line-height: 0;
-}
+.scope-box { line-height: 0; }
 .scope-box canvas, .scope-box svg { display: block; width: 100%; height: auto; }
 .scope-leg {
-  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
-  font: 400 12.5px/1.2 var(--mono); color: #B4BCC8;
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
+  font: 400 12.5px/1.2 var(--mono); color: #9EA8B8;
 }
 .scope-leg span { display: inline-flex; align-items: center; gap: 6px; }
 .scope-leg i { display: inline-block; width: 12px; height: 2px; flex: 0 0 auto; }
 .scope-leg i.dash { background: none !important; border-top: 2px dashed #E4EAF2; height: 0; }
 .scope-leg i.sq { width: 9px; height: 9px; }
-.scope-readout {
-  background: #05070A; border: 1px solid rgba(255, 255, 255, 0.20);
-  padding: 8px 11px;
-  font: 400 max(13px, calc(var(--u) * 1.04))/1.36 var(--mono); color: #DCE2EC;
-}
-.scope-readout b { color: #FFFFFF; font-weight: 600; }
 
 /* ── BACKUPS B1, B2, B3 (Strict Monochrome 0px Spec Sheets) ── */
 .seg { display: inline-flex; border: 1px solid var(--hair-strong); background: var(--sheet); }
@@ -718,80 +711,67 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 02 BIOLOGY & CANCER MECHANISM (Physiology + D-2-HG Oncogenic Cascade + First Abbreviation Expansion) -->
+<!-- 02 BIOLOGY & CANCER MECHANISM (Open, Minimal, Unboxed) -->
 <section class="slide" id="s-bio" data-tone="content" data-bg="black" data-scene="" data-label="Biology & D-2-HG"
   data-src="Dang (2009) · Xu (2011) · Lu (2012) · Turcan (2012) · Rohle (2013)">
-  <div class="col" style="gap:calc(var(--u)*1.25)">
+  <div class="col" style="gap:calc(var(--u)*1.95)">
     <h2 class="ttl sm st d1">Biology <span class="sep">|</span> <span class="sub">IDH1 R132H &amp; D-2-HG</span></h2>
 
     <div class="bio-split st d2">
       <div class="bio-col">
         <span class="bio-k">Wild-type IDH1</span>
-        <div class="bio-eq">Isocitrate + NADP<sup>+</sup> → α-KG + NADPH</div>
-        <div class="bio-p">Normal cytosolic metabolism and cellular NADPH balance.</div>
+        <div class="bio-eq">Isocitrate → α-KG + NADPH</div>
+        <div class="bio-p">Normal cytosolic metabolism.</div>
       </div>
       <div class="bio-col mut">
-        <span class="bio-k">Mutant IDH1 R132H (Glioma &amp; AML)</span>
-        <div class="bio-eq">α-KG + NADPH → D-2-HG + NADP<sup>+</sup></div>
-        <div class="bio-p">Impairs normal reaction; reduces α-KG to oncometabolite D-2-HG (Dang et al., 2009).</div>
+        <span class="bio-k">Mutant R132H (Glioma &amp; AML)</span>
+        <div class="bio-eq">α-KG + NADPH → D-2-HG</div>
+        <div class="bio-p">Neomorphic reaction (Dang et al., 2009).</div>
       </div>
     </div>
 
-    <div class="scope-card st d3">
-      <div class="scope-head">
-        <span class="scope-title">Downstream Cancer Mechanism</span>
-      </div>
-      <div class="scope-box">
-        <svg viewBox="0 0 860 118" role="img" aria-label="D-2-HG accumulation inhibits alpha-KG-dependent dioxygenases causing hypermethylation and differentiation block">
-          <!-- Step 1 -->
-          <rect x="14" y="16" width="232" height="66" fill="rgba(232,99,82,0.10)" stroke="#E86352" stroke-width="1.4"/>
-          <text x="130" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG accumulates</text>
-          <text x="130" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">Elevated in R132H tumours</text>
-          <!-- Animated flow arrow 1 -> 2 -->
-          <line x1="246" y1="49" x2="314" y2="49" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
-          <line class="anim-enm-r" x1="246" y1="49" x2="314" y2="49" stroke="#E86352" stroke-width="2.6"/>
-          <polygon points="314,44 322,49 314,54" fill="#E86352"/>
-          <!-- Step 2 -->
-          <rect x="322" y="16" width="232" height="66" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
-          <text x="438" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">Blocks dioxygenases</text>
-          <text x="438" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">TET2 &amp; histone demethylases</text>
-          <!-- Animated flow arrow 2 -> 3 -->
-          <line x1="554" y1="49" x2="622" y2="49" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
-          <line class="anim-enm-r" x1="554" y1="49" x2="622" y2="49" stroke="#E86352" stroke-width="2.6"/>
-          <polygon points="622,44 630,49 622,54" fill="#E86352"/>
-          <!-- Step 3 -->
-          <rect x="630" y="16" width="216" height="66" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
-          <text x="738" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">Differentiation block</text>
-          <text x="738" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">DNA / histone hypermethylation</text>
-          <!-- Bottom rescue bar -->
-          <text x="430" y="106" text-anchor="middle" fill="#7CB7FF" font-size="12" font-family="SFMono-Regular,Menlo,monospace">Mutant IDH1 inhibitors lower D-2-HG and promote cell differentiation (Rohle et al., 2013)</text>
-        </svg>
-      </div>
-      <div class="bio-abbr">
-        <span><b>IDH1</b> Isocitrate Dehydrogenase 1</span>
-        <span><b>α-KG</b> α-ketoglutarate</span>
-        <span><b>D-2-HG</b> D-2-hydroxyglutarate</span>
-      </div>
+    <div class="scope-box st d3" style="padding:calc(var(--u)*.6) 0">
+      <svg viewBox="0 0 860 108" role="img" aria-label="D-2-HG accumulation inhibits TET2 and JMJD causing differentiation block">
+        <rect x="6" y="10" width="234" height="60" fill="rgba(232,99,82,0.09)" stroke="#E86352" stroke-width="1.4"/>
+        <text x="123" y="45" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG accumulates</text>
+        <line x1="240" y1="40" x2="314" y2="40" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
+        <line class="anim-enm-r" x1="240" y1="40" x2="314" y2="40" stroke="#E86352" stroke-width="2.6"/>
+        <polygon points="314,35 322,40 314,45" fill="#E86352"/>
+        <rect x="322" y="10" width="230" height="60" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
+        <text x="437" y="45" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16" font-family="Helvetica Neue,Inter,sans-serif">Blocks TET2 &amp; JMJD</text>
+        <line x1="552" y1="40" x2="624" y2="40" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
+        <line class="anim-enm-r" x1="552" y1="40" x2="624" y2="40" stroke="#E86352" stroke-width="2.6"/>
+        <polygon points="624,35 632,40 624,45" fill="#E86352"/>
+        <rect x="632" y="10" width="222" height="60" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
+        <text x="743" y="45" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16" font-family="Helvetica Neue,Inter,sans-serif">Differentiation block</text>
+        <text x="430" y="98" text-anchor="middle" fill="#7CB7FF" font-size="13" font-family="SFMono-Regular,Menlo,monospace">Inhibitors lower D-2-HG and restore differentiation (Rohle et al., 2013)</text>
+      </svg>
+    </div>
+
+    <div class="bio-abbr st d3">
+      <span><b>IDH1</b> Isocitrate Dehydrogenase 1</span>
+      <span><b>α-KG</b> α-ketoglutarate</span>
+      <span><b>D-2-HG</b> D-2-hydroxyglutarate</span>
     </div>
   </div>
 </section>
 
-<!-- 03 TARGET STRUCTURE (Lean Text · Live Spinning 3D 6VEI w/ α10 + His132) -->
+<!-- 03 TARGET STRUCTURE (Ultra-Lean Text · Live Spinning 3D 6VEI w/ α10 + His132) -->
 <section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="Allosteric target"
   data-src="Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:38ch; gap:calc(var(--u)*1.45)">
+    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.7)">
       <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">Allosteric α10 Interface</span></h2>
-      <div class="target-points st d2" style="border-top:none; padding-top:0">
-        <p>Homodimer (Chains A &amp; B) with two catalytic sites at His132.</p>
-        <p>All three drugs bind between the α10 helices (271–286), separated from His132.</p>
+      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.1)">
+        <p>Homodimer (Chains A &amp; B) · two active sites at His132.</p>
+        <p>All three drugs bind the α10 interface (271–286), away from His132.</p>
       </div>
       <div class="legend-min st d3">
         <span><i class="dot" style="background:#F2F0EA"></i>Chain A</span>
         <span><i class="dot" style="background:#8D94A3"></i>Chain B</span>
         <span><i class="dot" style="background:var(--mol-a10)"></i>α10 helix</span>
         <span><i class="dot" style="background:var(--mol-vor)"></i>Vorasidenib</span>
-        <span><i class="dot" style="background:var(--mol-his)"></i>His132 (active site)</span>
+        <span><i class="dot" style="background:var(--mol-his)"></i>His132</span>
       </div>
     </div>
   </div>
@@ -876,101 +856,94 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       </div>
     </div>
     <div class="ctrl-strip st d3">
-      <div class="ctrl-item"><b>6ADG</b>Variability ref. · vorasidenib (3.00 Å, NADPH)</div>
-      <div class="ctrl-item"><b>9YHA</b>Cryo-EM ref. · inhibitor-free (2.69 Å, NADP⁺)</div>
-      <div class="ctrl-scope">Biological Assembly 1 PDBs only — no AlphaFold or docking.</div>
+      <div class="ctrl-item"><b>6ADG</b>Variability ref. · 3.00 Å · NADPH</div>
+      <div class="ctrl-item"><b>9YHA</b>Cryo-EM · 2.69 Å · NADP⁺</div>
+      <div class="ctrl-scope">Experimental PDBs only (no AlphaFold / docking)</div>
     </div>
   </div>
 </section>
 
-<!-- 06 RESEARCH GAP, QUESTION & HYPOTHESIS (Apple Keynote Midnight-Slate Horizon · No Redundant Pillars, Clean Footer) -->
+<!-- 06 RESEARCH GAP, QUESTION & HYPOTHESIS (Airy Apple Keynote) -->
 <section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Gap, Question & Hypothesis"
   data-src="Yang (2010) · Ma & Yun (2018) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · Hu (2026)">
   <div class="keynote-center">
-    <div class="keynote-inner">
-      <div class="q-gap st d1">Research Gap · Published structures lack a single consistent comparison</div>
-      <h2 class="keynote-q st d2">Do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H versus inhibitor-free structures?</h2>
-      <p class="q-hyp st d3"><b>Hypothesis:</b> Differences in inhibitor size, copy number and Gln277/Ser280 contacts are expected to alter α10 conformation, predicted flexibility and potential α10–His132 pathways.</p>
-      <p class="keynote-sub st d4">Controls: 6ADG &amp; cryo-EM 9YHA · S280F excluded</p>
+    <div class="keynote-inner" style="gap:calc(var(--u)*2.1)">
+      <div class="q-gap st d1">Gap · Published structures lack one consistent comparison</div>
+      <h2 class="keynote-q st d2">Do ivosidenib, vorasidenib and olutasidenib differ in conformations, predicted motions and residue networks in IDH1 R132H vs inhibitor-free structures?</h2>
+      <p class="q-hyp st d3"><b>Hypothesis:</b> Drug size, copy number and Gln277/Ser280 contacts alter α10 flexibility and potential α10–His132 paths.</p>
+      <p class="keynote-sub st d4">6ADG &amp; cryo-EM 9YHA controls · S280F excluded</p>
     </div>
   </div>
 </section>
 
-<!-- 07 SOFTWARE AND WEB SERVERS OVERVIEW (CRZ.STUDIO Shiny Liquid-Mercury + Neuralink Split Header) -->
+<!-- 07 SOFTWARE AND WEB SERVERS OVERVIEW (4 Clean Open Columns over Liquid-Mercury) -->
 <section class="slide" id="s-stack" data-tone="content" data-bg="mercury" data-scene="" data-label="Software overview"
-  data-src="Literature-based evaluation · Core Steps A–C use free tools · Optional Step D requires GPU compute">
-  <div class="col" style="gap:calc(var(--u)*1.3)">
+  data-src="Core Steps A–C use free tools · Optional Step D requires GPU compute">
+  <div class="col" style="gap:calc(var(--u)*1.7)">
     <h2 class="ttl sm st d1">Stack <span class="sep">|</span> <span class="sub">Software &amp; Web Servers</span></h2>
     <table class="spec-table st d2">
-      <thead><tr><th>Step</th><th>Task</th><th>Alternatives</th><th>Proposed Tool</th><th>Rationale</th></tr></thead>
+      <thead><tr><th>Step</th><th>Proposed Tool</th><th>Alternatives</th><th>Why Chosen</th></tr></thead>
       <tbody>
-        <tr><td><span class="ref-tag">A1</span></td><td>Structure</td><td class="dim">PyMOL, VMD</td><td><b>ChimeraX (+ Python)</b></td><td>X-ray + cryo-EM, logging, Python Cα</td></tr>
-        <tr><td><span class="ref-tag">A1</span></td><td>Contacts</td><td class="dim">LigPlot+</td><td><b>PLIP</b></td><td>3D contact rules including halogen bonds</td></tr>
-        <tr><td><span class="ref-tag">A2</span></td><td>Pockets</td><td class="dim">Fpocket</td><td><b>CavityPlus + PASSer</b></td><td>His132 coupling (CorrSite) + ML score</td></tr>
-        <tr><td><span class="ref-tag">B</span></td><td>Motions</td><td class="dim">ElNémo, ANM 2.0</td><td><b>iMODS (HA) + DynaMut2</b></td><td>Dihedral heavy-atom + standalone Cα</td></tr>
-        <tr><td><span class="ref-tag">C</span></td><td>Networks</td><td class="dim">RING 3.0</td><td><b>webPSN v2.0</b></td><td>Ligand nodes &amp; α10–His132 paths</td></tr>
-        <tr><td><span class="ref-tag">D*</span></td><td>Solvent MD</td><td class="dim">AMBER, NAMD</td><td><b>OpenMM / GROMACS</b></td><td>Open-source GPU engines (optional)</td></tr>
+        <tr><td class="mono">A1 · Structure</td><td><b>ChimeraX (+ Python)</b></td><td class="dim">PyMOL, VMD</td><td>X-ray + cryo-EM, log, Cα maps</td></tr>
+        <tr><td class="mono">A1 · Contacts</td><td><b>PLIP</b></td><td class="dim">LigPlot+</td><td>3D rules incl. halogen bonds</td></tr>
+        <tr><td class="mono">A2 · Pockets</td><td><b>CavityPlus + PASSer</b></td><td class="dim">Fpocket</td><td>His132 coupling + ML score</td></tr>
+        <tr><td class="mono">B · Motions</td><td><b>iMODS (HA) + DynaMut2</b></td><td class="dim">ElNémo, ANM 2.0</td><td>Heavy-atom φ/ψ + Cα NMA</td></tr>
+        <tr><td class="mono">C · Networks</td><td><b>webPSN v2.0</b></td><td class="dim">RING 3.0</td><td>Ligands &amp; α10–His132 paths</td></tr>
+        <tr><td class="mono">D* · Solvent MD</td><td><b>OpenMM / GROMACS</b></td><td class="dim">AMBER, NAMD</td><td>Open-source GPU (optional)</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<!-- 08 STEP A1: VISUALISATION & CONTACTS (Strict Monochrome + Neuralink Split Header) -->
+<!-- 08 STEP A1: VISUALISATION & CONTACTS (Open 2-Column Minimalist Matrix — Zero Boxes!) -->
 <section class="slide" id="s-stepa" data-tone="content" data-scene="" data-label="Step A1: Structure & contacts"
   data-src="Meng (2023) · Li & Wei (2024) · Humphrey (1996) · Adasme (2021) · Laskowski & Swindells (2011)">
-  <div class="col" style="gap:calc(var(--u)*1.4)">
+  <div class="col" style="gap:calc(var(--u)*2.0)">
     <h2 class="ttl sm st d1">Step A1 <span class="sep">|</span> <span class="sub">Structure &amp; Contacts</span></h2>
     <div class="mat-2col st d2">
       <div class="mat-box">
-        <div class="mb-head"><h3>3D Visualisation</h3><span>Meng (2023) · Humphrey (1996)</span></div>
+        <div class="mb-head"><h3>3D Structure</h3><span>ChimeraX (+ Python)</span></div>
         <table class="mat-tbl">
           <thead><tr><th>Criterion</th><th class="win">ChimeraX</th><th>PyMOL</th><th>VMD</th></tr></thead>
           <tbody>
             <tr><td>Free academic use</td><td class="win">Yes</td><td>Paid / OSS</td><td>Yes</td></tr>
-            <tr><td>X-ray + cryo-EM</td><td class="win">Built-in</td><td>Supported</td><td>MD-focused</td></tr>
-            <tr><td>Command logging</td><td class="win">Automatic</td><td>Scripted</td><td>Tcl script</td></tr>
-            <tr><td>Cα–Cα matrices</td><td class="win">Python script</td><td>Plugin</td><td>Script</td></tr>
+            <tr><td>X-ray + cryo-EM</td><td class="win">Built-in</td><td>Supported</td><td>MD</td></tr>
+            <tr><td>Log + Cα matrix</td><td class="win">Log + Python</td><td>Scripted</td><td>Tcl</td></tr>
           </tbody>
         </table>
-        <div class="mat-foot"><b>ChimeraX (+ Python):</b> native X-ray + cryo-EM, automatic log, reference-free Cα matrices.</div>
       </div>
 
       <div class="mat-box">
-        <div class="mb-head"><h3>Contact Profiling</h3><span>Adasme (2021) · Laskowski (2011)</span></div>
+        <div class="mb-head"><h3>Ligand Contacts</h3><span>PLIP</span></div>
         <table class="mat-tbl">
           <thead><tr><th>Criterion</th><th class="win">PLIP</th><th>LigPlot+</th></tr></thead>
           <tbody>
-            <tr><td>Halogen bonds</td><td class="win">Geometric rules</td><td>Not native</td></tr>
-            <tr><td>Input format</td><td class="win">Direct 3D PDB</td><td>2D diagram</td></tr>
-            <tr><td>1- &amp; 2-copy dimers</td><td class="win">Fixed cutoffs</td><td>Manual</td></tr>
-            <tr><td>Output</td><td class="win">Tables + 3D</td><td>2D plot</td></tr>
+            <tr><td>Halogen bonds</td><td class="win">3D rules</td><td>Not native</td></tr>
+            <tr><td>Input</td><td class="win">Direct 3D PDB</td><td>2D plot</td></tr>
+            <tr><td>Multi-copy dimers</td><td class="win">Fixed cutoffs</td><td>Manual</td></tr>
           </tbody>
         </table>
-        <div class="mat-foot"><b>PLIP:</b> fixed-cutoff 3D contacts including potential halogen bonds where criteria are met.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 09 STEP A2: POCKET SCORING (Animated Scientific Instrument Panel + Lean Ledger) -->
+<!-- 09 STEP A2: POCKET SCORING (Decompressed Open Split · 3 Short Rows + Clean Animated Visual) -->
 <section class="slide" id="s-pockets" data-tone="content" data-scene="" data-label="Step A2: Pocket scoring"
   data-src="Xu (2018) · Tian (2023) · Le Guilloux, Schmidtke & Tufféry (2009)">
-  <div class="col" style="gap:calc(var(--u)*1.4)">
+  <div class="col" style="gap:calc(var(--u)*1.8)">
     <h2 class="ttl sm st d1">Step A2 <span class="sep">|</span> <span class="sub">Allosteric Pocket Scoring</span></h2>
     <div class="dark-split st d2">
       <div class="dark-ledger">
-        <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>CavityPlus + PASSer</b><small>Xu et al. (2018) · Tian et al. (2023)</small></span></div>
-        <div class="dl-row"><span class="k">Alternative</span><span class="v">Fpocket (2009)<small>Geometry only — no active-site coupling</small></span></div>
-        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Correlated motion with defined His132 region</span></div>
-        <div class="dl-row"><span class="k">PASSer ML</span><span class="v">Independent ML score (agreement ≠ proof)</span></div>
+        <div class="dl-row"><span class="k">Tools</span><span class="v"><b>CavityPlus + PASSer</b><small>vs Fpocket (geometry only)</small></span></div>
+        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Correlated motion with His132</span></div>
+        <div class="dl-row"><span class="k">Limit</span><span class="v">Tests score shifts; agreement ≠ proof</span></div>
       </div>
 
-      <div class="scope-card" style="align-content:space-between">
-        <div class="scope-head">
-          <span class="scope-title">Pocket Coupling (CavityPlus + PASSer)</span>
-        </div>
+      <div class="scope-card">
+        <div class="scope-head"><span class="scope-title">Pocket Coupling</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 162" role="img" aria-label="Animated pocket to active site elastic-network and ML coupling schematic">
+          <svg viewBox="0 0 420 156" role="img" aria-label="Animated pocket to active site elastic-network coupling">
             <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
               <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
             </g>
@@ -978,122 +951,109 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <line x1="274" y1="78" x2="328" y2="78" stroke="rgba(124,183,255,0.28)" stroke-width="2.0"/>
             <line class="anim-enm-l" x1="92" y1="78" x2="146" y2="78" stroke="#7CB7FF" stroke-width="2.4"/>
             <line class="anim-enm-r" x1="274" y1="78" x2="328" y2="78" stroke="#7CB7FF" stroke-width="2.4"/>
-            <text x="119" y="67" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <text x="301" y="67" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <rect class="anim-box-glow" x="146" y="36" width="128" height="82" fill="rgba(255,255,255,0.07)" stroke="#E4EAF2" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <text x="210" y="65" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
-            <text x="210" y="85" text-anchor="middle" fill="#DCE4F2" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
-            <text x="210" y="104" text-anchor="middle" fill="#9AA4B4" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
-            <circle cx="62" cy="78" r="28" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="119" y="66" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <text x="301" y="66" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <rect class="anim-box-glow" x="146" y="36" width="128" height="82" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="210" y="67" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="13" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
+            <text x="210" y="88" text-anchor="middle" fill="#DCE4F2" font-size="11" font-family="SFMono-Regular,Menlo,monospace">271–286</text>
+            <text x="210" y="106" text-anchor="middle" fill="#9AA4B4" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
+            <circle cx="62" cy="78" r="28" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
             <text x="62" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
             <text x="62" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain A</text>
-            <circle cx="358" cy="78" r="28" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="358" cy="78" r="28" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
             <text x="358" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
             <text x="358" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain B</text>
-            <text x="210" y="150" text-anchor="middle" fill="#B4BCC8" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">Crystals establish site · testing free vs bound shifts</text>
           </svg>
         </div>
         <div class="scope-leg">
           <span><i class="dash"></i>α10 interface</span>
-          <span><i style="background:#7CB7FF"></i>CorrSite coupling</span>
+          <span><i style="background:#7CB7FF"></i>CorrSite ENM</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
-        <div class="scope-readout"><b>Scope:</b> compare predicted pocket shifts (inhibitor-free vs bound).</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10 STEP B: NORMAL MODE ANALYSIS (Animated 2-Model Visual Schematic — Zero Fake Numbers!) -->
+<!-- 10 STEP B: NORMAL MODE ANALYSIS (Decompressed Open Split · 3 Short Rows + Clean Animated 2-Model Diagram) -->
 <section class="slide" id="s-nma" data-tone="content" data-scene="" data-label="Step B: Normal Mode Analysis"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Suhre & Sanejouand (2004) · Eyal, Lum & Bahar (2015)">
-  <div class="col" style="gap:calc(var(--u)*1.4)">
+  <div class="col" style="gap:calc(var(--u)*1.8)">
     <h2 class="ttl sm st d1">Step B <span class="sep">|</span> <span class="sub">Normal Mode Analysis</span></h2>
     <div class="dark-split st d2">
       <div class="dark-ledger">
-        <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>iMODS (HA) + DynaMut2</b><small>López-Blanco (2014) · Rodrigues et al. (2021)</small></span></div>
-        <div class="dl-row"><span class="k">Alternatives</span><span class="v">ElNémo (2004), ANM 2.0 (2015)<small>Cartesian Cα springs distort bonds &amp; omit drugs</small></span></div>
-        <div class="dl-row"><span class="k">iMODS (HA)</span><span class="v">Internal φ/ψ angles; ligand retention checked</span></div>
-        <div class="dl-row"><span class="k">DynaMut2</span><span class="v">Standalone Cα NMA (Bio3D); homodimer checked</span></div>
+        <div class="dl-row"><span class="k">Tools</span><span class="v"><b>iMODS (HA) + DynaMut2</b><small>vs ElNémo · ANM 2.0 (Cartesian Cα)</small></span></div>
+        <div class="dl-row"><span class="k">Checks</span><span class="v">Ligand retention &amp; homodimer first</span></div>
+        <div class="dl-row"><span class="k">Limit</span><span class="v">Predicted flexibility only · no solvent</span></div>
       </div>
 
-      <div class="scope-card" style="align-content:space-between">
-        <div class="scope-head">
-          <span class="scope-title">Two NMA Representations</span>
-        </div>
+      <div class="scope-card">
+        <div class="scope-head"><span class="scope-title">Two NMA Models</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 162" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha elastic network NMA">
-            <!-- Row 1: iMODS (HA) subtle harmonic torsion flex -->
-            <text x="16" y="22" fill="#7CB7FF" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
+          <svg viewBox="0 0 420 160" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha springs">
+            <text x="12" y="22" fill="#7CB7FF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
             <g class="anim-flex-up">
-              <polyline points="26,56 76,40 128,58 184,42 238,56" stroke="#7CB7FF" stroke-width="2.2" fill="none"/>
-              <path d="M68,45 A10,10 0 0,1 84,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-              <path d="M120,53 A10,10 0 0,0 136,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-              <text x="76" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
-              <text x="128" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
-              <g fill="#07090C" stroke="#7CB7FF" stroke-width="1.8">
-                <circle cx="26" cy="56" r="5"/><circle cx="76" cy="40" r="5"/><circle cx="128" cy="58" r="5"/><circle cx="184" cy="42" r="5"/><circle cx="238" cy="56" r="5"/>
+              <polyline points="22,56 74,40 126,58 182,42 236,56" stroke="#7CB7FF" stroke-width="2.2" fill="none"/>
+              <path d="M66,45 A10,10 0 0,1 82,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+              <path d="M118,53 A10,10 0 0,0 134,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+              <text x="74" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
+              <text x="126" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
+              <g fill="#06080B" stroke="#7CB7FF" stroke-width="1.8">
+                <circle cx="22" cy="56" r="5"/><circle cx="74" cy="40" r="5"/><circle cx="126" cy="58" r="5"/><circle cx="182" cy="42" r="5"/><circle cx="236" cy="56" r="5"/>
               </g>
             </g>
-            <rect class="anim-box-glow" x="260" y="34" width="144" height="32" fill="rgba(255,255,255,0.07)" stroke="#E4EAF2" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <text x="332" y="48" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
-            <text x="332" y="60" text-anchor="middle" fill="#B4BCC8" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">retention checked</text>
+            <rect class="anim-box-glow" x="260" y="34" width="146" height="32" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="333" y="54" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
 
-            <line x1="16" y1="84" x2="404" y2="84" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
+            <line x1="12" y1="84" x2="408" y2="84" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 3"/>
 
-            <!-- Row 2: DynaMut2 (Cα) subtle breathing spring oscillation -->
-            <text x="16" y="106" fill="#C8D0DC" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">2 · DynaMut2 — Cα elastic springs (Bio3D)</text>
+            <text x="12" y="106" fill="#C8D0DC" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">2 · DynaMut2 — Cα springs (Bio3D)</text>
             <g class="anim-ca-wave">
               <g stroke="#6A7C94" stroke-width="1.6" stroke-dasharray="4 3">
-                <line x1="34" y1="136" x2="104" y2="128"/><line x1="104" y1="128" x2="174" y2="142"/><line x1="174" y1="142" x2="238" y2="132"/>
-                <line x1="34" y1="136" x2="174" y2="142" opacity="0.45"/><line x1="104" y1="128" x2="238" y2="132" opacity="0.45"/>
+                <line x1="30" y1="136" x2="100" y2="128"/><line x1="100" y1="128" x2="170" y2="142"/><line x1="170" y1="142" x2="236" y2="132"/>
+                <line x1="30" y1="136" x2="170" y2="142" opacity="0.45"/><line x1="100" y1="128" x2="236" y2="132" opacity="0.45"/>
               </g>
-              <g fill="#07090C" stroke="#C8D0DC" stroke-width="1.8">
-                <circle cx="34" cy="136" r="7.5"/><circle cx="104" cy="128" r="7.5"/><circle cx="174" cy="142" r="7.5"/><circle cx="238" cy="132" r="7.5"/>
+              <g fill="#06080B" stroke="#C8D0DC" stroke-width="1.8">
+                <circle cx="30" cy="136" r="7.5"/><circle cx="100" cy="128" r="7.5"/><circle cx="170" cy="142" r="7.5"/><circle cx="236" cy="132" r="7.5"/>
               </g>
               <g fill="#FFFFFF" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
-                <text x="34" y="139">Cα</text><text x="104" y="131">Cα</text><text x="174" y="145">Cα</text><text x="238" y="135">Cα</text>
+                <text x="30" y="139">Cα</text><text x="100" y="131">Cα</text><text x="170" y="145">Cα</text><text x="236" y="135">Cα</text>
               </g>
             </g>
-            <rect x="260" y="118" width="144" height="32" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-            <text x="332" y="132" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">Protein backbone</text>
-            <text x="332" y="144" text-anchor="middle" fill="#B4BCC8" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">typically ligand-free</text>
+            <rect x="260" y="118" width="146" height="32" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+            <text x="333" y="138" text-anchor="middle" fill="#C8D0DC" font-weight="600" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">Backbone only</text>
           </svg>
         </div>
         <div class="scope-leg">
-          <span><i style="background:#7CB7FF"></i>Internal φ/ψ angles</span>
-          <span><i class="dash"></i>HETATM ligands</span>
-          <span><i style="background:#C8D0DC"></i>Cα coarse springs</span>
+          <span><i style="background:#7CB7FF"></i>Internal φ/ψ</span>
+          <span><i class="dash"></i>HETATM drug</span>
+          <span><i style="background:#C8D0DC"></i>Cα springs</span>
         </div>
-        <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements ≠ causation.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11 STEP C: RESIDUE NETWORKS (Animated Scientific Instrument Panel + Lean Ledger) -->
+<!-- 11 STEP C: RESIDUE NETWORKS (Decompressed Open Split · 3 Short Rows + Clean Animated Network) -->
 <section class="slide" id="s-stepc" data-tone="content" data-scene="" data-label="Step C: Residue networks"
   data-src="Felline, Seeber & Fanelli (2020) · Clementel (2022) · Yang (2010)">
-  <div class="col" style="gap:calc(var(--u)*1.4)">
+  <div class="col" style="gap:calc(var(--u)*1.8)">
     <h2 class="ttl sm st d1">Step C <span class="sep">|</span> <span class="sub">Residue Interaction Networks</span></h2>
     <div class="dark-split st d2">
       <div class="dark-ledger">
-        <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>webPSN v2.0</b><small>Felline, Seeber &amp; Fanelli (2020)</small></span></div>
-        <div class="dl-row"><span class="k">Alternative</span><span class="v">RING 3.0 (2022)<small>Local contacts only — no long-range paths</small></span></div>
-        <div class="dl-row"><span class="k">Ligand nodes</span><span class="v">&gt;30,000 PDB groups; normalisation checked first</span></div>
-        <div class="dl-row"><span class="k">Analysis</span><span class="v">Hub shifts &amp; potential α10–His132 paths</span></div>
+        <div class="dl-row"><span class="k">Tool</span><span class="v"><b>webPSN v2.0</b><small>vs RING 3.0 (local contacts only)</small></span></div>
+        <div class="dl-row"><span class="k">Ligands</span><span class="v">&gt;30,000 PDB groups · normalisation checked</span></div>
+        <div class="dl-row"><span class="k">Output</span><span class="v">Hub shifts &amp; potential α10–His132 paths</span></div>
       </div>
 
-      <div class="scope-card" style="align-content:space-between">
-        <div class="scope-head">
-          <span class="scope-title">Allosteric Path Model (webPSN v2.0)</span>
-        </div>
+      <div class="scope-card">
+        <div class="scope-head"><span class="scope-title">Allosteric Path Model</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 162" role="img" aria-label="Animated residue network shortest path schematic">
+          <svg viewBox="0 0 420 156" role="img" aria-label="Animated residue network shortest path from alpha-10 to His132">
             <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
               <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
             </g>
-            <g stroke="rgba(255,255,255,0.22)" stroke-width="1.1">
+            <g stroke="rgba(255,255,255,0.20)" stroke-width="1.1">
               <line x1="66" y1="78" x2="146" y2="34"/><line x1="146" y1="34" x2="254" y2="34"/><line x1="254" y1="34" x2="352" y2="78"/>
               <line x1="66" y1="78" x2="146" y2="120"/><line x1="146" y1="120" x2="254" y2="120"/><line x1="254" y1="120" x2="352" y2="78"/>
               <line x1="146" y1="34" x2="162" y2="78"/><line x1="254" y1="34" x2="258" y2="78"/>
@@ -1105,14 +1065,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
               <circle cx="146" cy="34" r="4.5"/><circle cx="254" cy="34" r="4.5"/>
               <circle cx="146" cy="120" r="4.5"/><circle cx="254" cy="120" r="4.5"/>
             </g>
-            <circle cx="66" cy="78" r="25" fill="rgba(255,255,255,0.10)" stroke="#E4EAF2" stroke-width="1.8"/>
+            <circle cx="66" cy="78" r="25" fill="rgba(255,255,255,0.09)" stroke="#E4EAF2" stroke-width="1.8"/>
             <text x="66" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <circle cx="162" cy="78" r="7" fill="#07090C" stroke="#7CB7FF" stroke-width="2"/>
-            <circle cx="258" cy="78" r="7" fill="#07090C" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="162" cy="78" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="258" cy="78" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
             <circle class="anim-net-ring" cx="352" cy="78" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
-            <circle cx="352" cy="78" r="25" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="352" cy="78" r="25" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
             <text x="352" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="210" y="150" text-anchor="middle" fill="#B4BCC8" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">Contact graph weighted by correlated motions</text>
           </svg>
         </div>
         <div class="scope-leg">
@@ -1120,108 +1079,105 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i class="sq" style="background:#E4EAF2"></i>α10 source</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
-        <div class="scope-readout"><b>Caveat:</b> potential pathways only; unresolved α10 in 3MAR, 9YHA &amp; 8T7O B noted.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Ultra-Lean Neuralink Open Hairline 2x2 Grid) -->
+<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Ultra-Clean Neuralink Open Hairline 2x2 Grid) -->
 <section class="slide" id="s-md" data-tone="content" data-scene="" data-label="Optional MD & limits"
   data-src="Eastman (2017) · Abraham (2015) · Hollingsworth & Dror (2018) · Grossfield (2018) · Wang (2004) · Boothroyd (2023)">
-  <div class="col" style="gap:calc(var(--u)*1.2)">
+  <div class="col" style="gap:calc(var(--u)*1.45)">
     <h2 class="ttl sm st d1">Step D <span class="sep">|</span> <span class="sub">Explicit-Solvent MD Limits</span></h2>
     <div class="md-scale st d2">
-      <div><b>Core · NMA &amp; networks (Steps B–C)</b><span>Minutes · no solvent</span></div>
-      <div><b>Optional · Explicit-solvent MD</b><span>OpenMM / GROMACS · GPU</span></div>
+      <div><b>Core (Steps B–C)</b><span>Minutes · no solvent</span></div>
+      <div><b>Optional MD</b><span>OpenMM / GROMACS · GPU</span></div>
     </div>
     <div class="md-grid st d3">
       <div class="md-cell">
         <span class="mc-k">Force fields</span>
-        <span class="mc-t">Ligand &amp; cofactor parameters</span>
-        <span class="mc-p">GAFF or OpenFF 2.0 validation required.</span>
+        <span class="mc-t">Ligand &amp; NADP(H) parameters</span>
+        <span class="mc-p">GAFF or OpenFF 2.0 validation.</span>
       </div>
       <div class="md-cell">
-        <span class="mc-k">Input preparation</span>
-        <span class="mc-t">Unresolved α10 loops</span>
-        <span class="mc-p">Loop modelling &amp; protonation in 3 PDBs.</span>
+        <span class="mc-k">Input prep</span>
+        <span class="mc-t">Missing α10 loops</span>
+        <span class="mc-p">Loop modelling in 3 PDBs.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">System size</span>
         <span class="mc-t">Solvated ~93 kDa dimer</span>
-        <span class="mc-p">Up to &gt;100,000 atoms; GPU compute needed.</span>
+        <span class="mc-p">&gt;50,000–100,000 atoms on GPU.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">Sampling</span>
         <span class="mc-t">Independent replicates</span>
-        <span class="mc-p">Multiple runs required for autocorrelation.</span>
+        <span class="mc-p">Multiple runs for autocorrelation.</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 13 PROPOSED PROJECT PLAN (CRZ.STUDIO Shiny Liquid-Mercury + Stepped Horizontal Roadmap incl. Data Prep) -->
+<!-- 13 PROPOSED PROJECT PLAN (Open Horizontal Roadmap over Glossy Liquid-Mercury) -->
 <section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Workflow & Data Prep"
-  data-src="Core Steps A–C are intended to be achievable within the project timeframe · Step D optional">
-  <div class="col" style="gap:calc(var(--u)*1.25)">
+  data-src="Core Steps A–C achievable in timeframe · Step D optional">
+  <div class="col" style="gap:calc(var(--u)*1.45)">
     <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Workflow &amp; Data Preparation</span></h2>
     <div class="plan-rows st d2">
       <div class="prow prep">
         <span class="st-k">Prep</span>
         <span class="st-h">Data Preparation</span>
-        <span class="st-d">Verify chains, altLocs &amp; unresolved α10 gaps</span>
+        <span class="st-d">Chains, altLocs &amp; α10 gaps</span>
         <span class="st-t">RCSB PDB · ChimeraX</span>
       </div>
       <div class="prow">
         <span class="st-k">Step A</span>
         <span class="st-h">Structure &amp; Pockets</span>
-        <span class="st-d">Matched alignments, Cα matrices, contacts &amp; pockets</span>
-        <span class="st-t">ChimeraX · Python · PLIP · CavityPlus · PASSer</span>
+        <span class="st-d">Alignments, Cα maps, contacts, pockets</span>
+        <span class="st-t">ChimeraX · PLIP · CavityPlus · PASSer</span>
       </div>
       <div class="prow">
         <span class="st-k">Step B</span>
         <span class="st-h">Collective Motions</span>
-        <span class="st-d">Ligand/dimer check; heavy-atom vs Cα NMA</span>
+        <span class="st-d">Heavy-atom vs Cα NMA</span>
         <span class="st-t">iMODS (HA) · DynaMut2</span>
       </div>
       <div class="prow">
         <span class="st-k">Step C</span>
         <span class="st-h">Residue Networks</span>
-        <span class="st-d">Normalisation check; hubs &amp; α10–His132 paths</span>
+        <span class="st-d">Hubs &amp; potential α10–His132 paths</span>
         <span class="st-t">webPSN v2.0</span>
       </div>
       <div class="prow ext">
         <span class="st-k">Step D*</span>
         <span class="st-h">Solvent MD (Optional)</span>
-        <span class="st-d">Only if Steps A–C finish early &amp; parameters validate</span>
+        <span class="st-d">Only if Steps A–C finish early</span>
         <span class="st-t">OpenMM / GROMACS</span>
       </div>
     </div>
     <div class="plan-ctl st d3">
-      <span><b>Controls across all steps:</b> 6ADG (variability ref.) &amp; 9YHA (cryo-EM ref.).</span>
-      <span>Protein-only fallback if ligand NMA fails.</span>
+      <span><b>Controls:</b> 6ADG &amp; cryo-EM 9YHA</span>
+      <span>Protein-only fallback if ligand NMA fails</span>
     </div>
   </div>
 </section>
 
-<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (Ultra-Lean Left Rules + Real RCSB PDB Chart + Animated Rule) -->
+<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (Decompressed Open Split · Zero Nested Boxes!) -->
 <section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & criteria"
   data-src="RCSB PDB records · Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026)">
-  <div class="col" style="gap:calc(var(--u)*1.25)">
+  <div class="col" style="gap:calc(var(--u)*1.55)">
     <h2 class="ttl sm st d1">Controls <span class="sep">|</span> <span class="sub">Interpretation Criteria</span></h2>
     <div class="ctrl-split">
       <div class="dec-rows st d2">
-        <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG practical baseline; comparable shifts inconclusive.</span></div>
-        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA on matched resolved residues.</span></div>
-        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement ≠ proof; disagreements reported with assumptions.</span></div>
-        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium K<sub>D</sub> ≠ IC<sub>50</sub>; cofactor &amp; resolution noted (Liu, 2023).</span></div>
+        <div class="dec-row"><span class="t">Variability baseline</span><span class="s">6VEI vs 6ADG (comparable shifts inconclusive)</span></div>
+        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA (matched residues)</span></div>
+        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement ≠ proof; assumptions reported</span></div>
+        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium K<sub>D</sub> ≠ IC<sub>50</sub> (Liu, 2023)</span></div>
       </div>
 
       <div class="scope-stack st d3">
         <div class="scope-card">
-          <div class="scope-head">
-            <span class="scope-title">Published α10 Coverage (Res 262–300)</span>
-          </div>
+          <div class="scope-head"><span class="scope-title">Published α10 Coverage (262–300)</span></div>
           <div class="scope-box">
             <svg viewBox="0 0 420 140" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
               <rect x="131.1" y="4" width="147.7" height="112" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.0" stroke-dasharray="3 2.5"/>
@@ -1277,39 +1233,35 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <div class="scope-leg">
             <span><i class="sq" style="background:#7CB7FF"></i>Chain A</span>
             <span><i class="sq" style="background:#3D689E"></i>Chain B</span>
-            <span><i class="sq" style="background:#E86352"></i>Unresolved gap</span>
-            <span><i class="dash"></i>α10 (271–286)</span>
+            <span><i class="sq" style="background:#E86352"></i>Unresolved</span>
           </div>
         </div>
 
         <div class="scope-card">
-          <div class="scope-head">
-            <span class="scope-title">Variability Reference Rule</span>
-          </div>
+          <div class="scope-head"><span class="scope-title">Variability Reference Rule</span></div>
           <div class="scope-box">
-            <canvas id="scope-ctrl" width="440" height="94" role="img" aria-label="Qualitative variability reference decision-rule schematic with no arbitrary units"></canvas>
+            <canvas id="scope-ctrl" width="440" height="96" role="img" aria-label="Qualitative variability reference decision-rule schematic"></canvas>
           </div>
           <div class="scope-leg">
-            <span><i style="background:#7CB7FF"></i>Planned comparison</span>
-            <span><i class="dash"></i>6VEI–6ADG ref. band</span>
+            <span><i style="background:#7CB7FF"></i>Comparison</span>
+            <span><i class="dash"></i>6VEI–6ADG baseline</span>
           </div>
-          <div class="scope-readout"><b>Decision:</b> ≤ ref. → inconclusive · &gt; ref. → inspect confounders</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 15 SUMMARY (Apple Keynote Midnight-Slate Horizon Glow · Concise 3-Line Recap) -->
+<!-- 15 SUMMARY (Airy Open Hairlines over Midnight-Slate) -->
 <section class="slide" id="s-summary" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Summary"
   data-src="40 peer-reviewed references">
   <div class="keynote-center">
-    <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.0)">
+    <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.2)">
       <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.1),58px)">Summary</h2>
       <div class="keynote-sum-list st d2">
-        <div class="keynote-sum-item"><b>Target</b><span>Six published IDH1 R132H structures span three inhibitors and two controls.</span></div>
-        <div class="keynote-sum-item"><b>Software</b><span>Free tools selected from literature; explicit-solvent MD limits assessed upfront.</span></div>
-        <div class="keynote-sum-item"><b>Plan</b><span>Prep + Core Steps A–C offer a realistic workflow; Step D remains optional.</span></div>
+        <div class="keynote-sum-item"><b>Target</b><span>Six IDH1 R132H PDBs · three inhibitors &amp; two controls.</span></div>
+        <div class="keynote-sum-item"><b>Software</b><span>Free literature-selected tools; MD limits assessed upfront.</span></div>
+        <div class="keynote-sum-item"><b>Plan</b><span>Prep + Core Steps A–C realistic; Step D optional.</span></div>
       </div>
     </div>
   </div>
