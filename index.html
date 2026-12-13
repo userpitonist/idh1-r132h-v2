@@ -164,36 +164,42 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 /* Molecular-only small dot (ONLY used on Slides 03, 04, 05 beside 3D structures) */
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 9px; vertical-align: 1px; flex-shrink: 0; }
 
-/* ── 01 COVER (Flowing Grey Liquid + Starfield + Cursor Dot-Matrix IDH1 R132H + Spinning 3D 6VEI) ── */
-#s-cover .cover-top {
-  align-self: start;
-  display: grid; gap: calc(var(--u) * 1.0); max-width: 46ch;
-  position: relative; z-index: 12; padding-top: calc(var(--u) * .6);
+/* ── 01 COVER (Editorial Top Masthead + Huge Center 3D 6VEI + Luminous Shimmer Dot-Matrix IDH1 R132H) ── */
+#s-cover { align-items: start; }
+#s-cover .cover-bar {
+  width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding-bottom: calc(var(--u) * .85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+  position: relative; z-index: 12;
 }
 #s-cover .cover-h1 {
-  font: 500 clamp(34px, calc(var(--u) * 4.05), 62px)/1.05 var(--sans);
-  letter-spacing: -0.044em; color: #FFFFFF;
+  font: 500 clamp(22px, calc(var(--u) * 2.25), 36px)/1.12 var(--sans);
+  letter-spacing: -0.036em; color: #FFFFFF; max-width: 38ch;
 }
-#s-cover .cover-sub {
-  font: 400 max(18px, calc(var(--u) * 1.54))/1.44 var(--sans);
-  color: var(--dim); max-width: 38ch;
+#s-cover .cover-meta {
+  font: 500 max(13px, calc(var(--u) * 1.05))/1.2 var(--mono);
+  color: var(--dim); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
 }
 
-/* ── 02 OVERVIEW (Zero Numbering · ibraim.ie Left-Rail Monochrome Spec Sheet) ── */
-.ledger-rows {
-  display: grid;
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF;
-  background: var(--sheet);
+/* ── 02 BIOLOGY & CANCER MECHANISM (Clean Split + Animated 3-Step Oncogenic Cascade) ── */
+.bio-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.6);
 }
-.ledger-row {
-  display: grid; grid-template-columns: 1.0fr 1.55fr;
-  align-items: baseline; gap: calc(var(--u) * 2.0);
-  padding: calc(var(--u) * 2.55) calc(var(--u) * 1.8);
-  border-bottom: 1px dotted var(--hair-dot);
+.bio-col {
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.45);
+  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
+  display: grid; gap: 8px; align-content: start;
 }
-.ledger-row:last-child { border-bottom: none; }
-.ledger-row .t { font: 600 calc(var(--u) * 2.55)/1.08 var(--sans); letter-spacing: -0.036em; color: #FFFFFF; }
-.ledger-row .s { font: 400 max(18.5px, calc(var(--u) * 1.58))/1.42 var(--sans); color: var(--body); }
+.bio-col.mut { border-left-color: #E3A84E; }
+.bio-k { font: 600 max(12.5px, calc(var(--u) * 1.0))/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .07em; }
+.bio-col.mut .bio-k { color: #E3A84E; }
+.bio-eq { font: 600 max(18px, calc(var(--u) * 1.56))/1.22 var(--mono); color: #FFFFFF; }
+.bio-p { font: 400 max(16.5px, calc(var(--u) * 1.36))/1.38 var(--sans); color: var(--body); }
+.bio-abbr {
+  display: flex; flex-wrap: wrap; gap: 8px 24px;
+  font: 400 max(14px, calc(var(--u) * 1.12))/1.25 var(--mono); color: var(--dim);
+}
+.bio-abbr b { color: #FFFFFF; font-weight: 600; }
 
 /* ── 03 TARGET PROTEIN (Spinning 3D 6VEI over Flowing Grey Liquid) ── */
 .rxn-box {
@@ -307,33 +313,29 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   font: 500 max(15.5px, calc(var(--u) * 1.26))/1.3 var(--sans); color: #FFFFFF;
 }
 
-/* ── 06 & 15 PIVOT SLIDES (Apple Keynote Midnight-Slate Horizon · Clean Typography) ── */
+/* ── 06, 15, 16 PIVOT SLIDES (Apple Keynote Midnight-Slate Horizon · Clean Typography) ── */
 .keynote-center {
   width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
   position: relative; z-index: 12;
 }
-.keynote-inner { display: grid; gap: calc(var(--u) * 1.9); justify-items: center; max-width: min(1080px, 88vw); }
+.keynote-inner { display: grid; gap: calc(var(--u) * 1.8); justify-items: center; max-width: min(1080px, 88vw); }
+.q-gap {
+  font: 500 max(13.5px, calc(var(--u) * 1.08))/1.3 var(--mono);
+  letter-spacing: .06em; text-transform: uppercase; color: #B6C0D0;
+}
 .keynote-q {
-  font: 500 clamp(30px, calc(var(--u) * 3.35), 52px)/1.16 var(--sans);
-  letter-spacing: -0.036em; color: #FFFFFF; text-wrap: balance; max-width: 29ch;
+  font: 500 clamp(28px, calc(var(--u) * 3.15), 48px)/1.16 var(--sans);
+  letter-spacing: -0.035em; color: #FFFFFF; text-wrap: balance; max-width: 30ch;
 }
-.q-pillars {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(860px, 84vw);
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+.q-hyp {
+  max-width: 62ch; padding-top: calc(var(--u) * 1.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font: 400 max(18px, calc(var(--u) * 1.48))/1.44 var(--sans); color: #E4E8F0;
 }
-.q-pil {
-  padding: calc(var(--u) * .95) calc(var(--u) * 1.1);
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
-  display: grid; gap: 4px; text-align: center;
-}
-.q-pil:last-child { border-right: none; }
-.q-pil b { font: 600 max(17px, calc(var(--u) * 1.38))/1.15 var(--sans); color: #FFFFFF; letter-spacing: -0.015em; }
-.q-pil span { font: 400 max(13.5px, calc(var(--u) * 1.06))/1.2 var(--mono); color: var(--dim); }
+.q-hyp b { color: #FFFFFF; font-weight: 600; }
 .keynote-sub {
-  font: 400 max(18px, calc(var(--u) * 1.48))/1.46 var(--sans);
-  color: var(--dim); max-width: 58ch;
+  font: 400 max(15.5px, calc(var(--u) * 1.24))/1.4 var(--mono);
+  color: var(--dim); max-width: 64ch;
 }
 .keynote-sum-list {
   display: grid; gap: calc(var(--u) * 1.35); text-align: left; width: min(840px, 88vw);
@@ -345,9 +347,18 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   font: 400 max(19px, calc(var(--u) * 1.62))/1.4 var(--sans); color: #FFFFFF;
 }
 .keynote-sum-item b { font: 600 13px/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
-.keynote-end {
-  font: 500 clamp(28px, calc(var(--u) * 3.0), 44px)/1 var(--sans);
+.ack-name {
+  font: 600 clamp(30px, calc(var(--u) * 3.4), 52px)/1.1 var(--sans);
   letter-spacing: -0.034em; color: #FFFFFF;
+}
+.ack-role {
+  font: 400 max(18px, calc(var(--u) * 1.48))/1.4 var(--sans); color: #D4DCE8;
+}
+.keynote-end {
+  font: 500 clamp(26px, calc(var(--u) * 2.6), 40px)/1 var(--sans);
+  letter-spacing: -0.03em; color: #FFFFFF;
+  margin-top: calc(var(--u) * 1.2); padding-top: calc(var(--u) * 1.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.22); min-width: 220px;
 }
 
 /* ── SWISS SPEC-SHEET TABLES (Slides 07 & B1 — Zero Cyan, 0px Sharp!) ── */
@@ -439,16 +450,22 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .bp-panel h3 { font: 600 calc(var(--u) * 1.82)/1.16 var(--sans); letter-spacing: -0.026em; color: #FFFFFF; }
 .bp-panel p { font: 400 max(16px, calc(var(--u) * 1.36))/1.4 var(--sans); color: var(--body); }
 
-@keyframes nmaL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
-@keyframes nmaR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
-@keyframes sprOp { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
 @keyframes netPulse { 0% { stroke-dashoffset: 240; } 100% { stroke-dashoffset: 0; } }
 @keyframes netRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.65); opacity: 0; } }
-.anim-nma-l { animation: nmaL 2.8s ease-in-out infinite; }
-.anim-nma-r { animation: nmaR 2.8s ease-in-out infinite; }
-.anim-spring { animation: sprOp 2.8s ease-in-out infinite; }
+@keyframes enmFlow { 0% { stroke-dashoffset: 48; } 100% { stroke-dashoffset: 0; } }
+@keyframes enmFlowRev { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 48; } }
+@keyframes boxBreath { 0%, 100% { opacity: .68; } 50% { opacity: 1; } }
+@keyframes nmaFlex { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+@keyframes nmaFlexDn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3.5px); } }
+@keyframes nmaStretch { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.045); } }
 .anim-net-pulse { stroke-dasharray: 42 198; animation: netPulse 2.3s linear infinite; }
 .anim-net-ring { transform-box: fill-box; transform-origin: center; animation: netRing 2.3s ease-out infinite; }
+.anim-enm-l { stroke-dasharray: 8 8; animation: enmFlowRev 1.9s linear infinite; }
+.anim-enm-r { stroke-dasharray: 8 8; animation: enmFlow 1.9s linear infinite; }
+.anim-box-glow { animation: boxBreath 3.0s ease-in-out infinite; }
+.anim-flex-up { animation: nmaFlex 2.8s ease-in-out infinite; }
+.anim-flex-dn { animation: nmaFlexDn 2.8s ease-in-out infinite; }
+.anim-ca-wave { transform-box: fill-box; transform-origin: center; animation: nmaStretch 3.1s ease-in-out infinite; }
 
 /* ── 12 MD TECHNICAL LIMITS (Neuralink Open Hairline 2x2 Architectural Grid) ── */
 .md-scale {
@@ -480,47 +497,30 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .md-cell .mc-t { font: 500 calc(var(--u) * 2.02)/1.12 var(--sans); letter-spacing: -0.03em; color: #FFFFFF; }
 .md-cell .mc-p { font: 400 max(17px, calc(var(--u) * 1.42))/1.42 var(--sans); color: var(--body); max-width: 44ch; }
 
-/* ── 13 PROPOSED PROJECT PLAN (Neuralink Visual Pipeline Flow + 4-Column Spec Catalog) ── */
-.pipe-flow {
-  display: grid; grid-template-columns: auto 18px 1fr 18px 1fr 18px 1fr 18px 1fr;
-  align-items: center; gap: 6px;
-  padding: calc(var(--u) * .62) calc(var(--u) * .95);
-  background: var(--sheet); border: 1px solid var(--hair); border-left: 3px solid #FFFFFF;
+/* ── 13 PROPOSED PROJECT PLAN (Stepped Horizontal Milestone Roadmap — Non-Boxy Swiss Layout) ── */
+.plan-rows {
+  display: grid;
+  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
 }
-.pf-node {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  padding: 6px 10px; border: 1px solid var(--hair-strong); background: rgba(6, 7, 9, 0.92);
-  font: 500 max(12.5px, calc(var(--u) * 1.02))/1.1 var(--mono); color: #FFFFFF; white-space: nowrap;
+.prow {
+  display: grid; grid-template-columns: 112px 235px 1fr 270px; gap: calc(var(--u) * 1.4);
+  align-items: baseline;
+  padding: calc(var(--u) * 1.25) calc(var(--u) * 1.5);
+  border-bottom: 1px dotted var(--hair-dot);
 }
-.pf-node b { font-weight: 700; color: #FFFFFF; }
-.pf-node span { color: var(--dim); font-size: .92em; }
-.pf-node.src { border-color: rgba(118, 219, 158, 0.55); color: #76DB9E; }
-.pf-node.opt { border-style: dotted; border-color: rgba(255, 255, 255, 0.34); color: var(--dim); }
-.pf-node.opt b { color: #C4CAD4; }
-.pf-arr { text-align: center; font: 400 13px/1 var(--mono); color: rgba(255, 255, 255, 0.45); user-select: none; }
-
-.plan-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
-.pstep {
-  background: var(--sheet); border: 1px solid var(--hair); border-left: 3px solid #FFFFFF;
-  padding: calc(var(--u) * 1.35) calc(var(--u) * 1.25);
-  display: grid; grid-template-rows: auto auto 1fr auto; gap: calc(var(--u) * .85);
-}
-.pstep.ext { background: rgba(7, 8, 10, 0.66); border-style: dotted; border-left: 1px dotted var(--hair-strong); }
-.pstep .ix { font: 600 max(12.5px, calc(var(--u) * 1.02))/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
-.pstep .h { font: 600 calc(var(--u) * 2.05)/1.06 var(--sans); letter-spacing: -0.03em; color: #FFFFFF; }
-.pstep ul { list-style: none; display: grid; gap: 7px; align-content: start; }
-.pstep li {
-  font: 400 max(16.5px, calc(var(--u) * 1.34))/1.34 var(--sans); color: var(--body);
-  padding-left: 14px; position: relative;
-}
-.pstep li::before { content: "–"; position: absolute; left: 0; color: var(--dim); }
-.pstep .tl {
-  font: 500 max(14px, calc(var(--u) * 1.10))/1.4 var(--mono); color: var(--dim);
-  padding-top: 10px; border-top: 1px dotted var(--hair-dot);
-}
+.prow:last-child { border-bottom: none; }
+.prow.prep { background: rgba(118, 219, 158, 0.05); }
+.prow.ext { background: rgba(7, 8, 10, 0.62); }
+.prow .st-k { font: 700 max(13px, calc(var(--u) * 1.06))/1 var(--mono); color: #FFFFFF; text-transform: uppercase; letter-spacing: .06em; }
+.prow.prep .st-k { color: #76DB9E; }
+.prow.ext .st-k { color: var(--dim); }
+.prow .st-h { font: 600 calc(var(--u) * 1.72)/1.12 var(--sans); letter-spacing: -0.025em; color: #FFFFFF; }
+.prow.ext .st-h { color: #C4CAD4; }
+.prow .st-d { font: 400 max(17px, calc(var(--u) * 1.38))/1.34 var(--sans); color: var(--body); }
+.prow .st-t { font: 500 max(13.5px, calc(var(--u) * 1.06))/1.3 var(--mono); color: var(--dim); text-align: right; }
 .plan-ctl {
   border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  padding: calc(var(--u) * .85) calc(var(--u) * 1.25);
+  padding: calc(var(--u) * .85) calc(var(--u) * 1.5);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   font: 400 max(16.5px, calc(var(--u) * 1.32))/1.35 var(--sans); color: var(--body);
 }
@@ -667,11 +667,15 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   .md-cell { padding: calc(var(--u) * 1.3) calc(var(--u) * 1.6); }
   .dl-row { padding: calc(var(--u) * 1.05) 0; }
   .dec-row { padding: calc(var(--u) * .92) calc(var(--u) * 1.25); }
+  .prow { padding: calc(var(--u) * .95) calc(var(--u) * 1.35); }
   .scope-card { padding: calc(var(--u) * .78) calc(var(--u) * 1.0); gap: calc(var(--u) * .48); }
 }
 @media (max-width: 820px) {
   :root { --u: 11.5px; }
-  .grid6, .mat-2col, .dark-split, .ctrl-split, .md-grid, .md-scale, .plan-steps, .drug-grid, .four-grid, .ctrl-strip, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .grid6, .bio-split, .mat-2col, .dark-split, .ctrl-split, .md-grid, .md-scale, .drug-grid, .four-grid, .ctrl-strip, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .prow { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .prow .st-t { text-align: left; }
+  #s-cover .cover-bar { flex-direction: column; gap: 6px; }
   .md-cell:nth-child(odd) { border-right: none; padding: 12px 0; }
   .md-cell:nth-child(even) { padding: 12px 0; }
   .md-cell { border-bottom: 1px solid var(--hair); }
@@ -679,8 +683,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   .slide { overflow-y: auto; padding-top: 24px; }
   .slide.has3d { top: 46vh; padding-top: 16px; }
   .dc-3d, .four-3d { min-height: 200px; }
-  .ledger-row, .dec-row { grid-template-columns: minmax(0,1fr); gap: 6px; }
-  .pipe-flow, #src { display: none; }
+  .dec-row { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  #src { display: none; }
 }
 </style>
 </head>
@@ -696,43 +700,85 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 </div>
 <div id="laser" hidden></div>
 
-<!-- 01 COVER (Pure #000000 Black + Twinkling Stars + Cursor Dot-Matrix IDH1 R132H + Spinning 3D 6VEI) -->
+<!-- 01 COVER (Editorial Top Masthead + Huge Center 3D 6VEI + Luminous Shimmer IDH1 R132H · Zero Stars) -->
 <section class="slide has3d" id="s-cover" data-tone="cover" data-bg="black" data-scene="cover" data-label="Cover"
   data-src="PDB 6VEI · Human IDH1 R132H bound to vorasidenib (Konteatis et al., 2020)">
-  <div class="cover-top">
-    <h1 class="cover-h1 st d1">Comparative Computational Analysis of IDH1 R132H Inhibitors</h1>
-    <p class="cover-sub st d2">Published structures, software selection and proposed workflow.</p>
+  <div class="cover-bar st d1">
+    <h1 class="cover-h1">Comparative Computational Analysis of IDH1 R132H Inhibitors</h1>
+    <span class="cover-meta">Literature Review &amp; Project Plan</span>
   </div>
 </section>
 
-<!-- 02 PRESENTATION OVERVIEW (CRZ.STUDIO Shiny Liquid-Mercury + Zero Numbering ibraim.ie Spec Sheet) -->
-<section class="slide" id="s-agenda" data-tone="content" data-bg="mercury" data-scene="" data-label="Overview"
-  data-src="Preliminary literature review and project plan (40 peer-reviewed references)">
-  <div class="col" style="gap:calc(var(--u)*1.7)">
-    <h2 class="ttl st d1">Presentation Overview</h2>
-    <div class="ledger-rows">
-      <div class="ledger-row st d1"><span class="t">Target &amp; Structures</span><span class="s">IDH1 R132H, three approved inhibitors and six PDB models</span></div>
-      <div class="ledger-row st d2"><span class="t">Software &amp; Servers</span><span class="s">Tools compared from literature and MD technical limits</span></div>
-      <div class="ledger-row st d3"><span class="t">Project Plan</span><span class="s">Core workflow (Steps A–C), optional MD and controls</span></div>
+<!-- 02 BIOLOGY & CANCER MECHANISM (Physiology + D-2-HG Oncogenic Cascade + First Abbreviation Expansion) -->
+<section class="slide" id="s-bio" data-tone="content" data-bg="black" data-scene="" data-label="Biology & D-2-HG"
+  data-src="Dang (2009) · Xu (2011) · Lu (2012) · Turcan (2012) · Rohle (2013)">
+  <div class="col" style="gap:calc(var(--u)*1.25)">
+    <h2 class="ttl sm st d1">Biology <span class="sep">|</span> <span class="sub">IDH1 R132H &amp; D-2-HG</span></h2>
+
+    <div class="bio-split st d2">
+      <div class="bio-col">
+        <span class="bio-k">Wild-type IDH1</span>
+        <div class="bio-eq">Isocitrate + NADP<sup>+</sup> → α-KG + NADPH</div>
+        <div class="bio-p">Normal cytosolic metabolism and cellular NADPH balance.</div>
+      </div>
+      <div class="bio-col mut">
+        <span class="bio-k">Mutant IDH1 R132H (Glioma &amp; AML)</span>
+        <div class="bio-eq">α-KG + NADPH → D-2-HG + NADP<sup>+</sup></div>
+        <div class="bio-p">Impairs normal reaction; reduces α-KG to oncometabolite D-2-HG (Dang et al., 2009).</div>
+      </div>
+    </div>
+
+    <div class="scope-card st d3">
+      <div class="scope-head">
+        <span class="scope-title">Downstream Cancer Mechanism</span>
+        <span class="scope-tag real">Published biology</span>
+      </div>
+      <div class="scope-box">
+        <svg viewBox="0 0 860 118" role="img" aria-label="D-2-HG accumulation inhibits alpha-KG-dependent dioxygenases causing hypermethylation and differentiation block">
+          <!-- Step 1 -->
+          <rect x="14" y="16" width="232" height="66" fill="rgba(227,168,78,0.10)" stroke="#E3A84E" stroke-width="1.4"/>
+          <text x="130" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG accumulates</text>
+          <text x="130" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">Elevated in R132H tumours</text>
+          <!-- Animated flow arrow 1 -> 2 -->
+          <line x1="246" y1="49" x2="314" y2="49" stroke="rgba(227,168,78,0.35)" stroke-width="2"/>
+          <line class="anim-enm-r" x1="246" y1="49" x2="314" y2="49" stroke="#E3A84E" stroke-width="2.6"/>
+          <polygon points="314,44 322,49 314,54" fill="#E3A84E"/>
+          <!-- Step 2 -->
+          <rect x="322" y="16" width="232" height="66" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+          <text x="438" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">Blocks dioxygenases</text>
+          <text x="438" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">TET2 &amp; histone demethylases</text>
+          <!-- Animated flow arrow 2 -> 3 -->
+          <line x1="554" y1="49" x2="622" y2="49" stroke="rgba(227,168,78,0.35)" stroke-width="2"/>
+          <line class="anim-enm-r" x1="554" y1="49" x2="622" y2="49" stroke="#E3A84E" stroke-width="2.6"/>
+          <polygon points="622,44 630,49 622,54" fill="#E3A84E"/>
+          <!-- Step 3 -->
+          <rect x="630" y="16" width="216" height="66" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+          <text x="738" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">Differentiation block</text>
+          <text x="738" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">DNA / histone hypermethylation</text>
+          <!-- Bottom rescue bar -->
+          <text x="430" y="106" text-anchor="middle" fill="#76DB9E" font-size="12" font-family="SFMono-Regular,Menlo,monospace">Mutant IDH1 inhibitors lower D-2-HG and promote cell differentiation (Rohle et al., 2013)</text>
+        </svg>
+      </div>
+      <div class="bio-abbr">
+        <span><b>IDH1</b> Isocitrate Dehydrogenase 1</span>
+        <span><b>α-KG</b> α-ketoglutarate</span>
+        <span><b>D-2-HG</b> D-2-hydroxyglutarate</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 03 TARGET PROTEIN (Spinning Live 3D 6VEI w/ α10 + His132) -->
-<section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="Target protein"
-  data-src="Dang (2009) · Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
+<!-- 03 TARGET STRUCTURE (Lean Text · Live Spinning 3D 6VEI w/ α10 + His132) -->
+<section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="Allosteric target"
+  data-src="Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:40ch; gap:calc(var(--u)*1.3)">
-      <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">IDH1 R132H</span></h2>
-      <div class="rxn-box st d2">
-        <div class="rxn-line"><span>α-KG (C2=O)</span><span>→</span><span>D-2-HG (C2–OH)</span></div>
-        <div class="rxn-sub">R132H impairs normal catalysis and reduces α-KG via NADPH (Dang et al., 2009).</div>
-      </div>
-      <div class="target-points st d3">
-        <p>Homodimer (Chains A &amp; B); two active sites near His132.</p>
+    <div class="col" style="grid-column:1 / span 3; max-width:38ch; gap:calc(var(--u)*1.45)">
+      <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">Allosteric α10 Interface</span></h2>
+      <div class="target-points st d2" style="border-top:none; padding-top:0">
+        <p>Homodimer (Chains A &amp; B) with two catalytic sites at His132.</p>
         <p>All three drugs bind between the α10 helices (271–286), separated from His132.</p>
       </div>
-      <div class="legend-min st d4">
+      <div class="legend-min st d3">
         <span><i class="dot" style="background:#F2F0EA"></i>Chain A</span>
         <span><i class="dot" style="background:#8D94A3"></i>Chain B</span>
         <span><i class="dot" style="background:var(--mol-a10)"></i>α10 helix</span>
@@ -743,7 +789,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 04 THREE APPROVED INHIBITORS (Sharp 0px Spec Cards · Dark 2D + 3 Live Spinning 3D Pockets!) -->
+<!-- 04 THREE APPROVED INHIBITORS (Removed redundant "3D" tag · Deliberately omits FDA dates & Lipinski!) -->
 <section class="slide" id="s-drugs" data-tone="content" data-scene="" data-mini="drugs" data-label="Three inhibitors"
   data-src="RCSB PDB · DiNardo (2018) · de Botton (2023) · Mellinghoff (2023a,b) · Konteatis (2020) · Caravella (2020) · McCoy (2024)">
   <div class="col">
@@ -752,7 +798,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="drug-col">
         <div class="dc-head"><span class="dc-nm"><i class="dot" style="background:var(--mol-ivo)"></i>Ivosidenib</span><span class="ref-tag">PDB 8T7O</span></div>
         <div class="dc-2d"><img src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPScxLjEnIGJhc2VQcm9maWxlPSdmdWxsJwogICAgICAgICAgICAgIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycKICAgICAgICAgICAgICAgICAgICAgIHhtbG5zOnJka2l0PSdodHRwOi8vd3d3LnJka2l0Lm9yZy94bWwnCiAgICAgICAgICAgICAgICAgICAgICB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycKICAgICAgICAgICAgICAgICAgeG1sOnNwYWNlPSdwcmVzZXJ2ZScKd2lkdGg9JzU4MnB4JyBoZWlnaHQ9JzMzMHB4JyB2aWV3Qm94PScwIDAgNTgyIDMzMCc+CjwhLS0gRU5EIE9GIEhFQURFUiAtLT4KPHBhdGggY2xhc3M9J2JvbmQtMCBhdG9tLTAgYXRvbS0xJyBkPSdNIDMwOC4xLDI3Mi45IEwgMjc5LjQsMzA2LjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTAgYXRvbS0wIGF0b20tMScgZD0nTSAyOTguMSwyNzEuMCBMIDI3Ni4xLDI5Ni42JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xIGF0b20tMSBhdG9tLTInIGQ9J00gMjc5LjQsMzA2LjIgTCAyMzYuMiwyOTguMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMiBhdG9tLTIgYXRvbS0zJyBkPSdNIDIzNi4yLDI5OC4yIEwgMjIxLjYsMjU2LjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIgYXRvbS0yIGF0b20tMycgZD0nTSAyNDIuOCwyOTAuNCBMIDIzMS42LDI1OC40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zIGF0b20tMyBhdG9tLTQnIGQ9J00gMjIxLjYsMjU2LjUgTCAyNTAuMywyMjMuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNCBhdG9tLTQgYXRvbS01JyBkPSdNIDI1MC4zLDIyMy4yIEwgMjkzLjUsMjMxLjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTQgYXRvbS00IGF0b20tNScgZD0nTSAyNTMuNywyMzIuOCBMIDI4Ni45LDIzOS4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC01IGF0b20tNCBhdG9tLTYnIGQ9J00gMjUwLjMsMjIzLjIgTCAyMzUuNywxODEuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNiBhdG9tLTYgYXRvbS03JyBkPSdNIDIzNS43LDE4MS43IEwgMTkyLjUsMTczLjYnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTcgYXRvbS03IGF0b20tOCcgZD0nTSAxOTcuNCwxNzQuNSBMIDE5Mi4xLDE1OS4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC03IGF0b20tNyBhdG9tLTgnIGQ9J00gMTkyLjEsMTU5LjIgTCAxODYuNywxNDQuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0ZGNkU2RTtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNyBhdG9tLTcgYXRvbS04JyBkPSdNIDE4OS4xLDE3Ny40IEwgMTgzLjgsMTYyLjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTcgYXRvbS03IGF0b20tOCcgZD0nTSAxODMuOCwxNjIuMiBMIDE3OC40LDE0Ni45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRkY2RTZFO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC04IGF0b20tNyBhdG9tLTknIGQ9J00gMTkyLjUsMTczLjYgTCAxODMuNywxODMuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtOCBhdG9tLTcgYXRvbS05JyBkPSdNIDE4My43LDE4My43IEwgMTc1LjAsMTkzLjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTkgYXRvbS05IGF0b20tMTAnIGQ9J00gMTUyLjIsMjA0LjggTCAxMzYuNCwyMDEuOCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtOSBhdG9tLTkgYXRvbS0xMCcgZD0nTSAxMzYuNCwyMDEuOCBMIDEyMC41LDE5OC44JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMCBhdG9tLTEwIGF0b20tMTEnIGQ9J00gMTIwLjUsMTk4LjggTCA5NS43LDE2Mi41JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMSBhdG9tLTExIGF0b20tMTInIGQ9J00gOTUuNywxNjIuNSBMIDU5LjQsMTg3LjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTEyIGF0b20tMTIgYXRvbS0xMycgZD0nTSA1OS40LDE4Ny4zIEwgODQuMiwyMjMuNicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTMgYXRvbS0xMiBhdG9tLTE0JyBkPSdNIDU5LjQsMTg3LjMgTCA0Ni41LDE5Ni4xJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMyBhdG9tLTEyIGF0b20tMTQnIGQ9J00gNDYuNSwxOTYuMSBMIDMzLjYsMjA1LjAnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiMzOERGQzY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE0IGF0b20tMTIgYXRvbS0xNScgZD0nTSA1OS40LDE4Ny4zIEwgNTEuNSwxNzUuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTQgYXRvbS0xMiBhdG9tLTE1JyBkPSdNIDUxLjUsMTc1LjcgTCA0My41LDE2NC4xJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojMzhERkM2O3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xNSBhdG9tLTYgYXRvbS0xNicgZD0nTSAyMzUuNywxODEuNyBMIDI0Mi4xLDE3MC44IEwgMjQ1LjUsMTczLjcgWicgc3R5bGU9J2ZpbGw6I0U2RTlGMDtmaWxsLXJ1bGU6ZXZlbm9kZDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MC43cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE1IGF0b20tNiBhdG9tLTE2JyBkPSdNIDI1NS4yLDE2NS43IEwgMjQ4LjUsMTYwLjAgTCAyNDIuMSwxNzAuOCBMIDI0NS41LDE3My43IFonIHN0eWxlPSdmaWxsOiM3MkFCRkY7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjAuN3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xNiBhdG9tLTE2IGF0b20tMTcnIGQ9J00gMjU5LjgsMTM1LjIgTCAyNTQuOCwxMjEuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTYgYXRvbS0xNiBhdG9tLTE3JyBkPSdNIDI1NC44LDEyMS4wIEwgMjQ5LjgsMTA2LjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE3IGF0b20tMTcgYXRvbS0xOCcgZD0nTSAyNDkuOCwxMDYuOCBMIDIwNi42LDk4LjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE4IGF0b20tMTggYXRvbS0xOScgZD0nTSAyMDYuNiw5OC43IEwgMTkxLjksNTcuMScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTggYXRvbS0xOCBhdG9tLTE5JyBkPSdNIDIxMy4yLDkxLjAgTCAyMDEuOSw1OS4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xOSBhdG9tLTE5IGF0b20tMjAnIGQ9J00gMTkxLjksNTcuMSBMIDIyMC43LDIzLjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIwIGF0b20tMjAgYXRvbS0yMScgZD0nTSAyMjAuNywyMy44IEwgMjM2LjUsMjYuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjAgYXRvbS0yMCBhdG9tLTIxJyBkPSdNIDIzNi41LDI2LjcgTCAyNTIuMywyOS43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yMCBhdG9tLTIwIGF0b20tMjEnIGQ9J00gMjI0LjAsMzMuNCBMIDIzNy40LDM1LjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIwIGF0b20tMjAgYXRvbS0yMScgZD0nTSAyMzcuNCwzNS45IEwgMjUwLjcsMzguMycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjEgYXRvbS0yMSBhdG9tLTIyJyBkPSdNIDI2OC41LDQ0LjkgTCAyNzMuNSw1OS4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yMSBhdG9tLTIxIGF0b20tMjInIGQ9J00gMjczLjUsNTkuMiBMIDI3OC41LDczLjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIyIGF0b20tMTkgYXRvbS0yMycgZD0nTSAxOTEuOSw1Ny4xIEwgMTc1LjYsNTQuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjIgYXRvbS0xOSBhdG9tLTIzJyBkPSdNIDE3NS42LDU0LjAgTCAxNTkuMiw1MS4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojMzhERkM2O3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yMyBhdG9tLTE2IGF0b20tMjQnIGQ9J00gMjc1LjksMTUwLjUgTCAyOTEuNywxNTMuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjMgYXRvbS0xNiBhdG9tLTI0JyBkPSdNIDI5MS43LDE1My40IEwgMzA3LjYsMTU2LjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI0IGF0b20tMjQgYXRvbS0yNScgZD0nTSAzMDIuNiwxNTUuNSBMIDMwOC4wLDE3MC44JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNCBhdG9tLTI0IGF0b20tMjUnIGQ9J00gMzA4LjAsMTcwLjggTCAzMTMuMywxODYuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0ZGNkU2RTtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjQgYXRvbS0yNCBhdG9tLTI1JyBkPSdNIDMxMC45LDE1Mi42IEwgMzE2LjMsMTY3LjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI0IGF0b20tMjQgYXRvbS0yNScgZD0nTSAzMTYuMywxNjcuOSBMIDMyMS43LDE4My4zJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRkY2RTZFO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNSBhdG9tLTI2IGF0b20tMjQnIGQ9J00gMzMzLjYsMTI1LjUgTCAzMzQuMiwxMjYuMScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjUgYXRvbS0yNiBhdG9tLTI0JyBkPSdNIDMzMC45LDEyOC4xIEwgMzMyLjEsMTI5LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI1IGF0b20tMjYgYXRvbS0yNCcgZD0nTSAzMjguMiwxMzAuNiBMIDMzMC4wLDEzMi4xJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNSBhdG9tLTI2IGF0b20tMjQnIGQ9J00gMzI1LjUsMTMzLjEgTCAzMjcuOSwxMzUuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjUgYXRvbS0yNiBhdG9tLTI0JyBkPSdNIDMyMi44LDEzNS42IEwgMzI1LjgsMTM4LjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI1IGF0b20tMjYgYXRvbS0yNCcgZD0nTSAzMjAuMSwxMzguMSBMIDMyMy43LDE0MS4zJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNSBhdG9tLTI2IGF0b20tMjQnIGQ9J00gMzE3LjQsMTQwLjcgTCAzMjEuNywxNDQuMycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjUgYXRvbS0yNiBhdG9tLTI0JyBkPSdNIDMxNC43LDE0My4yIEwgMzE5LjYsMTQ3LjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI1IGF0b20tMjYgYXRvbS0yNCcgZD0nTSAzMTIuMCwxNDUuNyBMIDMxNy41LDE1MC40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNSBhdG9tLTI2IGF0b20tMjQnIGQ9J00gMzA5LjMsMTQ4LjIgTCAzMTUuNCwxNTMuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjUgYXRvbS0yNiBhdG9tLTI0JyBkPSdNIDMwNi42LDE1MC43IEwgMzEzLjMsMTU2LjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI2IGF0b20tMjYgYXRvbS0yNycgZD0nTSAzMzYuMiwxMjMuMCBMIDMyNi4yLDgwLjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI3IGF0b20tMjcgYXRvbS0yOCcgZD0nTSAzMjYuMiw4MC4yIEwgMzYzLjksNTcuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjggYXRvbS0yOCBhdG9tLTI5JyBkPSdNIDM2My45LDU3LjQgTCAzOTcuMSw4Ni4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yOSBhdG9tLTI5IGF0b20tMzAnIGQ9J00gMzk1LjAsOTEuMiBMIDQxMS43LDg3LjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI5IGF0b20tMjkgYXRvbS0zMCcgZD0nTSA0MTEuNyw4Ny4zIEwgNDI4LjQsODMuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0ZGNkU2RTtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjkgYXRvbS0yOSBhdG9tLTMwJyBkPSdNIDM5My4wLDgyLjYgTCA0MDkuNyw3OC43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yOSBhdG9tLTI5IGF0b20tMzAnIGQ9J00gNDA5LjcsNzguNyBMIDQyNi40LDc0LjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNGRjZFNkU7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTMwIGF0b20tMjkgYXRvbS0zMScgZD0nTSAzOTcuMSw4Ni4yIEwgMzkxLjQsOTkuOScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzAgYXRvbS0yOSBhdG9tLTMxJyBkPSdNIDM5MS40LDk5LjkgTCAzODUuNiwxMTMuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzEgYXRvbS0zMSBhdG9tLTMyJyBkPSdNIDM4OC4xLDEzOS45IEwgMzk1LjUsMTUyLjAnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTMxIGF0b20tMzEgYXRvbS0zMicgZD0nTSAzOTUuNSwxNTIuMCBMIDQwMy4wLDE2NC4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zMiBhdG9tLTMyIGF0b20tMzMnIGQ9J00gNDAzLjAsMTY0LjIgTCA0NDcuMCwxNjMuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzMgYXRvbS0zMyBhdG9tLTM0JyBkPSdNIDQ0Ny4wLDE2My4yIEwgNDY5LjksMjAwLjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTMzIGF0b20tMzMgYXRvbS0zNCcgZD0nTSA0NDIuMSwxNzIuMSBMIDQ1OS44LDIwMS4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zNCBhdG9tLTM0IGF0b20tMzUnIGQ9J00gNDY5LjksMjAwLjcgTCA0NDguOCwyMzkuMycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzUgYXRvbS0zNSBhdG9tLTM2JyBkPSdNIDQ0OC44LDIzOS4zIEwgNDA0LjgsMjQwLjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTM1IGF0b20tMzUgYXRvbS0zNicgZD0nTSA0NDMuNSwyMzAuNyBMIDQwOS43LDIzMS41JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zNiBhdG9tLTM2IGF0b20tMzcnIGQ9J00gNDA0LjgsMjQwLjQgTCAzOTcuMywyMjguMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzYgYXRvbS0zNiBhdG9tLTM3JyBkPSdNIDM5Ny4zLDIyOC4yIEwgMzg5LjksMjE1LjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTM3IGF0b20tMzQgYXRvbS0zOCcgZD0nTSA0NjkuOSwyMDAuNyBMIDUxMy45LDE5OS43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zOCBhdG9tLTM4IGF0b20tMzknIGQ9J00gNTEzLjksMTk5LjcgTCA1MzAuMSwxOTkuMycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzggYXRvbS0zOCBhdG9tLTM5JyBkPSdNIDUzMC4xLDE5OS4zIEwgNTQ2LjMsMTk5LjAnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTM4IGF0b20tMzggYXRvbS0zOScgZD0nTSA1MTMuNywxOTAuOSBMIDUyOS45LDE5MC41JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zOCBhdG9tLTM4IGF0b20tMzknIGQ9J00gNTI5LjksMTkwLjUgTCA1NDYuMSwxOTAuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMzggYXRvbS0zOCBhdG9tLTM5JyBkPSdNIDUxNC4xLDIwOC41IEwgNTMwLjMsMjA4LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTM4IGF0b20tMzggYXRvbS0zOScgZD0nTSA1MzAuMywyMDguMSBMIDU0Ni41LDIwNy44JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zOSBhdG9tLTMgYXRvbS00MCcgZD0nTSAyMjEuNiwyNTYuNSBMIDIwMy44LDI1My4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0zOSBhdG9tLTMgYXRvbS00MCcgZD0nTSAyMDMuOCwyNTMuMiBMIDE4NS45LDI0OS45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNUZFNjgyO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC00MCBhdG9tLTUgYXRvbS0wJyBkPSdNIDI5My41LDIzMS4zIEwgMzA4LjEsMjcyLjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTQxIGF0b20tMTMgYXRvbS0xMCcgZD0nTSA4NC4yLDIyMy42IEwgMTIwLjUsMTk4LjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTQyIGF0b20tMjIgYXRvbS0xNycgZD0nTSAyNzguNSw3My41IEwgMjQ5LjgsMTA2LjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTQyIGF0b20tMjIgYXRvbS0xNycgZD0nTSAyNjguNSw3MS42IEwgMjQ2LjQsOTcuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNDMgYXRvbS0zMSBhdG9tLTI2JyBkPSdNIDM2OC42LDEyNS44IEwgMzUyLjQsMTI0LjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTQzIGF0b20tMzEgYXRvbS0yNicgZD0nTSAzNTIuNCwxMjQuNCBMIDMzNi4yLDEyMy4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC00NCBhdG9tLTM3IGF0b20tMzInIGQ9J00gMzg5LjEsMTg5LjcgTCAzOTYuMCwxNzcuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNDQgYXRvbS0zNyBhdG9tLTMyJyBkPSdNIDM5Ni4wLDE3Ny4wIEwgNDAzLjAsMTY0LjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTQ0IGF0b20tMzcgYXRvbS0zMicgZD0nTSAzOTYuOCwxOTMuOSBMIDQwMi41LDE4My40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC00NCBhdG9tLTM3IGF0b20tMzInIGQ9J00gNDAyLjUsMTgzLjQgTCA0MDguMywxNzIuOScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggZD0nTSAzMDYuNywyNzQuNiBMIDMwOC4xLDI3Mi45IEwgMzA3LjQsMjcwLjgnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDI4MC45LDMwNC41IEwgMjc5LjQsMzA2LjIgTCAyNzcuMywzMDUuOCcgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMjM4LjQsMjk4LjYgTCAyMzYuMiwyOTguMiBMIDIzNS41LDI5Ni4xJyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSAyOTEuNCwyMzAuOSBMIDI5My41LDIzMS4zIEwgMjk0LjMsMjMzLjQnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDIzNi40LDE4My44IEwgMjM1LjcsMTgxLjcgTCAyMzMuNSwxODEuMycgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMTk0LjYsMTc0LjAgTCAxOTIuNSwxNzMuNiBMIDE5Mi4wLDE3NC4xJyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSA5Ny4wLDE2NC4zIEwgOTUuNywxNjIuNSBMIDkzLjksMTYzLjcnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDgzLjAsMjIxLjggTCA4NC4yLDIyMy42IEwgODYuMCwyMjIuNCcgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMjA4LjcsOTkuMSBMIDIwNi42LDk4LjcgTCAyMDUuOCw5Ni42JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSAyMTkuMiwyNS41IEwgMjIwLjcsMjMuOCBMIDIyMS40LDIzLjknIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDI3OC4yLDcyLjcgTCAyNzguNSw3My41IEwgMjc3LjEsNzUuMScgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMzM1LjcsMTIwLjkgTCAzMzYuMiwxMjMuMCBMIDMzNy4xLDEyMy4xJyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSAzMjYuNyw4Mi40IEwgMzI2LjIsODAuMiBMIDMyOC4xLDc5LjEnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDM2Mi4wLDU4LjUgTCAzNjMuOSw1Ny40IEwgMzY1LjUsNTguOCcgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMzk1LjUsODQuOCBMIDM5Ny4xLDg2LjIgTCAzOTYuOCw4Ni45JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSA0NDQuOCwxNjMuMyBMIDQ0Ny4wLDE2My4yIEwgNDQ4LjEsMTY1LjEnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDQ0OS44LDIzNy40IEwgNDQ4LjgsMjM5LjMgTCA0NDYuNiwyMzkuNCcgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gNDA3LjAsMjQwLjQgTCA0MDQuOCwyNDAuNCBMIDQwNC40LDIzOS44JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSA1MTEuNywxOTkuOCBMIDUxMy45LDE5OS43IEwgNTE0LjcsMTk5LjcnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBjbGFzcz0nYXRvbS04JyBkPSdNIDE3Mi4wIDEzMi4xClEgMTcyLjAgMTI5LjAsIDE3My41IDEyNy4zClEgMTc1LjAgMTI1LjYsIDE3Ny45IDEyNS42ClEgMTgwLjcgMTI1LjYsIDE4Mi4yIDEyNy4zClEgMTgzLjcgMTI5LjAsIDE4My43IDEzMi4xClEgMTgzLjcgMTM1LjIsIDE4Mi4yIDEzNy4wClEgMTgwLjcgMTM4LjcsIDE3Ny45IDEzOC43ClEgMTc1LjEgMTM4LjcsIDE3My41IDEzNy4wClEgMTcyLjAgMTM1LjIsIDE3Mi4wIDEzMi4xCk0gMTc3LjkgMTM3LjMKUSAxNzkuOCAxMzcuMywgMTgwLjggMTM2LjAKUSAxODEuOSAxMzQuNywgMTgxLjkgMTMyLjEKUSAxODEuOSAxMjkuNiwgMTgwLjggMTI4LjMKUSAxNzkuOCAxMjcuMSwgMTc3LjkgMTI3LjEKUSAxNzUuOSAxMjcuMSwgMTc0LjkgMTI4LjMKUSAxNzMuOCAxMjkuNiwgMTczLjggMTMyLjEKUSAxNzMuOCAxMzQuNywgMTc0LjkgMTM2LjAKUSAxNzUuOSAxMzcuMywgMTc3LjkgMTM3LjMKJyBmaWxsPScjRkY2RTZFJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTknIGQ9J00gMTYxLjAgMjAwLjYKTCAxNjUuMSAyMDcuNApRIDE2NS42IDIwOC4wLCAxNjYuMiAyMDkuMgpRIDE2Ni45IDIxMC40LCAxNjYuOSAyMTAuNQpMIDE2Ni45IDIwMC42CkwgMTY4LjYgMjAwLjYKTCAxNjguNiAyMTMuMwpMIDE2Ni45IDIxMy4zCkwgMTYyLjQgMjA2LjAKUSAxNjEuOSAyMDUuMSwgMTYxLjMgMjA0LjEKUSAxNjAuOCAyMDMuMSwgMTYwLjYgMjAyLjgKTCAxNjAuNiAyMTMuMwpMIDE1OS4wIDIxMy4zCkwgMTU5LjAgMjAwLjYKTCAxNjEuMCAyMDAuNgonIGZpbGw9JyM3MkFCRkYnLz4KPHBhdGggY2xhc3M9J2F0b20tOScgZD0nTSAxNTguOCAyMTQuNgpMIDE2MC41IDIxNC42CkwgMTYwLjUgMjIwLjAKTCAxNjcuMCAyMjAuMApMIDE2Ny4wIDIxNC42CkwgMTY4LjggMjE0LjYKTCAxNjguOCAyMjcuNApMIDE2Ny4wIDIyNy40CkwgMTY3LjAgMjIxLjUKTCAxNjAuNSAyMjEuNQpMIDE2MC41IDIyNy40CkwgMTU4LjggMjI3LjQKTCAxNTguOCAyMTQuNgonIGZpbGw9JyM3MkFCRkYnLz4KPHBhdGggY2xhc3M9J2F0b20tMTQnIGQ9J00gMTkuMyAyMDUuOApMIDI2LjkgMjA1LjgKTCAyNi45IDIwNy4zCkwgMjEuMCAyMDcuMwpMIDIxLjAgMjExLjEKTCAyNi4yIDIxMS4xCkwgMjYuMiAyMTIuNgpMIDIxLjAgMjEyLjYKTCAyMS4wIDIxOC41CkwgMTkuMyAyMTguNQpMIDE5LjMgMjA1LjgKJyBmaWxsPScjMzhERkM2Jy8+CjxwYXRoIGNsYXNzPSdhdG9tLTE1JyBkPSdNIDMwLjggMTQ0LjYKTCAzOC40IDE0NC42CkwgMzguNCAxNDYuMQpMIDMyLjUgMTQ2LjEKTCAzMi41IDE1MC4wCkwgMzcuNyAxNTAuMApMIDM3LjcgMTUxLjQKTCAzMi41IDE1MS40CkwgMzIuNSAxNTcuNApMIDMwLjggMTU3LjQKTCAzMC44IDE0NC42CicgZmlsbD0nIzM4REZDNicvPgo8cGF0aCBjbGFzcz0nYXRvbS0xNicgZD0nTSAyNjEuNSAxNDEuOQpMIDI2NS43IDE0OC43ClEgMjY2LjEgMTQ5LjMsIDI2Ni44IDE1MC41ClEgMjY3LjUgMTUxLjcsIDI2Ny41IDE1MS44CkwgMjY3LjUgMTQxLjkKTCAyNjkuMiAxNDEuOQpMIDI2OS4yIDE1NC43CkwgMjY3LjQgMTU0LjcKTCAyNjMuMCAxNDcuMwpRIDI2Mi40IDE0Ni40LCAyNjEuOSAxNDUuNApRIDI2MS4zIDE0NC40LCAyNjEuMiAxNDQuMQpMIDI2MS4yIDE1NC43CkwgMjU5LjUgMTU0LjcKTCAyNTkuNSAxNDEuOQpMIDI2MS41IDE0MS45CicgZmlsbD0nIzcyQUJGRicvPgo8cGF0aCBjbGFzcz0nYXRvbS0yMScgZD0nTSAyNjEuMSAyNS41CkwgMjY1LjIgMzIuMgpRIDI2NS43IDMyLjksIDI2Ni4zIDM0LjEKUSAyNjcuMCAzNS4zLCAyNjcuMCAzNS40CkwgMjY3LjAgMjUuNQpMIDI2OC43IDI1LjUKTCAyNjguNyAzOC4yCkwgMjY3LjAgMzguMgpMIDI2Mi41IDMwLjgKUSAyNjIuMCAzMC4wLCAyNjEuNCAyOS4wClEgMjYwLjkgMjguMCwgMjYwLjcgMjcuNwpMIDI2MC43IDM4LjIKTCAyNTkuMSAzOC4yCkwgMjU5LjEgMjUuNQpMIDI2MS4xIDI1LjUKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTIzJyBkPSdNIDE0NC45IDQyLjYKTCAxNTIuNSA0Mi42CkwgMTUyLjUgNDQuMQpMIDE0Ni42IDQ0LjEKTCAxNDYuNiA0OC4wCkwgMTUxLjkgNDguMApMIDE1MS45IDQ5LjQKTCAxNDYuNiA0OS40CkwgMTQ2LjYgNTUuNApMIDE0NC45IDU1LjQKTCAxNDQuOSA0Mi42CicgZmlsbD0nIzM4REZDNicvPgo8cGF0aCBjbGFzcz0nYXRvbS0yNScgZD0nTSAzMTYuMyAxOTguMApRIDMxNi4zIDE5NC45LCAzMTcuOCAxOTMuMgpRIDMxOS4zIDE5MS41LCAzMjIuMSAxOTEuNQpRIDMyNC45IDE5MS41LCAzMjYuNSAxOTMuMgpRIDMyOC4wIDE5NC45LCAzMjguMCAxOTguMApRIDMyOC4wIDIwMS4xLCAzMjYuNCAyMDIuOApRIDMyNC45IDIwNC42LCAzMjIuMSAyMDQuNgpRIDMxOS4zIDIwNC42LCAzMTcuOCAyMDIuOApRIDMxNi4zIDIwMS4xLCAzMTYuMyAxOTguMApNIDMyMi4xIDIwMy4xClEgMzI0LjEgMjAzLjEsIDMyNS4xIDIwMS44ClEgMzI2LjIgMjAwLjUsIDMyNi4yIDE5OC4wClEgMzI2LjIgMTk1LjUsIDMyNS4xIDE5NC4yClEgMzI0LjEgMTkyLjksIDMyMi4xIDE5Mi45ClEgMzIwLjIgMTkyLjksIDMxOS4xIDE5NC4yClEgMzE4LjEgMTk1LjQsIDMxOC4xIDE5OC4wClEgMzE4LjEgMjAwLjUsIDMxOS4xIDIwMS44ClEgMzIwLjIgMjAzLjEsIDMyMi4xIDIwMy4xCicgZmlsbD0nI0ZGNkU2RScvPgo8cGF0aCBjbGFzcz0nYXRvbS0zMCcgZD0nTSA0MzQuMiA3Ni4yClEgNDM0LjIgNzMuMSwgNDM1LjcgNzEuNApRIDQzNy4yIDY5LjcsIDQ0MC4wIDY5LjcKUSA0NDIuOCA2OS43LCA0NDQuNCA3MS40ClEgNDQ1LjkgNzMuMSwgNDQ1LjkgNzYuMgpRIDQ0NS45IDc5LjMsIDQ0NC4zIDgxLjEKUSA0NDIuOCA4Mi44LCA0NDAuMCA4Mi44ClEgNDM3LjIgODIuOCwgNDM1LjcgODEuMQpRIDQzNC4yIDc5LjMsIDQzNC4yIDc2LjIKTSA0NDAuMCA4MS40ClEgNDQyLjAgODEuNCwgNDQzLjAgODAuMQpRIDQ0NC4xIDc4LjcsIDQ0NC4xIDc2LjIKUSA0NDQuMSA3My43LCA0NDMuMCA3Mi40ClEgNDQyLjAgNzEuMiwgNDQwLjAgNzEuMgpRIDQzOC4xIDcxLjIsIDQzNy4wIDcyLjQKUSA0MzYuMCA3My43LCA0MzYuMCA3Ni4yClEgNDM2LjAgNzguOCwgNDM3LjAgODAuMQpRIDQzOC4xIDgxLjQsIDQ0MC4wIDgxLjQKJyBmaWxsPScjRkY2RTZFJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTMxJyBkPSdNIDM3Ny4zIDEyMC40CkwgMzgxLjUgMTI3LjEKUSAzODEuOSAxMjcuOCwgMzgyLjYgMTI5LjAKUSAzODMuMiAxMzAuMiwgMzgzLjMgMTMwLjMKTCAzODMuMyAxMjAuNApMIDM4NS4wIDEyMC40CkwgMzg1LjAgMTMzLjEKTCAzODMuMiAxMzMuMQpMIDM3OC43IDEyNS44ClEgMzc4LjIgMTI0LjksIDM3Ny43IDEyMy45ClEgMzc3LjEgMTIyLjksIDM3Ny4wIDEyMi42CkwgMzc3LjAgMTMzLjEKTCAzNzUuMyAxMzMuMQpMIDM3NS4zIDEyMC40CkwgMzc3LjMgMTIwLjQKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTM3JyBkPSdNIDM3OS4xIDE5Ni41CkwgMzgzLjMgMjAzLjIKUSAzODMuNyAyMDMuOSwgMzg0LjQgMjA1LjEKUSAzODUuMCAyMDYuMywgMzg1LjEgMjA2LjQKTCAzODUuMSAxOTYuNQpMIDM4Ni44IDE5Ni41CkwgMzg2LjggMjA5LjIKTCAzODUuMCAyMDkuMgpMIDM4MC41IDIwMS44ClEgMzgwLjAgMjAxLjAsIDM3OS41IDIwMC4wClEgMzc4LjkgMTk5LjAsIDM3OC44IDE5OC43CkwgMzc4LjggMjA5LjIKTCAzNzcuMSAyMDkuMgpMIDM3Ny4xIDE5Ni41CkwgMzc5LjEgMTk2LjUKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTM5JyBkPSdNIDU1NS4wIDE5Mi4zCkwgNTU5LjIgMTk5LjEKUSA1NTkuNiAxOTkuNywgNTYwLjMgMjAwLjkKUSA1NjEuMCAyMDIuMSwgNTYxLjAgMjAyLjIKTCA1NjEuMCAxOTIuMwpMIDU2Mi43IDE5Mi4zCkwgNTYyLjcgMjA1LjEKTCA1NjAuOSAyMDUuMQpMIDU1Ni41IDE5Ny43ClEgNTU1LjkgMTk2LjgsIDU1NS40IDE5NS44ClEgNTU0LjggMTk0LjgsIDU1NC43IDE5NC41CkwgNTU0LjcgMjA1LjEKTCA1NTMuMCAyMDUuMQpMIDU1My4wIDE5Mi4zCkwgNTU1LjAgMTkyLjMKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTQwJyBkPSdNIDE2Ni40IDI0OC45ClEgMTY2LjQgMjQ1LjcsIDE2Ny45IDI0NC4xClEgMTY5LjQgMjQyLjQsIDE3Mi4yIDI0Mi40ClEgMTc0LjggMjQyLjQsIDE3Ni4yIDI0NC4yCkwgMTc1LjEgMjQ1LjIKUSAxNzQuMCAyNDMuOSwgMTcyLjIgMjQzLjkKUSAxNzAuMyAyNDMuOSwgMTY5LjMgMjQ1LjEKUSAxNjguMyAyNDYuNCwgMTY4LjMgMjQ4LjkKUSAxNjguMyAyNTEuNCwgMTY5LjMgMjUyLjcKUSAxNzAuNCAyNTQuMCwgMTcyLjQgMjU0LjAKUSAxNzMuOCAyNTQuMCwgMTc1LjUgMjUzLjEKTCAxNzYuMCAyNTQuNQpRIDE3NS4zIDI1NC45LCAxNzQuMyAyNTUuMgpRIDE3My4zIDI1NS40LCAxNzIuMiAyNTUuNApRIDE2OS40IDI1NS40LCAxNjcuOSAyNTMuNwpRIDE2Ni40IDI1Mi4wLCAxNjYuNCAyNDguOQonIGZpbGw9JyM1RkU2ODInLz4KPHBhdGggY2xhc3M9J2F0b20tNDAnIGQ9J00gMTc3LjUgMjQxLjYKTCAxNzkuMiAyNDEuNgpMIDE3OS4yIDI1NS4zCkwgMTc3LjUgMjU1LjMKTCAxNzcuNSAyNDEuNgonIGZpbGw9JyM1RkU2ODInLz4KPC9zdmc+Cg==" alt="Ivosidenib 2D structure"></div>
-        <div class="dc-3d"><div class="mini-3d" id="m-ivo"></div><span class="spin-tag">α10 pocket · 3D</span></div>
+        <div class="dc-3d"><div class="mini-3d" id="m-ivo"></div><span class="spin-tag">α10 pocket</span></div>
         <div class="dc-specs">
           <div class="ds"><span>Mass · Use</span><span>583.0 Da · AML</span></div>
           <div class="ds"><span>Binding</span><span>1 copy · Ser280 H-bond</span></div>
@@ -762,7 +808,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="drug-col">
         <div class="dc-head"><span class="dc-nm"><i class="dot" style="background:var(--mol-vor)"></i>Vorasidenib</span><span class="ref-tag">PDB 6VEI</span></div>
         <div class="dc-2d"><img src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPScxLjEnIGJhc2VQcm9maWxlPSdmdWxsJwogICAgICAgICAgICAgIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycKICAgICAgICAgICAgICAgICAgICAgIHhtbG5zOnJka2l0PSdodHRwOi8vd3d3LnJka2l0Lm9yZy94bWwnCiAgICAgICAgICAgICAgICAgICAgICB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycKICAgICAgICAgICAgICAgICAgeG1sOnNwYWNlPSdwcmVzZXJ2ZScKd2lkdGg9JzQwMHB4JyBoZWlnaHQ9JzM2MXB4JyB2aWV3Qm94PScwIDAgNDAwIDM2MSc+CjwhLS0gRU5EIE9GIEhFQURFUiAtLT4KPHBhdGggY2xhc3M9J2JvbmQtMCBhdG9tLTEgYXRvbS0wJyBkPSdNIDMxMC44LDI1NS40IEwgMzExLjUsMjU1LjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTAgYXRvbS0xIGF0b20tMCcgZD0nTSAzMTEuOSwyNTEuOSBMIDMxMy4yLDI1Mi40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0wIGF0b20tMSBhdG9tLTAnIGQ9J00gMzEyLjksMjQ4LjQgTCAzMTUuMCwyNDkuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMCBhdG9tLTEgYXRvbS0wJyBkPSdNIDMxNC4wLDI0NC44IEwgMzE2LjcsMjQ1LjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTAgYXRvbS0xIGF0b20tMCcgZD0nTSAzMTUuMCwyNDEuMyBMIDMxOC40LDI0Mi43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0wIGF0b20tMSBhdG9tLTAnIGQ9J00gMzE2LjEsMjM3LjggTCAzMjAuMiwyMzkuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMCBhdG9tLTEgYXRvbS0wJyBkPSdNIDMxNy4yLDIzNC4yIEwgMzIxLjksMjM2LjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTAgYXRvbS0xIGF0b20tMCcgZD0nTSAzMTguMiwyMzAuNyBMIDMyMy42LDIzMy4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0wIGF0b20tMSBhdG9tLTAnIGQ9J00gMzE5LjMsMjI3LjIgTCAzMjUuNCwyMjkuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMCBhdG9tLTEgYXRvbS0wJyBkPSdNIDMyMC4zLDIyMy43IEwgMzI3LjEsMjI2LjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjEuM3B4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTAgYXRvbS0xIGF0b20tMCcgZD0nTSAzMjEuNCwyMjAuMSBMIDMyOC45LDIyMy4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoxLjNweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0wIGF0b20tMSBhdG9tLTAnIGQ9J00gMzIyLjUsMjE2LjYgTCAzMzAuNiwyMjAuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MS4zcHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMSBhdG9tLTEgYXRvbS0yJyBkPSdNIDMwOS43LDI1OC45IEwgMzM2LjYsMjkzLjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIgYXRvbS0yIGF0b20tMycgZD0nTSAzMzYuNiwyOTMuOCBMIDMyNC40LDMwMy4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yIGF0b20tMiBhdG9tLTMnIGQ9J00gMzI0LjQsMzAzLjIgTCAzMTIuMiwzMTIuNicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzM4REZDNjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMyBhdG9tLTIgYXRvbS00JyBkPSdNIDMzNi42LDI5My44IEwgMzM4LjYsMzA5LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTMgYXRvbS0yIGF0b20tNCcgZD0nTSAzMzguNiwzMDkuMSBMIDM0MC42LDMyNC4zJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojMzhERkM2O3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC00IGF0b20tMiBhdG9tLTUnIGQ9J00gMzM2LjYsMjkzLjggTCAzNTMuMSwyOTEuNicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNCBhdG9tLTIgYXRvbS01JyBkPSdNIDM1My4xLDI5MS42IEwgMzY5LjcsMjg5LjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiMzOERGQzY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTUgYXRvbS0xIGF0b20tNicgZD0nTSAzMDkuNywyNTguOSBMIDI5My43LDI2MS4xJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC01IGF0b20tMSBhdG9tLTYnIGQ9J00gMjkzLjcsMjYxLjEgTCAyNzcuNywyNjMuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNiBhdG9tLTYgYXRvbS03JyBkPSdNIDI1Ni4wLDI1MS42IEwgMjQ3LjcsMjQwLjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTYgYXRvbS02IGF0b20tNycgZD0nTSAyNDcuNywyNDAuNyBMIDIzOS4zLDIyOS45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC03IGF0b20tNyBhdG9tLTgnIGQ9J00gMjM5LjMsMjI5LjkgTCAyMjMuMywyMzIuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNyBhdG9tLTcgYXRvbS04JyBkPSdNIDIyMy4zLDIzMi4wIEwgMjA3LjMsMjM0LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTggYXRvbS04IGF0b20tOScgZD0nTSAxODUuNiwyMjIuNSBMIDE3Ny4yLDIxMS43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC04IGF0b20tOCBhdG9tLTknIGQ9J00gMTc3LjIsMjExLjcgTCAxNjguOSwyMDAuOCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtOCBhdG9tLTggYXRvbS05JyBkPSdNIDE5Mi42LDIxNy4yIEwgMTg1LjgsMjA4LjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTggYXRvbS04IGF0b20tOScgZD0nTSAxODUuOCwyMDguMyBMIDE3OC45LDE5OS40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC05IGF0b20tOSBhdG9tLTEwJyBkPSdNIDE2OC45LDIwMC44IEwgMTc0LjYsMTg3LjAnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTkgYXRvbS05IGF0b20tMTAnIGQ9J00gMTc0LjYsMTg3LjAgTCAxODAuMiwxNzMuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTAgYXRvbS0xMCBhdG9tLTExJyBkPSdNIDE5Ny4yLDE1OC42IEwgMjEzLjIsMTU2LjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTEwIGF0b20tMTAgYXRvbS0xMScgZD0nTSAyMTMuMiwxNTYuNCBMIDIyOS4zLDE1NC4zJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMCBhdG9tLTEwIGF0b20tMTEnIGQ9J00gMTk4LjQsMTY3LjMgTCAyMTEuOSwxNjUuNScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTAgYXRvbS0xMCBhdG9tLTExJyBkPSdNIDIxMS45LDE2NS41IEwgMjI1LjQsMTYzLjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTExIGF0b20tMTEgYXRvbS0xMicgZD0nTSAyMjkuMywxNTQuMyBMIDIzNy42LDE2NS4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMSBhdG9tLTExIGF0b20tMTInIGQ9J00gMjM3LjYsMTY1LjIgTCAyNDYuMCwxNzYuMScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTIgYXRvbS0xMSBhdG9tLTEzJyBkPSdNIDIyOS4zLDE1NC4zIEwgMjM1LjAsMTQwLjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTEyIGF0b20tMTEgYXRvbS0xMycgZD0nTSAyMzUuMCwxNDAuNSBMIDI0MC43LDEyNi43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMyBhdG9tLTEzIGF0b20tMTQnIGQ9J00gMjU3LjYsMTEyLjEgTCAyNzMuNywxMTAuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTMgYXRvbS0xMyBhdG9tLTE0JyBkPSdNIDI3My43LDExMC4wIEwgMjg5LjcsMTA3LjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE0IGF0b20tMTQgYXRvbS0xNScgZD0nTSAyODkuNywxMDcuOSBMIDMyMC4wLDE0MC4wIEwgMzEzLjAsMTQ1LjQgWicgc3R5bGU9J2ZpbGw6I0U2RTlGMDtmaWxsLXJ1bGU6ZXZlbm9kZDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6MC43cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE1IGF0b20tMTQgYXRvbS0xNicgZD0nTSAyODkuNywxMDcuOSBMIDMwNi41LDY3LjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE2IGF0b20tMTYgYXRvbS0xNycgZD0nTSAzMDYuNSw2Ny4yIEwgMjkxLjQsNjEuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTYgYXRvbS0xNiBhdG9tLTE3JyBkPSdNIDI5MS40LDYxLjAgTCAyNzYuMyw1NC43JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojMzhERkM2O3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xNyBhdG9tLTE2IGF0b20tMTgnIGQ9J00gMzA2LjUsNjcuMiBMIDMwNC40LDUxLjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE3IGF0b20tMTYgYXRvbS0xOCcgZD0nTSAzMDQuNCw1MS45IEwgMzAyLjQsMzYuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzM4REZDNjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTggYXRvbS0xNiBhdG9tLTE5JyBkPSdNIDMwNi41LDY3LjIgTCAzMjMuMCw2NS4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xOCBhdG9tLTE2IGF0b20tMTknIGQ9J00gMzIzLjAsNjUuMCBMIDMzOS42LDYyLjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiMzOERGQzY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE5IGF0b20tOSBhdG9tLTIwJyBkPSdNIDE2OC45LDIwMC44IEwgMTI1LjIsMjA2LjYnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIwIGF0b20tMjAgYXRvbS0yMScgZD0nTSAxMjUuMiwyMDYuNiBMIDEwOC40LDI0Ny4yJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yMCBhdG9tLTIwIGF0b20tMjEnIGQ9J00gMTE1LjIsMjA3LjkgTCAxMDIuMywyMzkuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjEgYXRvbS0yMSBhdG9tLTIyJyBkPSdNIDEwOC40LDI0Ny4yIEwgNjQuOCwyNTMuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjIgYXRvbS0yMiBhdG9tLTIzJyBkPSdNIDY0LjgsMjUzLjAgTCAzOC4wLDIxOC4xJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yMiBhdG9tLTIyIGF0b20tMjMnIGQ9J00gNjguNywyNDMuNiBMIDQ4LjEsMjE2LjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSAzOC4wLDIxOC4xIEwgNTQuOCwxNzcuNScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjQgYXRvbS0yNCBhdG9tLTI1JyBkPSdNIDU0LjgsMTc3LjUgTCA3MC44LDE3NS4zJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNCBhdG9tLTI0IGF0b20tMjUnIGQ9J00gNzAuOCwxNzUuMyBMIDg2LjksMTczLjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI0IGF0b20tMjQgYXRvbS0yNScgZD0nTSA2MS4wLDE4NS41IEwgNzQuNSwxODMuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjQgYXRvbS0yNCBhdG9tLTI1JyBkPSdNIDc0LjUsMTgzLjcgTCA4OC4wLDE4MS45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNSBhdG9tLTI0IGF0b20tMjYnIGQ9J00gNTQuOCwxNzcuNSBMIDQ1LjIsMTY1LjAnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI1IGF0b20tMjQgYXRvbS0yNicgZD0nTSA0NS4yLDE2NS4wIEwgMzUuNSwxNTIuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzVGRTY4MjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjYgYXRvbS0xMiBhdG9tLTcnIGQ9J00gMjUwLjcsMjAyLjMgTCAyNDUuMCwyMTYuMScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjYgYXRvbS0xMiBhdG9tLTcnIGQ9J00gMjQ1LjAsMjE2LjEgTCAyMzkuMywyMjkuOScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjYgYXRvbS0xMiBhdG9tLTcnIGQ9J00gMjQyLjYsMTk4LjkgTCAyMzcuOCwyMTAuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjYgYXRvbS0xMiBhdG9tLTcnIGQ9J00gMjM3LjgsMjEwLjQgTCAyMzMuMSwyMjEuOCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjcgYXRvbS0yNSBhdG9tLTIwJyBkPSdNIDEwOC41LDE4NC44IEwgMTE2LjksMTk1LjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI3IGF0b20tMjUgYXRvbS0yMCcgZD0nTSAxMTYuOSwxOTUuNyBMIDEyNS4yLDIwNi42JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBkPSdNIDMxMS4xLDI2MC43IEwgMzA5LjcsMjU4LjkgTCAzMDguOSwyNTkuMScgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMjg4LjksMTA4LjAgTCAyODkuNywxMDcuOSBMIDI5MC41LDEwNS44JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSAxMDkuMywyNDUuMiBMIDEwOC40LDI0Ny4yIEwgMTA2LjMsMjQ3LjUnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDY3LjAsMjUyLjcgTCA2NC44LDI1My4wIEwgNjMuNSwyNTEuMycgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMzkuNCwyMTkuOSBMIDM4LjAsMjE4LjEgTCAzOC45LDIxNi4xJyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggY2xhc3M9J2F0b20tMycgZD0nTSAyOTcuOSAzMTQuMwpMIDMwNS41IDMxNC4zCkwgMzA1LjUgMzE1LjcKTCAyOTkuNiAzMTUuNwpMIDI5OS42IDMxOS42CkwgMzA0LjggMzE5LjYKTCAzMDQuOCAzMjEuMQpMIDI5OS42IDMyMS4xCkwgMjk5LjYgMzI3LjAKTCAyOTcuOSAzMjcuMApMIDI5Ny45IDMxNC4zCicgZmlsbD0nIzM4REZDNicvPgo8cGF0aCBjbGFzcz0nYXRvbS00JyBkPSdNIDMzOC42IDMzMS4xCkwgMzQ2LjEgMzMxLjEKTCAzNDYuMSAzMzIuNQpMIDM0MC4zIDMzMi41CkwgMzQwLjMgMzM2LjQKTCAzNDUuNSAzMzYuNApMIDM0NS41IDMzNy45CkwgMzQwLjMgMzM3LjkKTCAzNDAuMyAzNDMuOApMIDMzOC42IDM0My44CkwgMzM4LjYgMzMxLjEKJyBmaWxsPScjMzhERkM2Jy8+CjxwYXRoIGNsYXNzPSdhdG9tLTUnIGQ9J00gMzc2LjQgMjgxLjcKTCAzODQuMCAyODEuNwpMIDM4NC4wIDI4My4xCkwgMzc4LjEgMjgzLjEKTCAzNzguMSAyODcuMApMIDM4My4zIDI4Ny4wCkwgMzgzLjMgMjg4LjUKTCAzNzguMSAyODguNQpMIDM3OC4xIDI5NC40CkwgMzc2LjQgMjk0LjQKTCAzNzYuNCAyODEuNwonIGZpbGw9JyMzOERGQzYnLz4KPHBhdGggY2xhc3M9J2F0b20tNicgZD0nTSAyNDguOCAyNTguNApMIDI1MC41IDI1OC40CkwgMjUwLjUgMjYzLjgKTCAyNTcuMSAyNjMuOApMIDI1Ny4xIDI1OC40CkwgMjU4LjggMjU4LjQKTCAyNTguOCAyNzEuMQpMIDI1Ny4xIDI3MS4xCkwgMjU3LjEgMjY1LjIKTCAyNTAuNSAyNjUuMgpMIDI1MC41IDI3MS4xCkwgMjQ4LjggMjcxLjEKTCAyNDguOCAyNTguNAonIGZpbGw9JyM3MkFCRkYnLz4KPHBhdGggY2xhc3M9J2F0b20tNicgZD0nTSAyNjMuMyAyNTguNApMIDI2Ny41IDI2NS4xClEgMjY3LjkgMjY1LjgsIDI2OC42IDI2Ny4wClEgMjY5LjIgMjY4LjIsIDI2OS4zIDI2OC4zCkwgMjY5LjMgMjU4LjQKTCAyNzEuMCAyNTguNApMIDI3MS4wIDI3MS4xCkwgMjY5LjIgMjcxLjEKTCAyNjQuNyAyNjMuNwpRIDI2NC4yIDI2Mi45LCAyNjMuNiAyNjEuOQpRIDI2My4xIDI2MC45LCAyNjIuOSAyNjAuNgpMIDI2Mi45IDI3MS4xCkwgMjYxLjMgMjcxLjEKTCAyNjEuMyAyNTguNApMIDI2My4zIDI1OC40CicgZmlsbD0nIzcyQUJGRicvPgo8cGF0aCBjbGFzcz0nYXRvbS04JyBkPSdNIDE5Mi45IDIyOS4zCkwgMTk3LjAgMjM2LjAKUSAxOTcuNSAyMzYuNywgMTk4LjEgMjM3LjkKUSAxOTguOCAyMzkuMSwgMTk4LjggMjM5LjIKTCAxOTguOCAyMjkuMwpMIDIwMC41IDIyOS4zCkwgMjAwLjUgMjQyLjAKTCAxOTguOCAyNDIuMApMIDE5NC4zIDIzNC42ClEgMTkzLjggMjMzLjgsIDE5My4yIDIzMi44ClEgMTkyLjcgMjMxLjgsIDE5Mi41IDIzMS41CkwgMTkyLjUgMjQyLjAKTCAxOTAuOSAyNDIuMApMIDE5MC45IDIyOS4zCkwgMTkyLjkgMjI5LjMKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTEwJyBkPSdNIDE4Mi44IDE1My43CkwgMTg3LjAgMTYwLjUKUSAxODcuNCAxNjEuMiwgMTg4LjEgMTYyLjQKUSAxODguOCAxNjMuNiwgMTg4LjggMTYzLjYKTCAxODguOCAxNTMuNwpMIDE5MC41IDE1My43CkwgMTkwLjUgMTY2LjUKTCAxODguNyAxNjYuNQpMIDE4NC4zIDE1OS4xClEgMTgzLjcgMTU4LjIsIDE4My4yIDE1Ny4yClEgMTgyLjYgMTU2LjMsIDE4Mi41IDE1NS45CkwgMTgyLjUgMTY2LjUKTCAxODAuOCAxNjYuNQpMIDE4MC44IDE1My43CkwgMTgyLjggMTUzLjcKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTEyJyBkPSdNIDI1My4zIDE4Mi44CkwgMjU3LjUgMTg5LjYKUSAyNTcuOSAxOTAuMiwgMjU4LjUgMTkxLjQKUSAyNTkuMiAxOTIuNiwgMjU5LjIgMTkyLjcKTCAyNTkuMiAxODIuOApMIDI2MC45IDE4Mi44CkwgMjYwLjkgMTk1LjYKTCAyNTkuMiAxOTUuNgpMIDI1NC43IDE4OC4yClEgMjU0LjIgMTg3LjMsIDI1My42IDE4Ni4zClEgMjUzLjEgMTg1LjMsIDI1Mi45IDE4NS4wCkwgMjUyLjkgMTk1LjYKTCAyNTEuMyAxOTUuNgpMIDI1MS4zIDE4Mi44CkwgMjUzLjMgMTgyLjgKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTEzJyBkPSdNIDIyOC43IDEwNy4zCkwgMjMwLjUgMTA3LjMKTCAyMzAuNSAxMTIuNwpMIDIzNy4wIDExMi43CkwgMjM3LjAgMTA3LjMKTCAyMzguNyAxMDcuMwpMIDIzOC43IDEyMC4wCkwgMjM3LjAgMTIwLjAKTCAyMzcuMCAxMTQuMQpMIDIzMC41IDExNC4xCkwgMjMwLjUgMTIwLjAKTCAyMjguNyAxMjAuMApMIDIyOC43IDEwNy4zCicgZmlsbD0nIzcyQUJGRicvPgo8cGF0aCBjbGFzcz0nYXRvbS0xMycgZD0nTSAyNDMuMiAxMDcuMwpMIDI0Ny40IDExNC4wClEgMjQ3LjggMTE0LjcsIDI0OC41IDExNS45ClEgMjQ5LjIgMTE3LjEsIDI0OS4yIDExNy4yCkwgMjQ5LjIgMTA3LjMKTCAyNTAuOSAxMDcuMwpMIDI1MC45IDEyMC4wCkwgMjQ5LjEgMTIwLjAKTCAyNDQuNyAxMTIuNgpRIDI0NC4xIDExMS44LCAyNDMuNiAxMTAuOApRIDI0My4wIDEwOS44LCAyNDIuOSAxMDkuNQpMIDI0Mi45IDEyMC4wCkwgMjQxLjIgMTIwLjAKTCAyNDEuMiAxMDcuMwpMIDI0My4yIDEwNy4zCicgZmlsbD0nIzcyQUJGRicvPgo8cGF0aCBjbGFzcz0nYXRvbS0xNycgZD0nTSAyNjIuMCA0NC4wCkwgMjY5LjYgNDQuMApMIDI2OS42IDQ1LjUKTCAyNjMuNyA0NS41CkwgMjYzLjcgNDkuMwpMIDI2OC45IDQ5LjMKTCAyNjguOSA1MC44CkwgMjYzLjcgNTAuOApMIDI2My43IDU2LjgKTCAyNjIuMCA1Ni44CkwgMjYyLjAgNDQuMAonIGZpbGw9JyMzOERGQzYnLz4KPHBhdGggY2xhc3M9J2F0b20tMTgnIGQ9J00gMjk2LjkgMTcuMgpMIDMwNC41IDE3LjIKTCAzMDQuNSAxOC42CkwgMjk4LjYgMTguNgpMIDI5OC42IDIyLjUKTCAzMDMuOCAyMi41CkwgMzAzLjggMjQuMApMIDI5OC42IDI0LjAKTCAyOTguNiAyOS45CkwgMjk2LjkgMjkuOQpMIDI5Ni45IDE3LjIKJyBmaWxsPScjMzhERkM2Jy8+CjxwYXRoIGNsYXNzPSdhdG9tLTE5JyBkPSdNIDM0Ni4zIDU1LjAKTCAzNTMuOSA1NS4wCkwgMzUzLjkgNTYuNQpMIDM0OC4wIDU2LjUKTCAzNDguMCA2MC4zCkwgMzUzLjIgNjAuMwpMIDM1My4yIDYxLjgKTCAzNDguMCA2MS44CkwgMzQ4LjAgNjcuOApMIDM0Ni4zIDY3LjgKTCAzNDYuMyA1NS4wCicgZmlsbD0nIzM4REZDNicvPgo8cGF0aCBjbGFzcz0nYXRvbS0yNScgZD0nTSA5NS42IDE2NS4zCkwgOTkuOCAxNzIuMQpRIDEwMC4yIDE3Mi43LCAxMDAuOSAxNzMuOQpRIDEwMS41IDE3NS4xLCAxMDEuNiAxNzUuMgpMIDEwMS42IDE2NS4zCkwgMTAzLjMgMTY1LjMKTCAxMDMuMyAxNzguMApMIDEwMS41IDE3OC4wCkwgOTcuMCAxNzAuNwpRIDk2LjUgMTY5LjgsIDk2LjAgMTY4LjgKUSA5NS40IDE2Ny44LCA5NS4yIDE2Ny41CkwgOTUuMiAxNzguMApMIDkzLjYgMTc4LjAKTCA5My42IDE2NS4zCkwgOTUuNiAxNjUuMwonIGZpbGw9JyM3MkFCRkYnLz4KPHBhdGggY2xhc3M9J2F0b20tMjYnIGQ9J00gMTYuMCAxNDMuMApRIDE2LjAgMTM5LjksIDE3LjUgMTM4LjIKUSAxOS4wIDEzNi41LCAyMS44IDEzNi41ClEgMjQuNSAxMzYuNSwgMjUuOSAxMzguNApMIDI0LjcgMTM5LjQKUSAyMy42IDEzOC4wLCAyMS44IDEzOC4wClEgMTkuOSAxMzguMCwgMTguOSAxMzkuMwpRIDE3LjkgMTQwLjYsIDE3LjkgMTQzLjAKUSAxNy45IDE0NS42LCAxOC45IDE0Ni45ClEgMjAuMCAxNDguMiwgMjIuMCAxNDguMgpRIDIzLjQgMTQ4LjIsIDI1LjEgMTQ3LjMKTCAyNS42IDE0OC43ClEgMjQuOSAxNDkuMSwgMjMuOSAxNDkuMwpRIDIyLjkgMTQ5LjYsIDIxLjggMTQ5LjYKUSAxOS4wIDE0OS42LCAxNy41IDE0Ny45ClEgMTYuMCAxNDYuMiwgMTYuMCAxNDMuMAonIGZpbGw9JyM1RkU2ODInLz4KPHBhdGggY2xhc3M9J2F0b20tMjYnIGQ9J00gMjcuMiAxMzUuOApMIDI4LjggMTM1LjgKTCAyOC44IDE0OS40CkwgMjcuMiAxNDkuNApMIDI3LjIgMTM1LjgKJyBmaWxsPScjNUZFNjgyJy8+Cjwvc3ZnPgo=" alt="Vorasidenib 2D structure"></div>
-        <div class="dc-3d"><div class="mini-3d" id="m-vor"></div><span class="spin-tag">α10 pocket · 3D</span></div>
+        <div class="dc-3d"><div class="mini-3d" id="m-vor"></div><span class="spin-tag">α10 pocket</span></div>
         <div class="dc-specs">
           <div class="ds"><span>Mass · Use</span><span>414.7 Da · Glioma</span></div>
           <div class="ds"><span>Binding</span><span>1 copy · bridges Gln277</span></div>
@@ -772,7 +818,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="drug-col">
         <div class="dc-head"><span class="dc-nm"><i class="dot" style="background:var(--mol-olu)"></i>Olutasidenib</span><span class="ref-tag">PDB 6U4J</span></div>
         <div class="dc-2d"><img src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPScxLjEnIGJhc2VQcm9maWxlPSdmdWxsJwogICAgICAgICAgICAgIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycKICAgICAgICAgICAgICAgICAgICAgIHhtbG5zOnJka2l0PSdodHRwOi8vd3d3LnJka2l0Lm9yZy94bWwnCiAgICAgICAgICAgICAgICAgICAgICB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycKICAgICAgICAgICAgICAgICAgeG1sOnNwYWNlPSdwcmVzZXJ2ZScKd2lkdGg9JzUxM3B4JyBoZWlnaHQ9JzE4NnB4JyB2aWV3Qm94PScwIDAgNTEzIDE4Nic+CjwhLS0gRU5EIE9GIEhFQURFUiAtLT4KPHBhdGggY2xhc3M9J2JvbmQtMCBhdG9tLTEgYXRvbS0wJyBkPSdNIDI2NC41LDczLjIgTCAyNTAuNywzMS4xIEwgMjU5LjMsMjkuMyBaJyBzdHlsZT0nZmlsbDojRTZFOUYwO2ZpbGwtcnVsZTpldmVub2RkO2ZpbGwtb3BhY2l0eToxO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDowLjdweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggY2xhc3M9J2JvbmQtMSBhdG9tLTEgYXRvbS0yJyBkPSdNIDI2NC41LDczLjIgTCAzMDYuNCw4Ni40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yIGF0b20tMiBhdG9tLTMnIGQ9J00gMzA2LjQsODYuNCBMIDMzOC45LDU2LjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIgYXRvbS0yIGF0b20tMycgZD0nTSAzMTYuMSw4OS41IEwgMzQxLjEsNjYuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMyBhdG9tLTMgYXRvbS00JyBkPSdNIDMzOC45LDU2LjggTCAzODAuOCw3MC4xJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC00IGF0b20tNCBhdG9tLTUnIGQ9J00gMzgwLjgsNzAuMSBMIDQxMy4zLDQwLjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTUgYXRvbS01IGF0b20tNicgZD0nTSA0MTMuMyw0MC40IEwgNDU1LjMsNTMuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtNSBhdG9tLTUgYXRvbS02JyBkPSdNIDQxNS41LDUwLjMgTCA0NDcuOCw2MC41JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC02IGF0b20tNiBhdG9tLTcnIGQ9J00gNDU1LjMsNTMuNyBMIDQ2NC43LDk2LjYnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTcgYXRvbS03IGF0b20tOCcgZD0nTSA0NjQuNyw5Ni42IEwgNDMyLjIsMTI2LjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTcgYXRvbS03IGF0b20tOCcgZD0nTSA0NTUuMCw5My42IEwgNDMwLjAsMTE2LjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTggYXRvbS04IGF0b20tOScgZD0nTSA0MzIuMiwxMjYuMyBMIDM5MC4zLDExMy4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC05IGF0b20tOSBhdG9tLTEwJyBkPSdNIDM5MC4zLDExMy4wIEwgMzc5LjgsMTIyLjYnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTkgYXRvbS05IGF0b20tMTAnIGQ9J00gMzc5LjgsMTIyLjYgTCAzNjkuNCwxMzIuMScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTAgYXRvbS0xMCBhdG9tLTExJyBkPSdNIDM0Ni4yLDEzOS4wIEwgMzMxLjEsMTM0LjInIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTEwIGF0b20tMTAgYXRvbS0xMScgZD0nTSAzMzEuMSwxMzQuMiBMIDMxNS45LDEyOS40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMSBhdG9tLTExIGF0b20tMTInIGQ9J00gMzE0LjgsMTI0LjUgTCAzMDMuOSwxMzQuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTEgYXRvbS0xMSBhdG9tLTEyJyBkPSdNIDMwMy45LDEzNC40IEwgMjkzLjAsMTQ0LjQnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNGRjZFNkU7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTExIGF0b20tMTEgYXRvbS0xMicgZD0nTSAzMjAuNywxMzEuMCBMIDMwOS44LDE0MC45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMSBhdG9tLTExIGF0b20tMTInIGQ9J00gMzA5LjgsMTQwLjkgTCAyOTguOSwxNTAuOScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0ZGNkU2RTtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTIgYXRvbS02IGF0b20tMTMnIGQ9J00gNDU1LjMsNTMuNyBMIDQ2NS43LDQ0LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTEyIGF0b20tNiBhdG9tLTEzJyBkPSdNIDQ2NS43LDQ0LjEgTCA0NzYuMSwzNC42JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNUZFNjgyO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xMyBhdG9tLTEgYXRvbS0xNCcgZD0nTSAyNjQuNSw3My4yIEwgMjU0LjAsODIuNycgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTMgYXRvbS0xIGF0b20tMTQnIGQ9J00gMjU0LjAsODIuNyBMIDI0My41LDkyLjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE0IGF0b20tMTQgYXRvbS0xNScgZD0nTSAyMjAuNCw5OS4yIEwgMjA1LjIsOTQuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6IzcyQUJGRjtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTQgYXRvbS0xNCBhdG9tLTE1JyBkPSdNIDIwNS4yLDk0LjQgTCAxOTAuMCw4OS42JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xNSBhdG9tLTE1IGF0b20tMTYnIGQ9J00gMTkwLjAsODkuNiBMIDE4MC42LDQ2LjYnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE1IGF0b20tMTUgYXRvbS0xNicgZD0nTSAxODAuNCw4Ni41IEwgMTczLjEsNTMuNScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTYgYXRvbS0xNiBhdG9tLTE3JyBkPSdNIDE4MC42LDQ2LjYgTCAxMzguNiwzMy4zJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xNyBhdG9tLTE3IGF0b20tMTgnIGQ9J00gMTM4LjYsMzMuMyBMIDEwNi4xLDYzLjAnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE3IGF0b20tMTcgYXRvbS0xOCcgZD0nTSAxNDAuOCw0My4yIEwgMTE1LjgsNjYuMScgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMTggYXRvbS0xOCBhdG9tLTE5JyBkPSdNIDEwNi4xLDYzLjAgTCAxMDkuNCw3Ny45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xOCBhdG9tLTE4IGF0b20tMTknIGQ9J00gMTA5LjQsNzcuOSBMIDExMi43LDkyLjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTE5IGF0b20tMTkgYXRvbS0yMCcgZD0nTSAxMjcuMiwxMDkuNiBMIDE0Mi40LDExNC40JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojNzJBQkZGO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0xOSBhdG9tLTE5IGF0b20tMjAnIGQ9J00gMTQyLjQsMTE0LjQgTCAxNTcuNSwxMTkuMicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjAgYXRvbS0yMCBhdG9tLTIxJyBkPSdNIDE1Mi43LDExNy43IEwgMTU2LjMsMTMzLjgnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIwIGF0b20tMjAgYXRvbS0yMScgZD0nTSAxNTYuMywxMzMuOCBMIDE1OS44LDE1MC4wJyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRkY2RTZFO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yMCBhdG9tLTIwIGF0b20tMjEnIGQ9J00gMTYxLjMsMTE1LjggTCAxNjQuOSwxMzIuMCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjAgYXRvbS0yMCBhdG9tLTIxJyBkPSdNIDE2NC45LDEzMi4wIEwgMTY4LjQsMTQ4LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNGRjZFNkU7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIxIGF0b20tMTkgYXRvbS0yMicgZD0nTSAxMDQuMCwxMTYuNSBMIDkzLjYsMTI2LjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIxIGF0b20tMTkgYXRvbS0yMicgZD0nTSA5My42LDEyNi4xIEwgODMuMSwxMzUuNicgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjIgYXRvbS0xOCBhdG9tLTIzJyBkPSdNIDEwNi4xLDYzLjAgTCA2NC4yLDQ5LjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSA2NC4yLDQ5LjcgTCA0OS4wLDQ0LjknIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSA0OS4wLDQ0LjkgTCAzMy44LDQwLjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSA2MS41LDU4LjEgTCA0Ni4zLDUzLjMnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSA0Ni4zLDUzLjMgTCAzMS4yLDQ4LjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSA2Ni44LDQxLjMgTCA1MS43LDM2LjUnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTIzIGF0b20tMjMgYXRvbS0yNCcgZD0nTSA1MS43LDM2LjUgTCAzNi41LDMxLjcnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiM3MkFCRkY7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI0IGF0b20tMTEgYXRvbS0yJyBkPSdNIDMxNS45LDEyOS40IEwgMzA2LjQsODYuNCcgc3R5bGU9J2ZpbGw6bm9uZTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW9wYWNpdHk6MScgLz4KPHBhdGggY2xhc3M9J2JvbmQtMjUgYXRvbS05IGF0b20tNCcgZD0nTSAzOTAuMywxMTMuMCBMIDM4MC44LDcwLjEnIHN0eWxlPSdmaWxsOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1vcGFjaXR5OjEnIC8+CjxwYXRoIGNsYXNzPSdib25kLTI1IGF0b20tOSBhdG9tLTQnIGQ9J00gMzgwLjYsMTEwLjAgTCAzNzMuMyw3Ni45JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBjbGFzcz0nYm9uZC0yNiBhdG9tLTIwIGF0b20tMTUnIGQ9J00gMTU3LjUsMTE5LjIgTCAxOTAuMCw4OS42JyBzdHlsZT0nZmlsbDpub25lO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2Utb3BhY2l0eToxJyAvPgo8cGF0aCBkPSdNIDI2Ni41LDczLjggTCAyNjQuNSw3My4yIEwgMjYzLjksNzMuNicgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMzM3LjMsNTguMyBMIDMzOC45LDU2LjggTCAzNDEuMCw1Ny40JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSA0MTEuNyw0MS45IEwgNDEzLjMsNDAuNCBMIDQxNS40LDQxLjAnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDQ2NC4yLDk0LjUgTCA0NjQuNyw5Ni42IEwgNDYzLjEsOTguMScgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gNDMzLjksMTI0LjggTCA0MzIuMiwxMjYuMyBMIDQzMC4xLDEyNS42JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSAzMTYuNiwxMjkuNyBMIDMxNS45LDEyOS40IEwgMzE1LjQsMTI3LjMnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDE4MS4wLDQ4LjcgTCAxODAuNiw0Ni42IEwgMTc4LjUsNDUuOScgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGQ9J00gMTQwLjcsMzQuMCBMIDEzOC42LDMzLjMgTCAxMzcuMCwzNC44JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojRTZFOUYwO3N0cm9rZS13aWR0aDoyLjZweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2Utb3BhY2l0eToxOycgLz4KPHBhdGggZD0nTSAxNTYuOCwxMTkuMCBMIDE1Ny41LDExOS4yIEwgMTU5LjIsMTE3LjgnIHN0eWxlPSdmaWxsOm5vbmU7c3Ryb2tlOiNFNkU5RjA7c3Ryb2tlLXdpZHRoOjIuNnB4O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1vcGFjaXR5OjE7JyAvPgo8cGF0aCBkPSdNIDY2LjMsNTAuNCBMIDY0LjIsNDkuNyBMIDYzLjQsNDkuNScgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6I0U2RTlGMDtzdHJva2Utd2lkdGg6Mi42cHg7c3Ryb2tlLWxpbmVjYXA6YnV0dDtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLW9wYWNpdHk6MTsnIC8+CjxwYXRoIGNsYXNzPSdhdG9tLTEwJyBkPSdNIDM1NS4wIDEzNi4zCkwgMzU5LjIgMTQzLjEKUSAzNTkuNiAxNDMuOCwgMzYwLjIgMTQ1LjAKUSAzNjAuOSAxNDYuMiwgMzYwLjkgMTQ2LjIKTCAzNjAuOSAxMzYuMwpMIDM2Mi42IDEzNi4zCkwgMzYyLjYgMTQ5LjEKTCAzNjAuOSAxNDkuMQpMIDM1Ni40IDE0MS43ClEgMzU1LjkgMTQwLjgsIDM1NS4zIDEzOS44ClEgMzU0LjggMTM4LjksIDM1NC42IDEzOC42CkwgMzU0LjYgMTQ5LjEKTCAzNTMuMCAxNDkuMQpMIDM1My4wIDEzNi4zCkwgMzU1LjAgMTM2LjMKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTEwJyBkPSdNIDM1Mi44IDE1MC40CkwgMzU0LjYgMTUwLjQKTCAzNTQuNiAxNTUuOApMIDM2MS4xIDE1NS44CkwgMzYxLjEgMTUwLjQKTCAzNjIuOCAxNTAuNApMIDM2Mi44IDE2My4xCkwgMzYxLjEgMTYzLjEKTCAzNjEuMSAxNTcuMgpMIDM1NC42IDE1Ny4yCkwgMzU0LjYgMTYzLjEKTCAzNTIuOCAxNjMuMQpMIDM1Mi44IDE1MC40CicgZmlsbD0nIzcyQUJGRicvPgo8cGF0aCBjbGFzcz0nYXRvbS0xMicgZD0nTSAyNzcuNSAxNTkuMQpRIDI3Ny41IDE1Ni4xLCAyNzkuMCAxNTQuNApRIDI4MC42IDE1Mi43LCAyODMuNCAxNTIuNwpRIDI4Ni4yIDE1Mi43LCAyODcuNyAxNTQuNApRIDI4OS4yIDE1Ni4xLCAyODkuMiAxNTkuMQpRIDI4OS4yIDE2Mi4yLCAyODcuNyAxNjQuMApRIDI4Ni4yIDE2NS43LCAyODMuNCAxNjUuNwpRIDI4MC42IDE2NS43LCAyNzkuMCAxNjQuMApRIDI3Ny41IDE2Mi4zLCAyNzcuNSAxNTkuMQpNIDI4My40IDE2NC4zClEgMjg1LjMgMTY0LjMsIDI4Ni40IDE2My4wClEgMjg3LjQgMTYxLjcsIDI4Ny40IDE1OS4xClEgMjg3LjQgMTU2LjYsIDI4Ni40IDE1NS40ClEgMjg1LjMgMTU0LjEsIDI4My40IDE1NC4xClEgMjgxLjQgMTU0LjEsIDI4MC40IDE1NS40ClEgMjc5LjMgMTU2LjYsIDI3OS4zIDE1OS4xClEgMjc5LjMgMTYxLjcsIDI4MC40IDE2My4wClEgMjgxLjQgMTY0LjMsIDI4My40IDE2NC4zCicgZmlsbD0nI0ZGNkU2RScvPgo8cGF0aCBjbGFzcz0nYXRvbS0xMycgZD0nTSA0ODIuOCAyNC40ClEgNDgyLjggMjEuMiwgNDg0LjMgMTkuNgpRIDQ4NS44IDE3LjksIDQ4OC42IDE3LjkKUSA0OTEuMiAxNy45LCA0OTIuNiAxOS44CkwgNDkxLjQgMjAuNwpRIDQ5MC40IDE5LjQsIDQ4OC42IDE5LjQKUSA0ODYuNyAxOS40LCA0ODUuNyAyMC43ClEgNDg0LjYgMjIuMCwgNDg0LjYgMjQuNApRIDQ4NC42IDI2LjksIDQ4NS43IDI4LjIKUSA0ODYuNyAyOS41LCA0ODguOCAyOS41ClEgNDkwLjIgMjkuNSwgNDkxLjggMjguNwpMIDQ5Mi4zIDMwLjAKUSA0OTEuNyAzMC41LCA0OTAuNyAzMC43ClEgNDg5LjcgMzEuMCwgNDg4LjUgMzEuMApRIDQ4NS44IDMxLjAsIDQ4NC4zIDI5LjMKUSA0ODIuOCAyNy42LCA0ODIuOCAyNC40CicgZmlsbD0nIzVGRTY4MicvPgo8cGF0aCBjbGFzcz0nYXRvbS0xMycgZD0nTSA0OTMuOSAxNy4xCkwgNDk1LjYgMTcuMQpMIDQ5NS42IDMwLjgKTCA0OTMuOSAzMC44CkwgNDkzLjkgMTcuMQonIGZpbGw9JyM1RkU2ODInLz4KPHBhdGggY2xhc3M9J2F0b20tMTQnIGQ9J00gMjI5LjIgOTYuNQpMIDIzMy4zIDEwMy4yClEgMjMzLjcgMTAzLjksIDIzNC40IDEwNS4xClEgMjM1LjEgMTA2LjMsIDIzNS4xIDEwNi40CkwgMjM1LjEgOTYuNQpMIDIzNi44IDk2LjUKTCAyMzYuOCAxMDkuMgpMIDIzNS4xIDEwOS4yCkwgMjMwLjYgMTAxLjgKUSAyMzAuMSAxMDEuMCwgMjI5LjUgMTAwLjAKUSAyMjkuMCA5OS4wLCAyMjguOCA5OC43CkwgMjI4LjggMTA5LjIKTCAyMjcuMSAxMDkuMgpMIDIyNy4xIDk2LjUKTCAyMjkuMiA5Ni41CicgZmlsbD0nIzcyQUJGRicvPgo8cGF0aCBjbGFzcz0nYXRvbS0xNCcgZD0nTSAyMjcuMCAxMTAuNQpMIDIyOC43IDExMC41CkwgMjI4LjcgMTE1LjkKTCAyMzUuMiAxMTUuOQpMIDIzNS4yIDExMC41CkwgMjM3LjAgMTEwLjUKTCAyMzcuMCAxMjMuMgpMIDIzNS4yIDEyMy4yCkwgMjM1LjIgMTE3LjQKTCAyMjguNyAxMTcuNApMIDIyOC43IDEyMy4yCkwgMjI3LjAgMTIzLjIKTCAyMjcuMCAxMTAuNQonIGZpbGw9JyM3MkFCRkYnLz4KPHBhdGggY2xhc3M9J2F0b20tMTknIGQ9J00gMTEyLjggOTkuNgpMIDExNy4wIDEwNi4zClEgMTE3LjQgMTA3LjAsIDExOC4wIDEwOC4yClEgMTE4LjcgMTA5LjQsIDExOC43IDEwOS41CkwgMTE4LjcgOTkuNgpMIDEyMC40IDk5LjYKTCAxMjAuNCAxMTIuMwpMIDExOC43IDExMi4zCkwgMTE0LjIgMTA1LjAKUSAxMTMuNyAxMDQuMSwgMTEzLjEgMTAzLjEKUSAxMTIuNiAxMDIuMSwgMTEyLjQgMTAxLjgKTCAxMTIuNCAxMTIuMwpMIDExMC44IDExMi4zCkwgMTEwLjggOTkuNgpMIDExMi44IDk5LjYKJyBmaWxsPScjNzJBQkZGJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTIxJyBkPSdNIDE2MS4yIDE2Mi4zClEgMTYxLjIgMTU5LjIsIDE2Mi43IDE1Ny41ClEgMTY0LjIgMTU1LjgsIDE2Ny4wIDE1NS44ClEgMTY5LjggMTU1LjgsIDE3MS40IDE1Ny41ClEgMTcyLjkgMTU5LjIsIDE3Mi45IDE2Mi4zClEgMTcyLjkgMTY1LjMsIDE3MS4zIDE2Ny4xClEgMTY5LjggMTY4LjksIDE2Ny4wIDE2OC45ClEgMTY0LjIgMTY4LjksIDE2Mi43IDE2Ny4xClEgMTYxLjIgMTY1LjQsIDE2MS4yIDE2Mi4zCk0gMTY3LjAgMTY3LjQKUSAxNjkuMCAxNjcuNCwgMTcwLjAgMTY2LjEKUSAxNzEuMSAxNjQuOCwgMTcxLjEgMTYyLjMKUSAxNzEuMSAxNTkuNywgMTcwLjAgMTU4LjUKUSAxNjkuMCAxNTcuMiwgMTY3LjAgMTU3LjIKUSAxNjUuMSAxNTcuMiwgMTY0LjAgMTU4LjUKUSAxNjMuMCAxNTkuNywgMTYzLjAgMTYyLjMKUSAxNjMuMCAxNjQuOCwgMTY0LjAgMTY2LjEKUSAxNjUuMSAxNjcuNCwgMTY3LjAgMTY3LjQKJyBmaWxsPScjRkY2RTZFJy8+CjxwYXRoIGNsYXNzPSdhdG9tLTI0JyBkPSdNIDE5LjQgMzAuMApMIDIzLjYgMzYuOApRIDI0LjAgMzcuNSwgMjQuNyAzOC43ClEgMjUuNCAzOS45LCAyNS40IDM5LjkKTCAyNS40IDMwLjAKTCAyNy4xIDMwLjAKTCAyNy4xIDQyLjgKTCAyNS4zIDQyLjgKTCAyMC45IDM1LjQKUSAyMC4zIDM0LjUsIDE5LjggMzMuNgpRIDE5LjIgMzIuNiwgMTkuMSAzMi4zCkwgMTkuMSA0Mi44CkwgMTcuNCA0Mi44CkwgMTcuNCAzMC4wCkwgMTkuNCAzMC4wCicgZmlsbD0nIzcyQUJGRicvPgo8L3N2Zz4K" alt="Olutasidenib 2D structure"></div>
-        <div class="dc-3d"><div class="mini-3d" id="m-olu"></div><span class="spin-tag">α10 pocket · 3D</span></div>
+        <div class="dc-3d"><div class="mini-3d" id="m-olu"></div><span class="spin-tag">α10 pocket</span></div>
         <div class="dc-specs">
           <div class="ds"><span>Mass · Use</span><span>354.8 Da · AML</span></div>
           <div class="ds"><span>Binding</span><span>2 copies · no Ser280 H-bond</span></div>
@@ -829,18 +875,15 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 06 RESEARCH QUESTION (Apple Keynote Midnight-Slate Horizon Glow · Clean, No Stars) -->
-<section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Research question"
-  data-src="Core research question · Proposal stage only — no computational analyses performed yet">
+<!-- 06 RESEARCH GAP, QUESTION & HYPOTHESIS (Apple Keynote Midnight-Slate Horizon · No Redundant Pillars, Clean Footer) -->
+<section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Gap, Question & Hypothesis"
+  data-src="Yang (2010) · Ma & Yun (2018) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · Hu (2026)">
   <div class="keynote-center">
     <div class="keynote-inner">
-      <h2 class="keynote-q st d1">Do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H versus inhibitor-free structures?</h2>
-      <div class="q-pillars st d2">
-        <div class="q-pil"><b>Conformations</b><span>ChimeraX · PLIP · Pockets</span></div>
-        <div class="q-pil"><b>Predicted Motions</b><span>iMODS (HA) · DynaMut2</span></div>
-        <div class="q-pil"><b>Residue Networks</b><span>webPSN v2.0 (α10 → H132)</span></div>
-      </div>
-      <p class="keynote-sub st d3">Assessed alongside 6ADG &amp; cryo-EM 9YHA controls · S280F resistance excluded.</p>
+      <div class="q-gap st d1">Research Gap · Published structures lack a single consistent comparison</div>
+      <h2 class="keynote-q st d2">Do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H versus inhibitor-free structures?</h2>
+      <p class="q-hyp st d3"><b>Hypothesis:</b> Differences in inhibitor size, copy number and Gln277/Ser280 contacts are expected to alter α10 conformation, predicted flexibility and potential α10–His132 pathways.</p>
+      <p class="keynote-sub st d4">Controls: 6ADG &amp; cryo-EM 9YHA · S280F excluded</p>
     </div>
   </div>
 </section>
@@ -901,7 +944,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 09 STEP A2: POCKET SCORING (Unified Scientific Instrument Panel + Neuralink Split Header) -->
+<!-- 09 STEP A2: POCKET SCORING (Animated Scientific Instrument Panel + Lean Ledger) -->
 <section class="slide" id="s-pockets" data-tone="content" data-scene="" data-label="Step A2: Pocket scoring"
   data-src="Xu (2018) · Tian (2023) · Le Guilloux, Schmidtke & Tufféry (2009)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
@@ -909,9 +952,9 @@ body.tone-keynote #bg-keynote { opacity: 1; }
     <div class="dark-split st d2">
       <div class="dark-ledger">
         <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>CavityPlus + PASSer</b><small>Xu et al. (2018) · Tian et al. (2023)</small></span></div>
-        <div class="dl-row"><span class="k">Alternative</span><span class="v">Fpocket (2009)<small>Geometry only — no active-site coupling test</small></span></div>
-        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Motion correlation against defined region around His132</span></div>
-        <div class="dl-row"><span class="k">PASSer ML</span><span class="v">Independent ML score; agreement alone does not prove a site</span></div>
+        <div class="dl-row"><span class="k">Alternative</span><span class="v">Fpocket (2009)<small>Geometry only — no active-site coupling</small></span></div>
+        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Correlated motion with defined His132 region</span></div>
+        <div class="dl-row"><span class="k">PASSer ML</span><span class="v">Independent ML score (agreement ≠ proof)</span></div>
       </div>
 
       <div class="scope-card" style="align-content:space-between">
@@ -920,15 +963,17 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 162" role="img" aria-label="Pocket to active site elastic-network and ML coupling schematic">
+          <svg viewBox="0 0 420 162" role="img" aria-label="Animated pocket to active site elastic-network and ML coupling schematic">
             <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
               <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
             </g>
-            <line x1="92" y1="78" x2="146" y2="78" stroke="#76DB9E" stroke-width="2.0" stroke-dasharray="5 3"/>
-            <line x1="274" y1="78" x2="328" y2="78" stroke="#76DB9E" stroke-width="2.0" stroke-dasharray="5 3"/>
+            <line x1="92" y1="78" x2="146" y2="78" stroke="rgba(118,219,158,0.28)" stroke-width="2.0"/>
+            <line x1="274" y1="78" x2="328" y2="78" stroke="rgba(118,219,158,0.28)" stroke-width="2.0"/>
+            <line class="anim-enm-l" x1="92" y1="78" x2="146" y2="78" stroke="#76DB9E" stroke-width="2.4"/>
+            <line class="anim-enm-r" x1="274" y1="78" x2="328" y2="78" stroke="#76DB9E" stroke-width="2.4"/>
             <text x="119" y="67" text-anchor="middle" fill="#76DB9E" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
             <text x="301" y="67" text-anchor="middle" fill="#76DB9E" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <rect x="146" y="36" width="128" height="82" fill="rgba(227,168,78,0.10)" stroke="#E3A84E" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <rect class="anim-box-glow" x="146" y="36" width="128" height="82" fill="rgba(227,168,78,0.11)" stroke="#E3A84E" stroke-width="1.6" stroke-dasharray="4 3"/>
             <text x="210" y="65" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
             <text x="210" y="85" text-anchor="middle" fill="#E3A84E" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
             <text x="210" y="104" text-anchor="middle" fill="#B4BCC8" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
@@ -946,13 +991,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i style="background:#76DB9E"></i>CorrSite coupling</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
-        <div class="scope-readout"><b>Scope:</b> test predicted score shifts between inhibitor-free &amp; bound dimers.</div>
+        <div class="scope-readout"><b>Scope:</b> compare predicted pocket shifts (inhibitor-free vs bound).</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10 STEP B: NORMAL MODE ANALYSIS (Honest 2-Model Visual Schematic — Zero Fake Numbers!) -->
+<!-- 10 STEP B: NORMAL MODE ANALYSIS (Animated 2-Model Visual Schematic — Zero Fake Numbers!) -->
 <section class="slide" id="s-nma" data-tone="content" data-scene="" data-label="Step B: Normal Mode Analysis"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Suhre & Sanejouand (2004) · Eyal, Lum & Bahar (2015)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
@@ -960,9 +1005,9 @@ body.tone-keynote #bg-keynote { opacity: 1; }
     <div class="dark-split st d2">
       <div class="dark-ledger">
         <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>iMODS (HA) + DynaMut2</b><small>López-Blanco (2014) · Rodrigues et al. (2021)</small></span></div>
-        <div class="dl-row"><span class="k">Alternatives</span><span class="v">ElNémo (2004), ANM 2.0 (2015)<small>Cartesian Cα springs distort bonds &amp; omit ligands</small></span></div>
-        <div class="dl-row"><span class="k">iMODS (HA)</span><span class="v">Internal φ/ψ angles; ligand retention checked first</span></div>
-        <div class="dl-row"><span class="k">DynaMut2</span><span class="v">Standalone Cα NMA (Bio3D); homodimer checked first</span></div>
+        <div class="dl-row"><span class="k">Alternatives</span><span class="v">ElNémo (2004), ANM 2.0 (2015)<small>Cartesian Cα springs distort bonds &amp; omit drugs</small></span></div>
+        <div class="dl-row"><span class="k">iMODS (HA)</span><span class="v">Internal φ/ψ angles; ligand retention checked</span></div>
+        <div class="dl-row"><span class="k">DynaMut2</span><span class="v">Standalone Cα NMA (Bio3D); homodimer checked</span></div>
       </div>
 
       <div class="scope-card" style="align-content:space-between">
@@ -971,40 +1016,38 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span class="scope-tag sim">Method schematic</span>
         </div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 162" role="img" aria-label="Comparison of iMODS heavy-atom dihedral NMA with ligand versus DynaMut2 C-alpha elastic network NMA">
-            <!-- Row 1: iMODS (HA) -->
+          <svg viewBox="0 0 420 162" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha elastic network NMA">
+            <!-- Row 1: iMODS (HA) subtle harmonic torsion flex -->
             <text x="16" y="22" fill="#76DB9E" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
-            <g stroke="#76DB9E" stroke-width="2.2" fill="none">
-              <polyline points="26,56 76,40 128,58 184,42 238,56"/>
+            <g class="anim-flex-up">
+              <polyline points="26,56 76,40 128,58 184,42 238,56" stroke="#76DB9E" stroke-width="2.2" fill="none"/>
+              <path d="M68,45 A10,10 0 0,1 84,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+              <path d="M120,53 A10,10 0 0,0 136,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+              <text x="76" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
+              <text x="128" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
+              <g fill="#07090C" stroke="#76DB9E" stroke-width="1.8">
+                <circle cx="26" cy="56" r="5"/><circle cx="76" cy="40" r="5"/><circle cx="128" cy="58" r="5"/><circle cx="184" cy="42" r="5"/><circle cx="238" cy="56" r="5"/>
+              </g>
             </g>
-            <!-- Rigid angle arcs -->
-            <path d="M68,45 A10,10 0 0,1 84,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-            <path d="M120,53 A10,10 0 0,0 136,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-            <text x="76" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
-            <text x="128" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
-            <!-- Heavy-atom nodes -->
-            <g fill="#07090C" stroke="#76DB9E" stroke-width="1.8">
-              <circle cx="26" cy="56" r="5"/><circle cx="76" cy="40" r="5"/><circle cx="128" cy="58" r="5"/><circle cx="184" cy="42" r="5"/><circle cx="238" cy="56" r="5"/>
-            </g>
-            <!-- Retained inhibitor badge -->
-            <rect x="260" y="34" width="144" height="32" fill="rgba(227,168,78,0.12)" stroke="#E3A84E" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <rect class="anim-box-glow" x="260" y="34" width="144" height="32" fill="rgba(227,168,78,0.12)" stroke="#E3A84E" stroke-width="1.3" stroke-dasharray="4 3"/>
             <text x="332" y="48" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
             <text x="332" y="60" text-anchor="middle" fill="#B4BCC8" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">retention checked</text>
 
-            <!-- Mid divider -->
             <line x1="16" y1="84" x2="404" y2="84" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
 
-            <!-- Row 2: DynaMut2 (Cα) -->
+            <!-- Row 2: DynaMut2 (Cα) subtle breathing spring oscillation -->
             <text x="16" y="106" fill="#C8D0DC" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">2 · DynaMut2 — Cα elastic springs (Bio3D)</text>
-            <g stroke="#6C7D76" stroke-width="1.6" stroke-dasharray="4 3">
-              <line x1="34" y1="136" x2="104" y2="128"/><line x1="104" y1="128" x2="174" y2="142"/><line x1="174" y1="142" x2="238" y2="132"/>
-              <line x1="34" y1="136" x2="174" y2="142" opacity="0.45"/><line x1="104" y1="128" x2="238" y2="132" opacity="0.45"/>
-            </g>
-            <g fill="#07090C" stroke="#C8D0DC" stroke-width="1.8">
-              <circle cx="34" cy="136" r="7.5"/><circle cx="104" cy="128" r="7.5"/><circle cx="174" cy="142" r="7.5"/><circle cx="238" cy="132" r="7.5"/>
-            </g>
-            <g fill="#FFFFFF" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
-              <text x="34" y="139">Cα</text><text x="104" y="131">Cα</text><text x="174" y="145">Cα</text><text x="238" y="135">Cα</text>
+            <g class="anim-ca-wave">
+              <g stroke="#768B82" stroke-width="1.6" stroke-dasharray="4 3">
+                <line x1="34" y1="136" x2="104" y2="128"/><line x1="104" y1="128" x2="174" y2="142"/><line x1="174" y1="142" x2="238" y2="132"/>
+                <line x1="34" y1="136" x2="174" y2="142" opacity="0.45"/><line x1="104" y1="128" x2="238" y2="132" opacity="0.45"/>
+              </g>
+              <g fill="#07090C" stroke="#C8D0DC" stroke-width="1.8">
+                <circle cx="34" cy="136" r="7.5"/><circle cx="104" cy="128" r="7.5"/><circle cx="174" cy="142" r="7.5"/><circle cx="238" cy="132" r="7.5"/>
+              </g>
+              <g fill="#FFFFFF" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
+                <text x="34" y="139">Cα</text><text x="104" y="131">Cα</text><text x="174" y="145">Cα</text><text x="238" y="135">Cα</text>
+              </g>
             </g>
             <rect x="260" y="118" width="144" height="32" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
             <text x="332" y="132" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">Protein backbone</text>
@@ -1016,13 +1059,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i class="dash"></i>HETATM ligands</span>
           <span><i style="background:#C8D0DC"></i>Cα coarse springs</span>
         </div>
-        <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements not assumed causal (Bahar, 2010).</div>
+        <div class="scope-readout"><b>Output:</b> predicted harmonic flexibility (no solvent) · disagreements ≠ causation.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11 STEP C: RESIDUE NETWORKS (Unified Scientific Instrument Panel + Neuralink Split Header) -->
+<!-- 11 STEP C: RESIDUE NETWORKS (Animated Scientific Instrument Panel + Lean Ledger) -->
 <section class="slide" id="s-stepc" data-tone="content" data-scene="" data-label="Step C: Residue networks"
   data-src="Felline, Seeber & Fanelli (2020) · Clementel (2022) · Yang (2010)">
   <div class="col" style="gap:calc(var(--u)*1.4)">
@@ -1030,9 +1073,9 @@ body.tone-keynote #bg-keynote { opacity: 1; }
     <div class="dark-split st d2">
       <div class="dark-ledger">
         <div class="dl-row"><span class="k">Proposed</span><span class="v"><b>webPSN v2.0</b><small>Felline, Seeber &amp; Fanelli (2020)</small></span></div>
-        <div class="dl-row"><span class="k">Alternative</span><span class="v">RING 3.0 (2022)<small>Local bond types only — no long-range paths</small></span></div>
-        <div class="dl-row"><span class="k">Ligand nodes</span><span class="v">&gt;30,000 PDB groups; drug &amp; cofactor normalisation checked first</span></div>
-        <div class="dl-row"><span class="k">Analysis</span><span class="v">Inhibitor-free vs bound hubs &amp; potential α10–His132 paths</span></div>
+        <div class="dl-row"><span class="k">Alternative</span><span class="v">RING 3.0 (2022)<small>Local contacts only — no long-range paths</small></span></div>
+        <div class="dl-row"><span class="k">Ligand nodes</span><span class="v">&gt;30,000 PDB groups; normalisation checked first</span></div>
+        <div class="dl-row"><span class="k">Analysis</span><span class="v">Hub shifts &amp; potential α10–His132 paths</span></div>
       </div>
 
       <div class="scope-card" style="align-content:space-between">
@@ -1072,13 +1115,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i class="sq" style="background:#E3A84E"></i>α10 source</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
-        <div class="scope-readout"><b>Caveat:</b> routes are potential pathways; unresolved α10 in 3MAR, 9YHA &amp; 8T7O B noted.</div>
+        <div class="scope-readout"><b>Caveat:</b> potential pathways only; unresolved α10 in 3MAR, 9YHA &amp; 8T7O B noted.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Neuralink Open Hairline 2x2 Grid) -->
+<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Ultra-Lean Neuralink Open Hairline 2x2 Grid) -->
 <section class="slide" id="s-md" data-tone="content" data-scene="" data-label="Optional MD & limits"
   data-src="Eastman (2017) · Abraham (2015) · Hollingsworth & Dror (2018) · Grossfield (2018) · Wang (2004) · Boothroyd (2023)">
   <div class="col" style="gap:calc(var(--u)*1.2)">
@@ -1091,103 +1134,82 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="md-cell">
         <span class="mc-k">Force fields</span>
         <span class="mc-t">Ligand &amp; cofactor parameters</span>
-        <span class="mc-p">Halogenated inhibitors &amp; NADP(H) require GAFF or OpenFF 2.0 validation.</span>
+        <span class="mc-p">GAFF or OpenFF 2.0 validation required.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">Input preparation</span>
         <span class="mc-t">Unresolved α10 loops</span>
-        <span class="mc-p">3MAR, 9YHA &amp; 8T7O Chain B need loop modelling and protonation checks.</span>
+        <span class="mc-p">Loop modelling &amp; protonation in 3 PDBs.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">System size</span>
         <span class="mc-t">Solvated ~93 kDa dimer</span>
-        <span class="mc-p">Tens of thousands to &gt;100,000 atoms per box require GPU compute.</span>
+        <span class="mc-p">Up to &gt;100,000 atoms; GPU compute needed.</span>
       </div>
       <div class="md-cell">
         <span class="mc-k">Sampling</span>
         <span class="mc-t">Independent replicates</span>
-        <span class="mc-p">Single runs are autocorrelated; uncertainty needs multiple trajectories.</span>
+        <span class="mc-p">Multiple runs required for autocorrelation.</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 13 PROPOSED PROJECT PLAN (CRZ.STUDIO Shiny Liquid-Mercury + Neuralink Visual Pipeline Flow) -->
-<section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Project plan"
+<!-- 13 PROPOSED PROJECT PLAN (CRZ.STUDIO Shiny Liquid-Mercury + Stepped Horizontal Roadmap incl. Data Prep) -->
+<section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Workflow & Data Prep"
   data-src="Core Steps A–C are intended to be achievable within the project timeframe · Step D optional">
-  <div class="col" style="gap:calc(var(--u)*1.15)">
-    <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Core Workflow &amp; Optional MD</span></h2>
-    <div class="pipe-flow st d2" aria-label="Workflow pipeline">
-      <div class="pf-node src"><b>6 PDBs</b></div>
-      <span class="pf-arr">→</span>
-      <div class="pf-node"><b>A</b><span>Align &amp; contacts</span></div>
-      <span class="pf-arr">→</span>
-      <div class="pf-node"><b>B</b><span>NMA</span></div>
-      <span class="pf-arr">→</span>
-      <div class="pf-node"><b>C</b><span>Networks</span></div>
-      <span class="pf-arr">⇢</span>
-      <div class="pf-node opt"><b>D*</b><span>Optional MD</span></div>
-    </div>
-    <div class="plan-steps st d2">
-      <div class="pstep">
-        <span class="ix">Step A · Core</span>
-        <span class="h">Structure</span>
-        <ul>
-          <li>Matched-residue alignments</li>
-          <li>Python Cα–Cα matrices</li>
-          <li>PLIP &amp; pocket scoring</li>
-        </ul>
-        <span class="tl">ChimeraX (+ Python)<br>PLIP · CavityPlus · PASSer</span>
+  <div class="col" style="gap:calc(var(--u)*1.25)">
+    <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Workflow &amp; Data Preparation</span></h2>
+    <div class="plan-rows st d2">
+      <div class="prow prep">
+        <span class="st-k">Prep</span>
+        <span class="st-h">Data Preparation</span>
+        <span class="st-d">Verify chains, altLocs &amp; unresolved α10 gaps</span>
+        <span class="st-t">RCSB PDB · ChimeraX</span>
       </div>
-      <div class="pstep">
-        <span class="ix">Step B · Core</span>
-        <span class="h">Motions</span>
-        <ul>
-          <li>Ligand &amp; homodimer checks</li>
-          <li>iMODS (HA) vs DynaMut2 Cα</li>
-          <li>Protein-only fallback if needed</li>
-        </ul>
-        <span class="tl">iMODS (HA)<br>DynaMut2 (Cα NMA)</span>
+      <div class="prow">
+        <span class="st-k">Step A</span>
+        <span class="st-h">Structure &amp; Pockets</span>
+        <span class="st-d">Matched alignments, Cα matrices, contacts &amp; pockets</span>
+        <span class="st-t">ChimeraX · Python · PLIP · CavityPlus · PASSer</span>
       </div>
-      <div class="pstep">
-        <span class="ix">Step C · Core</span>
-        <span class="h">Networks</span>
-        <ul>
-          <li>Ligand normalisation check</li>
-          <li>Inhibitor-free vs bound hubs</li>
-          <li>Potential α10 → His132 paths</li>
-        </ul>
-        <span class="tl">webPSN v2.0</span>
+      <div class="prow">
+        <span class="st-k">Step B</span>
+        <span class="st-h">Collective Motions</span>
+        <span class="st-d">Ligand/dimer check; heavy-atom vs Cα NMA</span>
+        <span class="st-t">iMODS (HA) · DynaMut2</span>
       </div>
-      <div class="pstep ext">
-        <span class="ix">Step D · Optional</span>
-        <span class="h">Solvent MD</span>
-        <ul>
-          <li>Only if Steps A–C finish early</li>
-          <li>Validated ligand parameters</li>
-          <li>Short independent replicates</li>
-        </ul>
-        <span class="tl">OpenMM or<br>GROMACS</span>
+      <div class="prow">
+        <span class="st-k">Step C</span>
+        <span class="st-h">Residue Networks</span>
+        <span class="st-d">Normalisation check; hubs &amp; α10–His132 paths</span>
+        <span class="st-t">webPSN v2.0</span>
+      </div>
+      <div class="prow ext">
+        <span class="st-k">Step D*</span>
+        <span class="st-h">Solvent MD (Optional)</span>
+        <span class="st-d">Only if Steps A–C finish early &amp; parameters validate</span>
+        <span class="st-t">OpenMM / GROMACS</span>
       </div>
     </div>
     <div class="plan-ctl st d3">
       <span><b>Controls across all steps:</b> 6ADG (variability ref.) &amp; 9YHA (cryo-EM ref.).</span>
-      <span>No computational analyses performed yet.</span>
+      <span>Protein-only fallback if ligand NMA fails.</span>
     </div>
   </div>
 </section>
 
-<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (Pure Black + Scientific Instrument Telemetry · Zero Numbering) -->
+<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (Ultra-Lean Left Rules + Real RCSB PDB Chart + Animated Rule) -->
 <section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & criteria"
-  data-src="RCSB PDB records · Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026) · Proposal stage only">
+  data-src="RCSB PDB records · Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026)">
   <div class="col" style="gap:calc(var(--u)*1.25)">
     <h2 class="ttl sm st d1">Controls <span class="sep">|</span> <span class="sub">Interpretation Criteria</span></h2>
     <div class="ctrl-split">
       <div class="dec-rows st d2">
-        <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG sets a practical reference (not a statistical threshold); comparable shifts are inconclusive.</span></div>
-        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA checks method consistency on matched residues (packing not isolated).</span></div>
-        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement does not prove accuracy; disagreements reported alongside model assumptions.</span></div>
-        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium K<sub>D</sub> ≠ IC<sub>50</sub>; cofactor &amp; resolution confounders noted (Liu et al., 2023).</span></div>
+        <div class="dec-row"><span class="t">Variability reference</span><span class="s">6VEI vs 6ADG practical baseline; comparable shifts inconclusive.</span></div>
+        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA on matched resolved residues.</span></div>
+        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement ≠ proof; disagreements reported with assumptions.</span></div>
+        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium K<sub>D</sub> ≠ IC<sub>50</sub>; cofactor &amp; resolution noted (Liu, 2023).</span></div>
       </div>
 
       <div class="scope-stack st d3">
@@ -1275,18 +1297,30 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 15 SUMMARY (Apple Keynote Midnight-Slate Horizon Glow · Clean, No Stars) -->
+<!-- 15 SUMMARY (Apple Keynote Midnight-Slate Horizon Glow · Concise 3-Line Recap) -->
 <section class="slide" id="s-summary" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Summary"
+  data-src="40 peer-reviewed references · Backup slides B1–B3 ready for Q&A">
+  <div class="keynote-center">
+    <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.0)">
+      <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.1),58px)">Summary</h2>
+      <div class="keynote-sum-list st d2">
+        <div class="keynote-sum-item"><b>Target</b><span>Six published IDH1 R132H structures span three inhibitors and two controls.</span></div>
+        <div class="keynote-sum-item"><b>Software</b><span>Free tools selected from literature; explicit-solvent MD limits assessed upfront.</span></div>
+        <div class="keynote-sum-item"><b>Plan</b><span>Prep + Core Steps A–C offer a realistic workflow; Step D remains optional.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ACKNOWLEDGEMENTS (Apple Keynote Midnight-Slate Horizon Glow · Supervisor & Questions) -->
+<section class="slide" id="s-ack" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Acknowledgements"
   data-src="Backup slides for Q&A: B1 (6 PDBs) · B2 (40 references) · B3 (S280F & Lipinski)">
   <div class="keynote-center">
-    <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.3)">
-      <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.2),60px)">Summary</h2>
-      <div class="keynote-sum-list st d2">
-        <div class="keynote-sum-item"><b>Target</b><span>Six published IDH1 R132H structures span three approved inhibitors and two controls.</span></div>
-        <div class="keynote-sum-item"><b>Software</b><span>Free tools selected from published literature; explicit-solvent MD limits assessed upfront.</span></div>
-        <div class="keynote-sum-item"><b>Plan</b><span>Core Steps A–C provide a realistic workflow to test next; Step D stays optional.</span></div>
-      </div>
-      <div class="keynote-end st d3" style="margin-top:calc(var(--u)*.4)">Questions</div>
+    <div class="keynote-inner" style="gap:calc(var(--u)*1.3)">
+      <div class="q-gap st d1">Acknowledgements</div>
+      <h2 class="ack-name st d2">Aaron Maguire</h2>
+      <p class="ack-role st d2">Project Supervisor · BSc (Hons) Bioanalytical Science<br>Atlantic Technological University</p>
+      <div class="keynote-end st d3">Questions</div>
     </div>
   </div>
 </section>
@@ -1362,14 +1396,14 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
 <div id="foot">
   <span id="src"></span>
-  <button id="count" title="Slide index">01 / 15</button>
+  <button id="count" title="Slide index">01 / 16</button>
 </div>
 
 <aside id="notes" hidden>
   <div class="nh">
     <h4>Speaker notes</h4>
     <div class="timer">
-      <span id="timerTxt">00:00 / 09:00</span>
+      <span id="timerTxt">00:00 / 10:00</span>
       <button id="timerToggle">Start</button>
       <button id="timerReset">Reset</button>
     </div>
@@ -1379,7 +1413,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
 <div id="jump-drawer" hidden role="dialog" aria-modal="true" aria-label="Slide index">
   <div class="panel">
-    <div class="top"><h3>Slides (15 main + 3 backups)</h3><button class="close" id="jump-close">Close</button></div>
+    <div class="top"><h3>Slides (16 main + 3 backups)</h3><button class="close" id="jump-close">Close</button></div>
     <div class="grid" id="jump-grid"></div>
   </div>
 </div>
@@ -1387,7 +1421,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <script>
 (() => {
 "use strict";
-const NOTES = ["Good morning. Today I am presenting my preliminary literature review and computational project plan on mutant IDH1 R132H, comparing how three approved inhibitors interact with the enzyme.", "I organised the talk into three parts: first, a brief overview of the target protein and the six published PDB structures; second, a literature-based comparison of the computational software and web servers I reviewed, including why explicit-solvent molecular dynamics is kept optional; and third, my proposed project plan and controls. Everything here is based on published literature and software documentation — no computational analyses have been carried out yet.", "IDH1 works as a homodimer made of two identical chains, Chain A and Chain B, with two active sites near His132. In gliomas and acute myeloid leukaemia, the R132H mutation strongly impairs normal isocitrate catalysis and uses NADPH to reduce alpha-KG to D-2-HG (Dang et al., 2009).\nRather than entering the active sites directly, all three approved inhibitors bind at an allosteric pocket at the dimer interface between the golden alpha-10 helices (residues 271 to 286), spatially separated from His132 (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Here are the three approved drugs shown with both their 2D chemical structures and their 3D crystal binding poses side by side: ivosidenib and olutasidenib are approved for acute myeloid leukaemia, while vorasidenib is used in low-grade glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023a,b).\nEven though they bind the same pocket, they differ in size and reported alpha-10 contacts: ivosidenib at 583.0 daltons binds one copy and forms a hydrogen bond to Ser280; vorasidenib at 414.7 daltons binds one copy and bridges Gln277 across both chains; and olutasidenib at 354.8 daltons binds two copies symmetrically per dimer with no direct Ser280 hydrogen bond.", "These are the four core Biological Assembly 1 X-ray homodimers from the Protein Data Bank: inhibitor-free, NADP+-bound 3MAR at 3.41 angstroms, and one ~2.1-angstrom complex for each inhibitor — 6VEI, 8T7O and 6U4J.\nAlongside them, I include two reference controls: 6ADG, an independently determined vorasidenib crystal (Ma and Yun, 2018), as a practical structural variability reference, and 9YHA, a 2.69-angstrom inhibitor-free cryo-EM reference (Hu et al., 2026). Note that unresolved alpha-10 residues are recorded in 3MAR, 9YHA and Chain B of 8T7O, and NADPH is present in 6VEI and 6ADG compared with NADP+ in the rest. All analyses will use experimental PDB structures only, with no AlphaFold modelling or docking.", "This leads to my main research question: do ivosidenib, vorasidenib and olutasidenib differ in their associated protein conformations, predicted collective motions and residue interaction networks in human IDH1 R132H compared with inhibitor-free structures?\nObserved differences will be interpreted alongside the 6VEI-versus-6ADG structural variability reference and cryo-EM 9YHA using one consistent workflow, and resistance mutations such as S280F are excluded.", "Because this is a computational project, evaluating software from the literature and official documentation is central to the plan. This table summarises the five analysis layers — visualisation and alignment, contact profiling, pocket scoring, global motions and residue networks — alongside the main alternatives I reviewed and why each tool is proposed. Explicit-solvent molecular dynamics is kept optional at the end.", "For Step A1, I compared PyMOL and VMD (Humphrey, Dalke and Schulten, 1996) with UCSF ChimeraX (Meng et al., 2023; Li and Wei, 2024). ChimeraX is free for academic use, loads both X-ray crystals and the cryo-EM reference 9YHA together, and includes command logging to support reproducibility. Because ChimeraX has no built-in difference map menu, I also plan to compute reference-free C-alpha distance difference matrices using a short Python script.\nFor protein-ligand contacts, I compared LigPlot+ (Laskowski and Swindells, 2011) with PLIP (Adasme et al., 2021). LigPlot+ does not natively score directional halogen bonds, whereas PLIP reads 3D PDB files directly under fixed geometric cutoffs (up to 4.0 angstroms, angles 165 +/- 30 and 120 +/- 30 degrees) to identify potential interactions—including potential halogen bonds where criteria are met, noting that chlorine (present in all three drugs) is a much more typical halogen-bond donor than fluorine.", "For Step A2 pocket analysis, Fpocket (Le Guilloux, Schmidtke and Tuffery, 2009) estimates cavity volume and polarity from Voronoi geometry alone, without testing active-site coupling. I propose using CavityPlus (Xu et al., 2018) and PASSer (Tian et al., 2023) together: CavityPlus pairs pocket scoring with CorrSite using a defined active-site region around His132, while PASSer provides an independent machine-learning score. Agreement between them does not prove an allosteric site, as crystals already establish the pocket; instead, both servers will test whether predicted volumes and coupling scores shift between inhibitor-free and bound dimers.", "For Step B, static PDB structures cannot show dimer breathing directly, so Normal Mode Analysis approximates low-frequency harmonic motions rapidly without explicit solvent (Bahar et al., 2010). Its outputs represent predicted harmonic flexibility rather than measured protein dynamics.\nI propose iMODS (Lopez-Blanco et al., 2014) and DynaMut2 (Rodrigues, Pires and Ascher, 2021) over Cartesian C-alpha servers ElNemo (2004) and ANM 2.0 (2015), which can distort bond lengths and omit HETATM ligands. iMODS works in internal phi/psi dihedral angles and has a Heavy-Atom option that can retain HETATM records, though retention of IV3, 9UO, PWV and NADP(H) will need to be checked first. DynaMut2 offers a standalone C-alpha NMA module (Bio3D backend, typically ligand-free) whose homodimer suitability will also be checked. Agreement does not prove accuracy, and differences between the two servers will be interpreted by their model representations rather than assumed to establish direct causation.", "For Step C, I compared RING 3.0 (Clementel et al., 2022) with webPSN v2.0 (Felline, Seeber and Fanelli, 2020). RING 3.0 is useful for characterising local contact chemistry, whereas webPSN v2.0 combines weighted contact graphs with elastic-network correlations to compare inhibitor-free and bound homodimers. It holds pre-calculated normalisation factors for over 30,000 non-protein PDB groups and calculates factors for unlisted ligands, though an initial check will assess whether IV3, 9UO, PWV and NADP(H) normalise properly. Resulting routes from Gln277 or Ser280 to His132 will be treated as potential allosteric pathways rather than confirmed mechanisms, accounting for unresolved alpha-10 residues in 3MAR, 9YHA and 8T7O Chain B.", "The selected NMA methods approximate harmonic motions without explicit solvent, while residue networks describe connectivity within a fixed structure. Explicit-solvent molecular dynamics using open-source GPU engines like OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015)—avoiding AMBER's paid pmemd GPU licence and NAMD's cluster-oriented setup—would capture water bridges and hydrogen-bond lifetimes, but brings four practical limits:\nFirst, NADP(H) and halogenated inhibitors require force-field parameterisation and validation with GAFF (Wang et al., 2004) or OpenFF 2.0 Sage (Boothroyd et al., 2023). Second, unresolved alpha-10 residues in 3MAR, 9YHA and Chain B of 8T7O require loop modelling and protonation checks before solvation. Third, a solvated ~93 kilodalton homodimer typically reaches tens of thousands to over 100,000 atoms depending on box size, demanding dedicated GPU compute. Fourth, single trajectories are autocorrelated, so reliable uncertainty estimates require multiple independent replicates (Hollingsworth and Dror, 2018; Grossfield et al., 2018). Explicit-solvent MD therefore remains an optional extension.", "This slide brings the plan together. Core Steps A, B and C rely on ChimeraX, Python and free web servers across all six PDB structures, so the core workflow is intended to be achievable within the project timeframe. In Step A, comparisons are restricted to equivalent matched residues with unresolved loops documented separately. In Steps B and C, ligand and homodimer compatibility will be checked first—with comparable protein-only representations as a contingency if ligand-inclusive NMA cannot be generated consistently. Optional Step D can be added only if Steps A to C finish early, ligand parameters validate and GPU compute allows. No computational analyses have been performed yet.", "Results will be interpreted under four criteria:\nFirst, differences between 6VEI and 6ADG serve as a practical structural variability reference, not a statistically established threshold; differences comparable to those between the reference structures will be reported as inconclusive. Second, comparing 3MAR with cryo-EM 9YHA assesses consistency across experimental methods, though crystal packing cannot be isolated independently. Third, agreement across servers does not prove accuracy, and disagreements between iMODS, DynaMut2 and webPSN v2.0 will be reported alongside each method's assumptions. Fourth, equilibrium binding affinity KD is not equated to enzymatic IC50, and cofactor or resolution confounders will be acknowledged (Liu et al., 2023; McCoy et al., 2024).", "To summarise: six published IDH1 R132H structures cover three approved allosteric inhibitors and two reference controls; free desktop and web-server tools were evaluated from the literature with explicit-solvent MD limits assessed upfront; and Core Steps A to C offer a realistic workflow whose practical suitability will be tested in the next phase, with Step D kept optional. Thank you — happy to take questions.", "Backup B1 lists all six RCSB PDB Biological Assembly 1 homodimers proposed for this study: four core X-ray dimers (inhibitor-free NADP+-bound 3MAR, plus 6VEI, 8T7O and 6U4J) and two reference controls — 6ADG (Ma and Yun, 2018, NADPH-bound structural variability reference) and 9YHA (Hu et al., 2026, complementary inhibitor-free cryo-EM reference).", "Backup B2 shows all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan, including 21 software, NMA, network, force-field and molecular dynamics papers, 10 structure and drug papers (including Ma and Yun, 2018 for 6ADG), and 9 biology and clinical papers.", "Backup B3 provides supporting literature context on S280F cellular resistance (Reinbold et al., 2022; noting published crystals 7PJM and 7PJN carry R132C rather than R132H) and Lipinski's Rule of 5 (Lipinski et al., 2001) alongside RCSB PDB ligand molecular weights — noting that molecular weight alone does not determine blood-brain barrier penetration, since polarity, hydrogen bonds and efflux transport also matter, and in perioperative glioma trials vorasidenib and ivosidenib reduced tumour 2-HG by 92.6% and 91.1% respectively (Mellinghoff et al., 2023a)."];
+const NOTES = ["Good morning. Today I am presenting my preliminary literature review and computational project plan comparing how three approved allosteric inhibitors interact with mutant IDH1 R132H. Everything here is based on published literature, Protein Data Bank records and official software documentation — no computational runs have been carried out yet.", "To set the biological context: wild-type Isocitrate Dehydrogenase 1, or IDH1, normally converts isocitrate to alpha-ketoglutarate (alpha-KG) while producing NADPH. In gliomas and acute myeloid leukaemia, the R132H point mutation impairs that normal reaction and instead uses NADPH to reduce alpha-KG into the oncometabolite D-2-hydroxyglutarate, or D-2-HG (Dang et al., 2009).\nD-2-HG accumulates to high concentrations and competitively inhibits alpha-KG-dependent dioxygenases — including TET2 DNA demethylases and histone demethylases (Xu et al., 2011). That causes DNA and histone hypermethylation and blocks normal cell differentiation (Lu et al., 2012; Turcan et al., 2012). Inhibiting mutant IDH1 lowers D-2-HG and promotes differentiation (Rohle et al., 2013).", "Structurally, IDH1 works as a homodimer — Chain A in light grey and Chain B in darker grey — with two catalytic active sites near His132 shown in pink.\nRather than binding at His132, all three approved inhibitors sit inside an allosteric pocket right between the two golden alpha-10 helices (residues 271 to 286) at the dimer interface, spatially separated from the active sites (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Here are the three approved drugs with their 2D chemical structures and crystal binding poses inside the alpha-10 pocket: ivosidenib and olutasidenib are used in acute myeloid leukaemia, and vorasidenib in low-grade glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023a,b).\nEven though they share the same pocket, they differ clearly in size, copy number and reported contacts: ivosidenib at 583.0 daltons binds one copy and hydrogen-bonds Ser280; vorasidenib at 414.7 daltons binds one copy and bridges Gln277 across both chains; and olutasidenib at 354.8 daltons is small enough that two copies bind symmetrically per dimer with no direct Ser280 hydrogen bond.", "To compare these drugs directly, I selected six experimental Biological Assembly 1 homodimers from the RCSB Protein Data Bank — no AlphaFold predictions and no docking.\nThe four core X-ray dimers are inhibitor-free, NADP+-bound 3MAR at 3.41 angstroms, plus one ~2.1-angstrom complex for each drug: 6VEI, 8T7O and 6U4J. Alongside them are two essential reference controls: 6ADG, a second independently determined vorasidenib crystal (Ma and Yun, 2018) to gauge structural variability, and 9YHA, a 2.69-angstrom inhibitor-free cryo-EM structure (Hu et al., 2026). Note that 6VEI and 6ADG contain NADPH while the rest contain NADP+, and alpha-10 is partially unresolved in 3MAR, 9YHA and Chain B of 8T7O.", "Because these published structures were solved by different groups using different methods, it is difficult to compare the three drugs directly across studies.\nMy research question asks: do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H compared with inhibitor-free structures?\nMy hypothesis is that differences in drug size, binding stoichiometry and contacts at Gln277 and Ser280 are expected to be associated with distinct alpha-10 conformations, predicted flexibility and potential alpha-10-to-His132 pathways — interpreted alongside 6ADG and 9YHA controls, with resistance mutations such as S280F excluded.", "Because this is a computational project, evaluating software from the literature and official documentation is central to the plan. This table summarises the five analysis layers — structure and alignment, contacts, pocket scoring, collective motions and residue networks — alongside the alternatives I reviewed and why each free tool is proposed, with explicit-solvent MD kept optional.", "For Step A1, I chose UCSF ChimeraX (Meng et al., 2023) over PyMOL and VMD because it is free for academic use, handles both X-ray crystals and the cryo-EM reference 9YHA natively, and records automatic command logs to support reproducibility. Because ChimeraX lacks a built-in distance difference map tool, I will pair it with a short Python script to compute superposition-free C-alpha distance matrices on matched resolved residues.\nFor ligand contacts, I chose PLIP (Adasme et al., 2021) over LigPlot+ (Laskowski and Swindells, 2011) because PLIP evaluates 3D PDB files directly under fixed geometric cutoffs and checks potential directional halogen-bond geometries (noting chlorine in all three drugs is a much more typical halogen-bond donor than fluorine).", "For Step A2 pocket analysis, Fpocket (2009) scores static geometry alone without testing active-site coupling. I propose combining CavityPlus (Xu et al., 2018) — using CorrSite to test motion correlation against a defined region around His132 — with PASSer (Tian et al., 2023) for an independent machine-learning score. Crystals already confirm the pocket, so agreement does not prove an allosteric site; instead, both servers will test whether predicted volumes and coupling scores shift between inhibitor-free and bound dimers.", "Static structures cannot show global dimer breathing directly, so Step B uses Normal Mode Analysis to predict low-frequency harmonic flexibility rapidly without explicit solvent (Bahar et al., 2010). Older Cartesian C-alpha servers like ElNemo and ANM 2.0 can distort bond geometry and drop ligands.\nAs shown on the right, I propose comparing two distinct models: iMODS (Lopez-Blanco et al., 2014) in heavy-atom internal phi/psi dihedral angles — checking upfront whether our drugs and NADP(H) are retained — alongside DynaMut2 (Rodrigues et al., 2021), which runs standalone C-alpha elastic-network NMA via Bio3D, typically without ligands. Differences between them reflect model assumptions rather than proving direct causation.", "For Step C, RING 3.0 (Clementel et al., 2022) focuses on local contact chemistry, whereas webPSN v2.0 (Felline, Seeber and Fanelli, 2020) combines weighted residue contact graphs with correlated motions to trace potential long-range pathways across the dimer. It includes normalisation factors for over 30,000 non-protein PDB groups, though I will check upfront that our inhibitors and cofactors normalise properly, and treat any alpha-10-to-His132 routes strictly as potential pathways.", "NMA runs in minutes without solvent, whereas explicit-solvent molecular dynamics in open-source GPU engines like OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015) would capture water bridges and bond lifetimes — but adds four practical bottlenecks:\nFirst, halogenated drugs and NADP(H) require GAFF or OpenFF 2.0 parameter validation. Second, unresolved alpha-10 loops in 3MAR, 9YHA and 8T7O Chain B need loop modelling and protonation checks. Third, a solvated ~93-kilodalton dimer can reach tens of thousands to over 100,000 atoms, requiring GPU compute. Fourth, single runs are autocorrelated, so uncertainty demands multiple independent replicates (Hollingsworth and Dror, 2018; Grossfield et al., 2018). MD therefore remains optional.", "This roadmap summarises execution order. First comes Data Preparation: downloading all six Biological Assembly 1 PDBs, checking chain IDs, alternate conformations and documenting unresolved alpha-10 gaps separately.\nThen Core Steps A, B and C run across all six structures using ChimeraX, Python and free web servers — with a comparable protein-only fallback in Step B if ligand-inclusive NMA cannot be generated consistently. Optional Step D only runs if Steps A to C finish early and ligand parameters validate.", "Four controls keep the interpretation rigorous. On the top right is real published RCSB PDB coverage across residues 262 to 300: those red bars show exact unresolved alpha-10 gaps in 3MAR, 9YHA and 8T7O Chain B, which is why alignments only compare matched resolved residues.\nBelow that is the variability rule: 6VEI versus 6ADG gives a practical baseline — not a statistical threshold — so shifts comparable to that baseline are reported as inconclusive, while larger shifts are inspected alongside resolution, cofactor and crystal-packing confounders. Finally, equilibrium binding affinity KD is never equated to enzymatic IC50 (Liu et al., 2023).", "To summarise: six published IDH1 R132H structures span three approved inhibitors and two controls; free tools were selected from published literature with explicit-solvent MD limits assessed upfront; and Data Preparation plus Core Steps A to C provide a realistic workflow to test in the next phase, with Step D kept optional.", "Finally, I would like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout the literature review and project planning phase. Thank you for listening — I am happy to take any questions.", "Backup B1 lists all six RCSB PDB Biological Assembly 1 homodimers proposed for this study: inhibitor-free NADP+-bound 3MAR, the three ~2.1-angstrom inhibitor complexes (6VEI, 8T7O, 6U4J), the independent vorasidenib variability reference 6ADG (Ma and Yun, 2018), and the inhibitor-free cryo-EM reference 9YHA (Hu et al., 2026).", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan across software and MD (21), structure and drugs (10), and biology and clinical studies (9).", "Backup B3 provides supporting literature context for Q&A: S280F cellular resistance data (Reinbold et al., 2022; noting published crystals 7PJM and 7PJN carry R132C rather than R132H), plus Lipinski's Rule of 5 (2001) alongside RCSB PDB molecular weights — noting MW alone does not determine blood-brain barrier entry and in perioperative glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) reduced tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
 const PDBS = null;
 const DATA_DIR = "";
 
@@ -1633,35 +1667,18 @@ const FluidBg = (() => {
   return { resize, setActive, start, stop };
 })();
 
-/* ────────────── Subtle Monochrome Pinpoint Sky + Cursor-Reactive Cover Wordmark ────────────── */
+/* ────────────── Luminous Perimeter-Shimmer + Cursor-Reactive IDH1 R132H Dot-Matrix (Zero Stars) ────────────── */
 const Sky = (() => {
   const cvs = $("#sky-canvas"), ctx = cvs.getContext("2d");
-  let W = 0, H = 0, dpr = 1, wordDots = [], stars = [], raf = 0, activeMode = "";
-  const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false, nx: 0, ny: 0 };
-
-  function makeStars(count, maxY) {
-    stars = [];
-    for (let i = 0; i < count; i++) {
-      const sx = ((i * 7919 + 313) % 10007) / 10007 * W;
-      const sy = ((i * 6271 + 911) % 9973) / 9973 * maxY;
-      const tier = i % 23 === 0 ? 2 : (i % 6 === 0 ? 1 : 0);
-      stars.push({
-        x: sx, y: sy,
-        r: tier === 2 ? 1.15 : (tier === 1 ? 0.80 : 0.50),
-        baseA: tier === 2 ? 0.52 : (tier === 1 ? 0.30 : 0.16),
-        twSpd: 0.65 + ((i * 37) % 23) * 0.07,
-        phase: (i * 1.618) % 6.283,
-        depth: tier === 2 ? 10 : (tier === 1 ? 5 : 2)
-      });
-    }
-  }
+  let W = 0, H = 0, dpr = 1, wordDots = [], wordMinX = 0, wordSpanX = 1, raf = 0, activeMode = "";
+  const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false };
 
   function buildCover() {
     wordDots = [];
-    const padX = Math.max(28, W * 0.034);
+    const padX = Math.max(28, W * 0.036);
     const availW = W - padX * 2;
-    const bandH = Math.min(H * 0.24, availW * 0.152);
-    const yBottom = H - Math.max(46, H * 0.064);
+    const bandH = Math.min(H * 0.21, availW * 0.142);
+    const yBottom = H - Math.max(46, H * 0.062);
     const yTop = yBottom - bandH;
 
     const off = document.createElement("canvas");
@@ -1683,19 +1700,34 @@ const Sky = (() => {
     const scale = Math.min(availW / inkW, bandH / inkH);
     const drawW = inkW * scale, drawH = inkH * scale;
     const ox0 = (W - drawW) / 2, oy0 = yTop + (bandH - drawH) / 2;
+    wordMinX = ox0; wordSpanX = Math.max(1, drawW);
 
-    const step = W < 820 ? 6 : Math.max(6.2, Math.min(8.2, drawW / 155));
+    const step = W < 820 ? 6 : Math.max(6.2, Math.min(8.0, drawW / 158));
     const cols = Math.floor(drawW / step), rows = Math.floor(drawH / step);
+    const grid = new Uint8Array((rows + 1) * (cols + 1));
     for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) {
       const sx = Math.round(minX + (c / Math.max(1, cols)) * inkW);
       const sy = Math.round(minY + (r / Math.max(1, rows)) * inkH);
       const a = img[(Math.min(oH - 1, sy) * oW + Math.min(oW - 1, sx)) * 4 + 3];
-      if (a > 105) {
-        const px = ox0 + c * step, py = oy0 + r * step;
-        wordDots.push({ ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, rad: step * 0.285, baseA: 0.78 + (a / 255) * 0.22, phase: c * 0.19 + r * 0.31 });
-      }
+      if (a > 105) grid[r * (cols + 1) + c] = a;
     }
-    makeStars(W < 820 ? 60 : 120, yTop - 12);
+    for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) {
+      const a = grid[r * (cols + 1) + c];
+      if (!a) continue;
+      // Detect outer perimeter dots of every letter for subtle architectural rim glow
+      const isEdge = (r === 0 || r === rows || c === 0 || c === cols ||
+        !grid[(r - 1) * (cols + 1) + c] || !grid[(r + 1) * (cols + 1) + c] ||
+        !grid[r * (cols + 1) + (c - 1)] || !grid[r * (cols + 1) + (c + 1)]);
+      const px = ox0 + c * step, py = oy0 + r * step;
+      wordDots.push({
+        ox: px, oy: py, x: px, y: py, vx: 0, vy: 0,
+        rad: step * (isEdge ? 0.305 : 0.255),
+        baseA: isEdge ? 0.88 : 0.50,
+        u: (px - wordMinX) / wordSpanX,
+        isEdge,
+        phase: c * 0.17 + r * 0.29
+      });
+    }
   }
 
   function resize() {
@@ -1710,40 +1742,45 @@ const Sky = (() => {
 
   function drawFrame(now, staticOnly = false) {
     ctx.clearRect(0, 0, W, H);
+    if (!wordDots.length) return;
     const t = now * 0.001;
-    const pxOff = REDUCED ? 0 : mouse.nx, pyOff = REDUCED ? 0 : mouse.ny;
-    for (let i = 0; i < stars.length; i++) {
-      const s = stars[i];
-      const tw = REDUCED ? 0 : Math.sin(t * s.twSpd + s.phase);
-      const alpha = Math.max(0.06, Math.min(0.70, s.baseA + tw * 0.14));
-      const sx = s.x - pxOff * s.depth, sy = s.y - pyOff * s.depth;
-      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
-    }
-    if (wordDots.length) {
-      const radius = 118, r2 = radius * radius;
-      for (let i = 0; i < wordDots.length; i++) {
-        const d = wordDots[i];
-        if (!staticOnly && !REDUCED) {
-          if (mouse.inside) {
-            const dx = d.x - mouse.x, dy = d.y - mouse.y, dist2 = dx * dx + dy * dy;
-            if (dist2 < r2 && dist2 > 0.01) {
-              const dist = Math.sqrt(dist2), f = 1 - dist / radius, force = f * f * 5.4;
-              d.vx += (dx / dist) * force + mouse.vx * f * 0.08;
-              d.vy += (dy / dist) * force + mouse.vy * f * 0.08;
-            }
+    // Calm architectural light sweep gliding across the letters every ~6.5 seconds
+    const cycle = (t * 0.155) % 1.38 - 0.19;
+    const radius = 118, r2 = radius * radius;
+
+    for (let i = 0; i < wordDots.length; i++) {
+      const d = wordDots[i];
+      if (!staticOnly && !REDUCED) {
+        if (mouse.inside) {
+          const dx = d.x - mouse.x, dy = d.y - mouse.y, dist2 = dx * dx + dy * dy;
+          if (dist2 < r2 && dist2 > 0.01) {
+            const dist = Math.sqrt(dist2), f = 1 - dist / radius, force = f * f * 5.4;
+            d.vx += (dx / dist) * force + mouse.vx * f * 0.08;
+            d.vy += (dy / dist) * force + mouse.vy * f * 0.08;
           }
-          d.vx = (d.vx + (d.ox - d.x) * 0.072) * 0.83;
-          d.vy = (d.vy + (d.oy - d.y) * 0.072) * 0.83;
-          d.x += d.vx; d.y += d.vy;
         }
-        const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
-        const alpha = Math.max(0.28, Math.min(1, d.baseA + Math.sin(t * 1.5 + d.phase) * 0.05 + Math.min(0.22, disp * 0.012)));
-        ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.rad + Math.min(1.0, disp * 0.018), 0, Math.PI * 2); ctx.fill();
+        d.vx = (d.vx + (d.ox - d.x) * 0.072) * 0.83;
+        d.vy = (d.vy + (d.oy - d.y) * 0.072) * 0.83;
+        d.x += d.vx; d.y += d.vy;
       }
-      mouse.vx *= 0.85; mouse.vy *= 0.85;
+
+      const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
+      const distSweep = Math.abs(d.u - cycle);
+      const wave = REDUCED ? 0 : Math.exp(-(distSweep * distSweep) / (2 * 0.055 * 0.055));
+      const shimmer = REDUCED ? 0 : Math.sin(t * 1.4 + d.phase) * 0.035;
+      const edgeBoost = d.isEdge ? wave * 0.36 : wave * 0.24;
+      const alpha = Math.max(0.28, Math.min(1, d.baseA + shimmer + edgeBoost + Math.min(0.26, disp * 0.014)));
+      const rad = d.rad + (d.isEdge ? wave * 0.55 : wave * 0.25) + Math.min(1.0, disp * 0.018);
+
+      // Subtle optical halo on letter perimeters as the luminous wave glides past
+      if (d.isEdge && wave > 0.14) {
+        ctx.fillStyle = `rgba(195,222,255,${(wave * 0.22).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(d.x, d.y, rad * 2.55, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2); ctx.fill();
     }
+    mouse.vx *= 0.85; mouse.vy *= 0.85;
   }
 
   let softLast = 0;
@@ -1771,7 +1808,6 @@ const Sky = (() => {
       mouse.vy = Math.max(-28, Math.min(28, e.clientY - mouse.y));
     }
     mouse.x = e.clientX; mouse.y = e.clientY; mouse.inside = true;
-    mouse.nx = W ? (e.clientX / W - 0.5) : 0; mouse.ny = H ? (e.clientY / H - 0.5) : 0;
   }, { passive: true });
   window.addEventListener("pointerleave", () => { mouse.inside = false; });
 
@@ -1884,13 +1920,13 @@ const Scopes = (() => {
 })();
 
 /* ───────────────────────── Slide Engine ───────────────────────── */
-const slides = $$(".slide"), MAIN = 15;
+const slides = $$(".slide"), MAIN = 16;
 const stageEl = $("#stage"), viewerEl = $("#viewer"), statusEl = $("#status");
 const srcEl = $("#src"), countEl = $("#count"), notesBodyEl = $("#notesBody");
 let cur = -1, stageVisible = false, curRect = null, activeRectKey = "", resizeT = 0;
 
 const RECT = {
-  "s-cover":  [.48, .08, .50, .59],
+  "s-cover":  [.14, .13, .72, .58],
   "s-target": [.40, 0, .60, 1]
 };
 
@@ -1977,10 +2013,10 @@ let timerRunning = false, timerSec = 0, timerIv = 0;
 const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 $("#timerToggle").onclick = () => {
   timerRunning = !timerRunning; $("#timerToggle").textContent = timerRunning ? "Pause" : "Start";
-  if (timerRunning) timerIv = setInterval(() => { timerSec++; $("#timerTxt").textContent = `${fmtTime(timerSec)} / 09:00`; }, 1000);
+  if (timerRunning) timerIv = setInterval(() => { timerSec++; $("#timerTxt").textContent = `${fmtTime(timerSec)} / 10:00`; }, 1000);
   else clearInterval(timerIv);
 };
-$("#timerReset").onclick = () => { timerSec = 0; $("#timerTxt").textContent = "00:00 / 09:00"; };
+$("#timerReset").onclick = () => { timerSec = 0; $("#timerTxt").textContent = "00:00 / 10:00"; };
 
 const laserEl = $("#laser"); let laserOn = false;
 window.addEventListener("pointermove", e => { if (laserOn) laserEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`; }, { passive: true });
@@ -2176,7 +2212,7 @@ async function scene(name, sid) {
     }
   }
 
-  const preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.12 : 1.02, rot: null };
+  const preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.28 : 1.04, rot: null };
   Rig.snapSilent(Rig.computeTarget(preset.cacheKey, m, {}, preset.zoom, null), preset);
   V.render();
   Rig.held = false; Rig.idleKind = "spin";
