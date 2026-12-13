@@ -107,16 +107,9 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 #stage.on { opacity: 1; pointer-events: auto; }
 #stage:active { cursor: grabbing; }
-#stage.cover-glow::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 44% 46% at 50% 50%, rgba(162, 206, 255, 0.16) 0%, rgba(92, 152, 240, 0.06) 44%, rgba(0, 0, 0, 0) 76%);
-}
 #viewer {
-  position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 1;
-  transform-origin: 0 0; opacity: 1; transition: opacity .15s ease, filter .24s ease;
-}
-#stage.cover-glow #viewer {
-  filter: drop-shadow(0 0 26px rgba(140, 194, 255, 0.24)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.10));
+  position: absolute; left: 0; top: 0; width: 100vw; height: 100vh;
+  transform-origin: 0 0; opacity: 1; transition: opacity .15s ease;
 }
 #stage .status {
   position: absolute; inset: 0; display: grid; place-items: center;
@@ -197,9 +190,9 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
   display: grid; gap: 8px; align-content: start;
 }
-.bio-col.mut { border-left-color: #E3A84E; }
+.bio-col.mut { border-left-color: #E86352; }
 .bio-k { font: 600 max(12.5px, calc(var(--u) * 1.0))/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .07em; }
-.bio-col.mut .bio-k { color: #E3A84E; }
+.bio-col.mut .bio-k { color: #E86352; }
 .bio-eq { font: 600 max(18px, calc(var(--u) * 1.56))/1.22 var(--mono); color: #FFFFFF; }
 .bio-p { font: 400 max(16.5px, calc(var(--u) * 1.36))/1.38 var(--sans); color: var(--body); }
 .bio-abbr {
@@ -525,10 +518,10 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   border-bottom: 1px dotted var(--hair-dot);
 }
 .prow:last-child { border-bottom: none; }
-.prow.prep { background: rgba(118, 219, 158, 0.05); }
+.prow.prep { background: rgba(124, 183, 255, 0.06); }
 .prow.ext { background: rgba(7, 8, 10, 0.62); }
 .prow .st-k { font: 700 max(13px, calc(var(--u) * 1.06))/1 var(--mono); color: #FFFFFF; text-transform: uppercase; letter-spacing: .06em; }
-.prow.prep .st-k { color: #76DB9E; }
+.prow.prep .st-k { color: #7CB7FF; }
 .prow.ext .st-k { color: var(--dim); }
 .prow .st-h { font: 600 calc(var(--u) * 1.72)/1.12 var(--sans); letter-spacing: -0.025em; color: #FFFFFF; }
 .prow.ext .st-h { color: #C4CAD4; }
@@ -574,8 +567,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em;
   padding: 4px 7px; border: 1px solid rgba(255, 255, 255, 0.28); color: #D8DCE4;
 }
-.scope-tag.real { border-color: rgba(118, 219, 158, 0.62); color: #76DB9E; background: rgba(118, 219, 158, 0.09); }
-.scope-tag.sim { border-color: rgba(227, 168, 78, 0.62); color: #E3A84E; background: rgba(227, 168, 78, 0.09); }
+.scope-tag.real { border-color: rgba(124, 183, 255, 0.62); color: #7CB7FF; background: rgba(124, 183, 255, 0.09); }
+.scope-tag.sim { border-color: rgba(255, 255, 255, 0.45); color: #E4EAF2; background: rgba(255, 255, 255, 0.07); }
 .scope-box {
   background: #05070A; border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 6px 6px 4px; line-height: 0;
@@ -587,7 +580,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 .scope-leg span { display: inline-flex; align-items: center; gap: 6px; }
 .scope-leg i { display: inline-block; width: 12px; height: 2px; flex: 0 0 auto; }
-.scope-leg i.dash { background: none !important; border-top: 2px dashed #E3A84E; height: 0; }
+.scope-leg i.dash { background: none !important; border-top: 2px dashed #E4EAF2; height: 0; }
 .scope-leg i.sq { width: 9px; height: 9px; }
 .scope-readout {
   background: #05070A; border: 1px solid rgba(255, 255, 255, 0.20);
@@ -751,27 +744,27 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="scope-box">
         <svg viewBox="0 0 860 118" role="img" aria-label="D-2-HG accumulation inhibits alpha-KG-dependent dioxygenases causing hypermethylation and differentiation block">
           <!-- Step 1 -->
-          <rect x="14" y="16" width="232" height="66" fill="rgba(227,168,78,0.10)" stroke="#E3A84E" stroke-width="1.4"/>
+          <rect x="14" y="16" width="232" height="66" fill="rgba(232,99,82,0.10)" stroke="#E86352" stroke-width="1.4"/>
           <text x="130" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG accumulates</text>
           <text x="130" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">Elevated in R132H tumours</text>
           <!-- Animated flow arrow 1 -> 2 -->
-          <line x1="246" y1="49" x2="314" y2="49" stroke="rgba(227,168,78,0.35)" stroke-width="2"/>
-          <line class="anim-enm-r" x1="246" y1="49" x2="314" y2="49" stroke="#E3A84E" stroke-width="2.6"/>
-          <polygon points="314,44 322,49 314,54" fill="#E3A84E"/>
+          <line x1="246" y1="49" x2="314" y2="49" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
+          <line class="anim-enm-r" x1="246" y1="49" x2="314" y2="49" stroke="#E86352" stroke-width="2.6"/>
+          <polygon points="314,44 322,49 314,54" fill="#E86352"/>
           <!-- Step 2 -->
           <rect x="322" y="16" width="232" height="66" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
           <text x="438" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">Blocks dioxygenases</text>
           <text x="438" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">TET2 &amp; histone demethylases</text>
           <!-- Animated flow arrow 2 -> 3 -->
-          <line x1="554" y1="49" x2="622" y2="49" stroke="rgba(227,168,78,0.35)" stroke-width="2"/>
-          <line class="anim-enm-r" x1="554" y1="49" x2="622" y2="49" stroke="#E3A84E" stroke-width="2.6"/>
-          <polygon points="622,44 630,49 622,54" fill="#E3A84E"/>
+          <line x1="554" y1="49" x2="622" y2="49" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
+          <line class="anim-enm-r" x1="554" y1="49" x2="622" y2="49" stroke="#E86352" stroke-width="2.6"/>
+          <polygon points="622,44 630,49 622,54" fill="#E86352"/>
           <!-- Step 3 -->
           <rect x="630" y="16" width="216" height="66" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
           <text x="738" y="42" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14" font-family="Helvetica Neue,Inter,sans-serif">Differentiation block</text>
           <text x="738" y="64" text-anchor="middle" fill="#B4BCC8" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">DNA / histone hypermethylation</text>
           <!-- Bottom rescue bar -->
-          <text x="430" y="106" text-anchor="middle" fill="#76DB9E" font-size="12" font-family="SFMono-Regular,Menlo,monospace">Mutant IDH1 inhibitors lower D-2-HG and promote cell differentiation (Rohle et al., 2013)</text>
+          <text x="430" y="106" text-anchor="middle" fill="#7CB7FF" font-size="12" font-family="SFMono-Regular,Menlo,monospace">Mutant IDH1 inhibitors lower D-2-HG and promote cell differentiation (Rohle et al., 2013)</text>
         </svg>
       </div>
       <div class="bio-abbr">
@@ -981,16 +974,16 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
               <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
             </g>
-            <line x1="92" y1="78" x2="146" y2="78" stroke="rgba(118,219,158,0.28)" stroke-width="2.0"/>
-            <line x1="274" y1="78" x2="328" y2="78" stroke="rgba(118,219,158,0.28)" stroke-width="2.0"/>
-            <line class="anim-enm-l" x1="92" y1="78" x2="146" y2="78" stroke="#76DB9E" stroke-width="2.4"/>
-            <line class="anim-enm-r" x1="274" y1="78" x2="328" y2="78" stroke="#76DB9E" stroke-width="2.4"/>
-            <text x="119" y="67" text-anchor="middle" fill="#76DB9E" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <text x="301" y="67" text-anchor="middle" fill="#76DB9E" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <rect class="anim-box-glow" x="146" y="36" width="128" height="82" fill="rgba(227,168,78,0.11)" stroke="#E3A84E" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="92" y1="78" x2="146" y2="78" stroke="rgba(124,183,255,0.28)" stroke-width="2.0"/>
+            <line x1="274" y1="78" x2="328" y2="78" stroke="rgba(124,183,255,0.28)" stroke-width="2.0"/>
+            <line class="anim-enm-l" x1="92" y1="78" x2="146" y2="78" stroke="#7CB7FF" stroke-width="2.4"/>
+            <line class="anim-enm-r" x1="274" y1="78" x2="328" y2="78" stroke="#7CB7FF" stroke-width="2.4"/>
+            <text x="119" y="67" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <text x="301" y="67" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
+            <rect class="anim-box-glow" x="146" y="36" width="128" height="82" fill="rgba(255,255,255,0.07)" stroke="#E4EAF2" stroke-width="1.6" stroke-dasharray="4 3"/>
             <text x="210" y="65" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
-            <text x="210" y="85" text-anchor="middle" fill="#E3A84E" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
-            <text x="210" y="104" text-anchor="middle" fill="#B4BCC8" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
+            <text x="210" y="85" text-anchor="middle" fill="#DCE4F2" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">Res 271–286</text>
+            <text x="210" y="104" text-anchor="middle" fill="#9AA4B4" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
             <circle cx="62" cy="78" r="28" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
             <text x="62" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
             <text x="62" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain A</text>
@@ -1002,7 +995,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         </div>
         <div class="scope-leg">
           <span><i class="dash"></i>α10 interface</span>
-          <span><i style="background:#76DB9E"></i>CorrSite coupling</span>
+          <span><i style="background:#7CB7FF"></i>CorrSite coupling</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
         <div class="scope-readout"><b>Scope:</b> compare predicted pocket shifts (inhibitor-free vs bound).</div>
@@ -1031,19 +1024,19 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         <div class="scope-box">
           <svg viewBox="0 0 420 162" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha elastic network NMA">
             <!-- Row 1: iMODS (HA) subtle harmonic torsion flex -->
-            <text x="16" y="22" fill="#76DB9E" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
+            <text x="16" y="22" fill="#7CB7FF" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
             <g class="anim-flex-up">
-              <polyline points="26,56 76,40 128,58 184,42 238,56" stroke="#76DB9E" stroke-width="2.2" fill="none"/>
+              <polyline points="26,56 76,40 128,58 184,42 238,56" stroke="#7CB7FF" stroke-width="2.2" fill="none"/>
               <path d="M68,45 A10,10 0 0,1 84,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
               <path d="M120,53 A10,10 0 0,0 136,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
               <text x="76" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
               <text x="128" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
-              <g fill="#07090C" stroke="#76DB9E" stroke-width="1.8">
+              <g fill="#07090C" stroke="#7CB7FF" stroke-width="1.8">
                 <circle cx="26" cy="56" r="5"/><circle cx="76" cy="40" r="5"/><circle cx="128" cy="58" r="5"/><circle cx="184" cy="42" r="5"/><circle cx="238" cy="56" r="5"/>
               </g>
             </g>
-            <rect class="anim-box-glow" x="260" y="34" width="144" height="32" fill="rgba(227,168,78,0.12)" stroke="#E3A84E" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <text x="332" y="48" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
+            <rect class="anim-box-glow" x="260" y="34" width="144" height="32" fill="rgba(255,255,255,0.07)" stroke="#E4EAF2" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="332" y="48" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
             <text x="332" y="60" text-anchor="middle" fill="#B4BCC8" font-size="9.2" font-family="SFMono-Regular,Menlo,monospace">retention checked</text>
 
             <line x1="16" y1="84" x2="404" y2="84" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
@@ -1051,7 +1044,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <!-- Row 2: DynaMut2 (Cα) subtle breathing spring oscillation -->
             <text x="16" y="106" fill="#C8D0DC" font-weight="700" font-size="11.2" font-family="SFMono-Regular,Menlo,monospace">2 · DynaMut2 — Cα elastic springs (Bio3D)</text>
             <g class="anim-ca-wave">
-              <g stroke="#768B82" stroke-width="1.6" stroke-dasharray="4 3">
+              <g stroke="#6A7C94" stroke-width="1.6" stroke-dasharray="4 3">
                 <line x1="34" y1="136" x2="104" y2="128"/><line x1="104" y1="128" x2="174" y2="142"/><line x1="174" y1="142" x2="238" y2="132"/>
                 <line x1="34" y1="136" x2="174" y2="142" opacity="0.45"/><line x1="104" y1="128" x2="238" y2="132" opacity="0.45"/>
               </g>
@@ -1068,7 +1061,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           </svg>
         </div>
         <div class="scope-leg">
-          <span><i style="background:#76DB9E"></i>Internal φ/ψ angles</span>
+          <span><i style="background:#7CB7FF"></i>Internal φ/ψ angles</span>
           <span><i class="dash"></i>HETATM ligands</span>
           <span><i style="background:#C8D0DC"></i>Cα coarse springs</span>
         </div>
@@ -1106,25 +1099,25 @@ body.tone-keynote #bg-keynote { opacity: 1; }
               <line x1="146" y1="34" x2="162" y2="78"/><line x1="254" y1="34" x2="258" y2="78"/>
               <line x1="146" y1="120" x2="162" y2="78"/><line x1="254" y1="120" x2="258" y2="78"/>
             </g>
-            <line x1="66" y1="78" x2="352" y2="78" stroke="#3F7D5B" stroke-width="2.4"/>
-            <line class="anim-net-pulse" x1="66" y1="78" x2="352" y2="78" stroke="#76DB9E" stroke-width="3.2" stroke-linecap="square"/>
+            <line x1="66" y1="78" x2="352" y2="78" stroke="#3D689E" stroke-width="2.4"/>
+            <line class="anim-net-pulse" x1="66" y1="78" x2="352" y2="78" stroke="#7CB7FF" stroke-width="3.2" stroke-linecap="square"/>
             <g fill="#7C8696">
               <circle cx="146" cy="34" r="4.5"/><circle cx="254" cy="34" r="4.5"/>
               <circle cx="146" cy="120" r="4.5"/><circle cx="254" cy="120" r="4.5"/>
             </g>
-            <circle cx="66" cy="78" r="25" fill="rgba(227,168,78,0.16)" stroke="#E3A84E" stroke-width="1.8"/>
-            <text x="66" y="82" text-anchor="middle" fill="#E3A84E" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <circle cx="162" cy="78" r="7" fill="#07090C" stroke="#76DB9E" stroke-width="2"/>
-            <circle cx="258" cy="78" r="7" fill="#07090C" stroke="#76DB9E" stroke-width="2"/>
-            <circle class="anim-net-ring" cx="352" cy="78" r="25" fill="none" stroke="#76DB9E" stroke-width="1.3"/>
+            <circle cx="66" cy="78" r="25" fill="rgba(255,255,255,0.10)" stroke="#E4EAF2" stroke-width="1.8"/>
+            <text x="66" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <circle cx="162" cy="78" r="7" fill="#07090C" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="258" cy="78" r="7" fill="#07090C" stroke="#7CB7FF" stroke-width="2"/>
+            <circle class="anim-net-ring" cx="352" cy="78" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
             <circle cx="352" cy="78" r="25" fill="#07090C" stroke="#FFFFFF" stroke-width="1.8"/>
             <text x="352" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
             <text x="210" y="150" text-anchor="middle" fill="#B4BCC8" font-size="10.5" font-family="SFMono-Regular,Menlo,monospace">Contact graph weighted by correlated motions</text>
           </svg>
         </div>
         <div class="scope-leg">
-          <span><i style="background:#76DB9E"></i>Potential path</span>
-          <span><i class="sq" style="background:#E3A84E"></i>α10 source</span>
+          <span><i style="background:#7CB7FF"></i>Potential path</span>
+          <span><i class="sq" style="background:#E4EAF2"></i>α10 source</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
         <div class="scope-readout"><b>Caveat:</b> potential pathways only; unresolved α10 in 3MAR, 9YHA &amp; 8T7O B noted.</div>
@@ -1231,8 +1224,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           </div>
           <div class="scope-box">
             <svg viewBox="0 0 420 140" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
-              <rect x="131.1" y="4" width="147.7" height="112" fill="rgba(227,168,78,0.10)" stroke="#E3A84E" stroke-width="1.0" stroke-dasharray="3 2.5"/>
-              <text x="205" y="16" text-anchor="middle" fill="#E3A84E" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">α10 helix: 271–286</text>
+              <rect x="131.1" y="4" width="147.7" height="112" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.0" stroke-dasharray="3 2.5"/>
+              <text x="205" y="16" text-anchor="middle" fill="#E4EAF2" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">α10 helix: 271–286</text>
               <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
                 <line x1="48" y1="29" x2="408" y2="29"/><line x1="48" y1="43" x2="408" y2="43"/>
                 <line x1="48" y1="57" x2="408" y2="57"/><line x1="48" y1="71" x2="408" y2="71"/>
@@ -1243,34 +1236,34 @@ body.tone-keynote #bg-keynote { opacity: 1; }
                 <text x="42" y="60">8T7O</text><text x="42" y="74">6U4J</text>
                 <text x="42" y="88">6ADG</text><text x="42" y="102">9YHA</text>
               </g>
-              <rect x="48" y="25" width="92.3" height="3.4" fill="#76DB9E"/>
-              <rect x="140.3" y="25" width="110.8" height="3.4" fill="#E05A47"/>
-              <rect x="251.1" y="25" width="156.9" height="3.4" fill="#76DB9E"/>
-              <rect x="48" y="29.6" width="92.3" height="3.4" fill="#3F7D5B"/>
-              <rect x="140.3" y="29.6" width="129.2" height="3.4" fill="#D97855"/>
-              <rect x="269.5" y="29.6" width="138.5" height="3.4" fill="#3F7D5B"/>
-              <rect x="48" y="39" width="360" height="3.4" fill="#76DB9E"/>
-              <rect x="48" y="43.6" width="360" height="3.4" fill="#3F7D5B"/>
-              <rect x="48" y="53" width="92.3" height="3.4" fill="#76DB9E"/>
-              <rect x="140.3" y="53" width="18.5" height="3.4" fill="#E05A47"/>
-              <rect x="158.8" y="53" width="249.2" height="3.4" fill="#76DB9E"/>
-              <rect x="48" y="57.6" width="92.3" height="3.4" fill="#3F7D5B"/>
-              <rect x="140.3" y="57.6" width="138.5" height="3.4" fill="#D97855"/>
-              <rect x="278.8" y="57.6" width="129.2" height="3.4" fill="#3F7D5B"/>
-              <rect x="48" y="67" width="360" height="3.4" fill="#76DB9E"/>
-              <rect x="48" y="71.6" width="360" height="3.4" fill="#3F7D5B"/>
-              <rect x="48" y="81" width="360" height="3.4" fill="#76DB9E"/>
-              <rect x="48" y="85.6" width="360" height="3.4" fill="#3F7D5B"/>
-              <rect x="48" y="95" width="92.3" height="3.4" fill="#76DB9E"/>
-              <rect x="140.3" y="95" width="138.5" height="3.4" fill="#E05A47"/>
-              <rect x="278.8" y="95" width="129.2" height="3.4" fill="#76DB9E"/>
-              <rect x="48" y="99.6" width="92.3" height="3.4" fill="#3F7D5B"/>
-              <rect x="140.3" y="99.6" width="138.5" height="3.4" fill="#D97855"/>
-              <rect x="278.8" y="99.6" width="129.2" height="3.4" fill="#3F7D5B"/>
+              <rect x="48" y="25" width="92.3" height="3.4" fill="#7CB7FF"/>
+              <rect x="140.3" y="25" width="110.8" height="3.4" fill="#E86352"/>
+              <rect x="251.1" y="25" width="156.9" height="3.4" fill="#7CB7FF"/>
+              <rect x="48" y="29.6" width="92.3" height="3.4" fill="#3D689E"/>
+              <rect x="140.3" y="29.6" width="129.2" height="3.4" fill="#B84B3E"/>
+              <rect x="269.5" y="29.6" width="138.5" height="3.4" fill="#3D689E"/>
+              <rect x="48" y="39" width="360" height="3.4" fill="#7CB7FF"/>
+              <rect x="48" y="43.6" width="360" height="3.4" fill="#3D689E"/>
+              <rect x="48" y="53" width="92.3" height="3.4" fill="#7CB7FF"/>
+              <rect x="140.3" y="53" width="18.5" height="3.4" fill="#E86352"/>
+              <rect x="158.8" y="53" width="249.2" height="3.4" fill="#7CB7FF"/>
+              <rect x="48" y="57.6" width="92.3" height="3.4" fill="#3D689E"/>
+              <rect x="140.3" y="57.6" width="138.5" height="3.4" fill="#B84B3E"/>
+              <rect x="278.8" y="57.6" width="129.2" height="3.4" fill="#3D689E"/>
+              <rect x="48" y="67" width="360" height="3.4" fill="#7CB7FF"/>
+              <rect x="48" y="71.6" width="360" height="3.4" fill="#3D689E"/>
+              <rect x="48" y="81" width="360" height="3.4" fill="#7CB7FF"/>
+              <rect x="48" y="85.6" width="360" height="3.4" fill="#3D689E"/>
+              <rect x="48" y="95" width="92.3" height="3.4" fill="#7CB7FF"/>
+              <rect x="140.3" y="95" width="138.5" height="3.4" fill="#E86352"/>
+              <rect x="278.8" y="95" width="129.2" height="3.4" fill="#7CB7FF"/>
+              <rect x="48" y="99.6" width="92.3" height="3.4" fill="#3D689E"/>
+              <rect x="140.3" y="99.6" width="138.5" height="3.4" fill="#B84B3E"/>
+              <rect x="278.8" y="99.6" width="129.2" height="3.4" fill="#3D689E"/>
               <line x1="48" y1="116" x2="408" y2="116" stroke="rgba(255,255,255,0.18)" stroke-width="0.9"/>
-              <rect x="140.3" y="117.5" width="18.5" height="3.4" fill="#E05A47"/>
-              <rect x="160.8" y="117.5" width="90.3" height="3.4" fill="#E05A47"/>
-              <rect x="253.1" y="117.5" width="25.7" height="3.4" fill="#E3A84E"/>
+              <rect x="140.3" y="117.5" width="18.5" height="3.4" fill="#E86352"/>
+              <rect x="160.8" y="117.5" width="90.3" height="3.4" fill="#E86352"/>
+              <rect x="253.1" y="117.5" width="25.7" height="3.4" fill="#B84B3E"/>
               <g fill="#B4BCC8" font-size="10" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
                 <text x="42" y="135" text-anchor="end">Res</text>
                 <text x="80.3" y="135">265</text>
@@ -1282,9 +1275,9 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             </svg>
           </div>
           <div class="scope-leg">
-            <span><i class="sq" style="background:#76DB9E"></i>Chain A</span>
-            <span><i class="sq" style="background:#3F7D5B"></i>Chain B</span>
-            <span><i class="sq" style="background:#E05A47"></i>Unresolved gap</span>
+            <span><i class="sq" style="background:#7CB7FF"></i>Chain A</span>
+            <span><i class="sq" style="background:#3D689E"></i>Chain B</span>
+            <span><i class="sq" style="background:#E86352"></i>Unresolved gap</span>
             <span><i class="dash"></i>α10 (271–286)</span>
           </div>
         </div>
@@ -1297,7 +1290,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
             <canvas id="scope-ctrl" width="440" height="94" role="img" aria-label="Qualitative variability reference decision-rule schematic with no arbitrary units"></canvas>
           </div>
           <div class="scope-leg">
-            <span><i style="background:#76DB9E"></i>Planned comparison</span>
+            <span><i style="background:#7CB7FF"></i>Planned comparison</span>
             <span><i class="dash"></i>6VEI–6ADG ref. band</span>
           </div>
           <div class="scope-readout"><b>Decision:</b> ≤ ref. → inconclusive · &gt; ref. → inspect confounders</div>
@@ -1854,7 +1847,7 @@ const Scopes = (() => {
 
     // Subtle shaded inconclusive band below the 6VEI-6ADG reference line
     const threshY = B - ph * 0.48;
-    ctx.fillStyle = "rgba(227,168,78,0.06)";
+    ctx.fillStyle = "rgba(255,255,255,0.045)";
     ctx.fillRect(L, threshY, pw, B - threshY);
 
     ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
@@ -1862,13 +1855,13 @@ const Scopes = (() => {
       const y = B - frac * ph;
       ctx.strokeStyle = frac === 0 ? "rgba(255,255,255,0.20)" : "rgba(255,255,255,0.08)";
       ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
-      ctx.fillStyle = frac === 0.48 ? "#E3A84E" : "#8B94A4";
+      ctx.fillStyle = frac === 0.48 ? "#E4EAF2" : "#8B94A4";
       ctx.fillText(lbl, L - 6, y);
     });
 
-    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1.3;
+    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#E4EAF2"; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(L, threshY); ctx.lineTo(R, threshY); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = "#E3A84E"; ctx.textAlign = "left";
+    ctx.fillStyle = "#DCE4F2"; ctx.textAlign = "left";
     ctx.fillText("6VEI–6ADG ref. (inconclusive below)", L + 6, threshY - 8);
 
     const N = 128;
@@ -1888,16 +1881,16 @@ const Scopes = (() => {
       const u = i / N, x = L + u * pw, y = B - sig(u) * ph;
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#76DB9E"; ctx.lineWidth = 1.75; ctx.stroke();
+    ctx.strokeStyle = "#7CB7FF"; ctx.lineWidth = 1.75; ctx.stroke();
 
-    ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = "#E3A84E"; ctx.lineWidth = 1.1;
+    ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = "#E86352"; ctx.lineWidth = 1.1;
     for (const pk of peaks) {
       const x = L + pk.u * pw, yTop = B - sig(pk.u) * ph;
       ctx.beginPath(); ctx.moveTo(x, threshY); ctx.lineTo(x, yTop); ctx.stroke();
-      ctx.fillStyle = "#E3A84E"; ctx.beginPath(); ctx.arc(x, yTop, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#E86352"; ctx.beginPath(); ctx.arc(x, yTop, 2.5, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
-    ctx.fillStyle = "#DCE2EC"; ctx.textAlign = "left";
+    ctx.fillStyle = "#E86352"; ctx.textAlign = "left";
     ctx.fillText("Inspect", L + 0.79 * pw, T + 9);
 
     ctx.fillStyle = "#B4BCC8"; ctx.textBaseline = "top"; ctx.textAlign = "center";
@@ -2191,9 +2184,8 @@ addEventListener("pointerup", () => { if (!Rig.held) return; Rig.held = false; c
 let sceneToken = 0;
 async function scene(name, sid) {
   const tok = ++sceneToken;
-  if (!name) { Rig.stop(); stageEl.classList.remove("cover-glow"); setStageVisible(false); return; }
+  if (!name) { Rig.stop(); setStageVisible(false); return; }
   Rig.stop();
-  stageEl.classList.toggle("cover-glow", name === "cover");
   const nextRect = computeRect(sid);
   const sameBox = stageVisible && nextRect && nextRect.key === activeRectKey;
   if (stageVisible && !sameBox) { setStageVisible(false); await sleep(REDUCED ? 0 : 140); if (tok !== sceneToken) return; }
