@@ -544,7 +544,24 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 .plan-ctl b { color: #FFFFFF; }
 
-/* ── 14 CONTROLS & OPEN SCIENTIFIC DIAGRAMS (Zero Nested Boxes!) ── */
+/* ── 08 METHODS TWO-UP VISUAL CARDS (Animated NMA + Residue Network Side-by-Side) ── */
+.meth-2col {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 2.4); align-items: stretch;
+}
+.meth-card {
+  background: #06080B; border-top: 1.5px solid rgba(255, 255, 255, 0.34);
+  padding: calc(var(--u) * 1.15) calc(var(--u) * 1.35) calc(var(--u) * 1.05);
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: calc(var(--u) * .85);
+}
+.meth-note {
+  padding-top: calc(var(--u) * .65);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font: 400 max(16.5px, calc(var(--u) * 1.32))/1.38 var(--sans); color: var(--body);
+}
+.meth-note b { color: #FFFFFF; font-weight: 600; }
+
+/* ── 09 CONTROLS & OPEN SCIENTIFIC DIAGRAMS (Zero Nested Boxes!) ── */
 .ctrl-split {
   display: grid; grid-template-columns: 0.92fr 1.08fr; gap: calc(var(--u) * 2.6); align-items: center;
 }
@@ -674,7 +691,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 @media (max-width: 820px) {
   :root { --u: 11.5px; }
-  .grid6, .bio-split, .mat-2col, .dark-split, .ctrl-split, .md-grid, .md-scale, .drug-grid, .four-grid, .ctrl-strip, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .grid6, .bio-split, .meth-2col, .ctrl-split, .drug-grid, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
   .prow { grid-template-columns: minmax(0,1fr); gap: 4px; }
   .prow .st-t { text-align: left; }
   #s-cover .cover-bar { flex-direction: column; gap: 6px; }
@@ -756,15 +773,15 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 03 TARGET STRUCTURE (Ultra-Lean Text · Live Spinning 3D 6VEI w/ α10 + His132) -->
-<section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="Allosteric target"
+<!-- 03 TARGET STRUCTURE: FULL HOMODIMER (Spinning 3D 6VEI → smoothly zooms into Slide 04!) -->
+<section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="Target: Full Homodimer"
   data-src="Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.7)">
-      <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">Allosteric α10 Interface</span></h2>
-      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.1)">
-        <p>Homodimer (Chains A &amp; B) · two active sites at His132.</p>
-        <p>All three drugs bind the α10 interface (271–286), away from His132.</p>
+    <div class="col" style="grid-column:1 / span 3; max-width:35ch; gap:calc(var(--u)*1.7)">
+      <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">IDH1 Homodimer</span></h2>
+      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.05)">
+        <p>Two chains (A &amp; B) · active sites at His132.</p>
+        <p>Drugs bind the central α10 seam, away from His132.</p>
       </div>
       <div class="legend-min st d3">
         <span><i class="dot" style="background:#F2F0EA"></i>Chain A</span>
@@ -777,8 +794,27 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 04 THREE APPROVED INHIBITORS (Removed redundant "3D" tag · Deliberately omits FDA dates & Lipinski!) -->
-<section class="slide" id="s-drugs" data-tone="content" data-scene="" data-mini="drugs" data-label="Three inhibitors"
+<!-- 04 TARGET CLOSE-UP: SMOOTH 3D ZOOM INTO THE α10 INTERFACE -->
+<section class="slide has3d" id="s-pocket" data-tone="content" data-scene="pocket" data-scrim="left" data-label="Target: α10 Pocket Zoom"
+  data-src="PDB 6VEI · Konteatis (2020) · Yang (2010) · Caravella (2020) · McCoy (2024)">
+  <div class="grid6">
+    <div class="col" style="grid-column:1 / span 3; max-width:35ch; gap:calc(var(--u)*1.7)">
+      <h2 class="ttl sm st d1">Pocket <span class="sep">|</span> <span class="sub">Inside the α10 Interface</span></h2>
+      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.05)">
+        <p>Both α10 helices (271–286) frame the drug pocket.</p>
+        <p>Key anchors Gln277 &amp; Ser280 lock an inactive open shape.</p>
+      </div>
+      <div class="legend-min st d3">
+        <span><i class="dot" style="background:var(--mol-a10)"></i>α10 (271–286)</span>
+        <span><i class="dot" style="background:var(--mol-vor)"></i>Vorasidenib</span>
+        <span><i class="dot" style="background:#FFFFFF"></i>Gln277 &amp; Ser280</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THREE APPROVED INHIBITORS (2D SVGs + 3 Spinning 3D Crystal Pockets · Deliberately omits FDA dates & Lipinski!) -->
+<section class="slide" id="s-drugs" data-tone="content" data-scene="" data-mini="drugs" data-label="Three Inhibitors"
   data-src="RCSB PDB · DiNardo (2018) · de Botton (2023) · Mellinghoff (2023a,b) · Konteatis (2020) · Caravella (2020) · McCoy (2024)">
   <div class="col">
     <h2 class="ttl sm st d1">Inhibitors <span class="sep">|</span> <span class="sub">Three Approved Drugs</span></h2>
@@ -816,179 +852,71 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 05 AVAILABLE STRUCTURES (4 Live Spinning 3D Homodimers + Monochrome Controls!) -->
-<section class="slide" id="s-dataset" data-tone="content" data-scene="" data-mini="dataset" data-label="6 PDB structures"
-  data-src="Yang (2010) · Ma & Yun (2018) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · Hu (2026)">
-  <div class="col">
-    <h2 class="ttl sm st d1">Dataset <span class="sep">|</span> <span class="sub">Six Published PDBs</span></h2>
-    <div class="four-grid st d2">
-      <div class="four-card">
-        <div class="four-3d"><div class="mini-3d" id="d-3mar"></div></div>
-        <div class="four-meta">
-          <span class="four-id"><i class="dot" style="background:#B4BAC6"></i>3MAR</span>
-          <span class="four-d1">Inhibitor-free</span>
-          <span class="four-d2">X-ray · 3.41 Å · NADP⁺</span>
-        </div>
-      </div>
-      <div class="four-card">
-        <div class="four-3d"><div class="mini-3d" id="d-6vei"></div></div>
-        <div class="four-meta">
-          <span class="four-id"><i class="dot" style="background:var(--mol-vor)"></i>6VEI</span>
-          <span class="four-d1">Vorasidenib (1)</span>
-          <span class="four-d2">X-ray · 2.10 Å · NADPH</span>
-        </div>
-      </div>
-      <div class="four-card">
-        <div class="four-3d"><div class="mini-3d" id="d-8t7o"></div></div>
-        <div class="four-meta">
-          <span class="four-id"><i class="dot" style="background:var(--mol-ivo)"></i>8T7O</span>
-          <span class="four-d1">Ivosidenib (1)</span>
-          <span class="four-d2">X-ray · 2.05 Å · NADP⁺</span>
-        </div>
-      </div>
-      <div class="four-card">
-        <div class="four-3d"><div class="mini-3d" id="d-6u4j"></div></div>
-        <div class="four-meta">
-          <span class="four-id"><i class="dot" style="background:var(--mol-olu)"></i>6U4J</span>
-          <span class="four-d1">Olutasidenib (2)</span>
-          <span class="four-d2">X-ray · 2.11 Å · NADP⁺</span>
-        </div>
-      </div>
-    </div>
-    <div class="ctrl-strip st d3">
-      <div class="ctrl-item"><b>6ADG</b>Variability ref. · 3.00 Å · NADPH</div>
-      <div class="ctrl-item"><b>9YHA</b>Cryo-EM · 2.69 Å · NADP⁺</div>
-      <div class="ctrl-scope">Experimental PDBs only (no AlphaFold / docking)</div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 RESEARCH GAP, QUESTION & HYPOTHESIS (Airy Apple Keynote) -->
-<section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Gap, Question & Hypothesis"
+<!-- 06 RESEARCH GAP, QUESTION & HYPOTHESIS (Airy Apple Keynote · Includes 6 PDBs & Controls) -->
+<section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Question & Hypothesis"
   data-src="Yang (2010) · Ma & Yun (2018) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · Hu (2026)">
   <div class="keynote-center">
-    <div class="keynote-inner" style="gap:calc(var(--u)*2.1)">
+    <div class="keynote-inner" style="gap:calc(var(--u)*2.0)">
       <div class="q-gap st d1">Gap · Published structures lack one consistent comparison</div>
-      <h2 class="keynote-q st d2">Do ivosidenib, vorasidenib and olutasidenib differ in conformations, predicted motions and residue networks in IDH1 R132H vs inhibitor-free structures?</h2>
+      <h2 class="keynote-q st d2">Do these three drugs differ in shape, predicted motions and residue networks in IDH1 R132H vs inhibitor-free structures?</h2>
       <p class="q-hyp st d3"><b>Hypothesis:</b> Drug size, copy number and Gln277/Ser280 contacts alter α10 flexibility and potential α10–His132 paths.</p>
-      <p class="keynote-sub st d4">6ADG &amp; cryo-EM 9YHA controls · S280F excluded</p>
+      <p class="keynote-sub st d4">6 real PDBs (4 core + 6ADG &amp; cryo-EM 9YHA controls) · S280F excluded</p>
     </div>
   </div>
 </section>
 
-<!-- 07 SOFTWARE AND WEB SERVERS OVERVIEW (4 Clean Open Columns over Liquid-Mercury) -->
-<section class="slide" id="s-stack" data-tone="content" data-bg="mercury" data-scene="" data-label="Software overview"
-  data-src="Core Steps A–C use free tools · Optional Step D requires GPU compute">
+<!-- 07 PLAN & FREE SOFTWARE (Single Clean Liquid-Mercury Roadmap · Replaces 4 Dense Software Slides!) -->
+<section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Plan & Software"
+  data-src="Meng (2023) · Adasme (2021) · Xu (2018) · Tian (2023) · López-Blanco (2014) · Rodrigues (2021) · Felline (2020) · Eastman (2017)">
+  <div class="col" style="gap:calc(var(--u)*1.45)">
+    <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Free Software &amp; Workflow</span></h2>
+    <div class="plan-rows st d2">
+      <div class="prow prep">
+        <span class="st-k">Prep</span>
+        <span class="st-h">Data Preparation</span>
+        <span class="st-d">6 experimental PDBs · chains &amp; α10 gaps</span>
+        <span class="st-t">RCSB PDB · ChimeraX</span>
+      </div>
+      <div class="prow">
+        <span class="st-k">Step A</span>
+        <span class="st-h">Structure &amp; Pockets</span>
+        <span class="st-d">Align, Cα maps, contacts, His132 pockets</span>
+        <span class="st-t">ChimeraX · PLIP · CavityPlus · PASSer</span>
+      </div>
+      <div class="prow">
+        <span class="st-k">Step B</span>
+        <span class="st-h">Collective Motions</span>
+        <span class="st-d">Heavy-atom φ/ψ vs Cα spring NMA</span>
+        <span class="st-t">iMODS (HA) · DynaMut2</span>
+      </div>
+      <div class="prow">
+        <span class="st-k">Step C</span>
+        <span class="st-h">Residue Networks</span>
+        <span class="st-d">Hubs &amp; potential α10–His132 paths</span>
+        <span class="st-t">webPSN v2.0</span>
+      </div>
+      <div class="prow ext">
+        <span class="st-k">Step D*</span>
+        <span class="st-h">Solvent MD (Optional)</span>
+        <span class="st-d">GPU water box · only if Steps A–C early</span>
+        <span class="st-t">OpenMM / GROMACS</span>
+      </div>
+    </div>
+    <div class="plan-ctl st d3">
+      <span><b>Reviewed vs:</b> PyMOL · VMD · LigPlot+ · Fpocket · ElNémo · RING 3.0</span>
+      <span>Protein-only fallback if ligand NMA fails</span>
+    </div>
+  </div>
+</section>
+
+<!-- 08 METHODS: MOTIONS & NETWORKS (Pure Two-Up Animated Visual Powerhouse · Zero Text Walls!) -->
+<section class="slide" id="s-methods" data-tone="content" data-scene="" data-label="Motions & Networks"
+  data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Felline, Seeber & Fanelli (2020)">
   <div class="col" style="gap:calc(var(--u)*1.7)">
-    <h2 class="ttl sm st d1">Stack <span class="sep">|</span> <span class="sub">Software &amp; Web Servers</span></h2>
-    <table class="spec-table st d2">
-      <thead><tr><th>Step</th><th>Proposed Tool</th><th>Alternatives</th><th>Why Chosen</th></tr></thead>
-      <tbody>
-        <tr><td class="mono">A1 · Structure</td><td><b>ChimeraX (+ Python)</b></td><td class="dim">PyMOL, VMD</td><td>X-ray + cryo-EM, log, Cα maps</td></tr>
-        <tr><td class="mono">A1 · Contacts</td><td><b>PLIP</b></td><td class="dim">LigPlot+</td><td>3D rules incl. halogen bonds</td></tr>
-        <tr><td class="mono">A2 · Pockets</td><td><b>CavityPlus + PASSer</b></td><td class="dim">Fpocket</td><td>His132 coupling + ML score</td></tr>
-        <tr><td class="mono">B · Motions</td><td><b>iMODS (HA) + DynaMut2</b></td><td class="dim">ElNémo, ANM 2.0</td><td>Heavy-atom φ/ψ + Cα NMA</td></tr>
-        <tr><td class="mono">C · Networks</td><td><b>webPSN v2.0</b></td><td class="dim">RING 3.0</td><td>Ligands &amp; α10–His132 paths</td></tr>
-        <tr><td class="mono">D* · Solvent MD</td><td><b>OpenMM / GROMACS</b></td><td class="dim">AMBER, NAMD</td><td>Open-source GPU (optional)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- 08 STEP A1: VISUALISATION & CONTACTS (Open 2-Column Minimalist Matrix — Zero Boxes!) -->
-<section class="slide" id="s-stepa" data-tone="content" data-scene="" data-label="Step A1: Structure & contacts"
-  data-src="Meng (2023) · Li & Wei (2024) · Humphrey (1996) · Adasme (2021) · Laskowski & Swindells (2011)">
-  <div class="col" style="gap:calc(var(--u)*2.0)">
-    <h2 class="ttl sm st d1">Step A1 <span class="sep">|</span> <span class="sub">Structure &amp; Contacts</span></h2>
-    <div class="mat-2col st d2">
-      <div class="mat-box">
-        <div class="mb-head"><h3>3D Structure</h3><span>ChimeraX (+ Python)</span></div>
-        <table class="mat-tbl">
-          <thead><tr><th>Criterion</th><th class="win">ChimeraX</th><th>PyMOL</th><th>VMD</th></tr></thead>
-          <tbody>
-            <tr><td>Free academic use</td><td class="win">Yes</td><td>Paid / OSS</td><td>Yes</td></tr>
-            <tr><td>X-ray + cryo-EM</td><td class="win">Built-in</td><td>Supported</td><td>MD</td></tr>
-            <tr><td>Log + Cα matrix</td><td class="win">Log + Python</td><td>Scripted</td><td>Tcl</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="mat-box">
-        <div class="mb-head"><h3>Ligand Contacts</h3><span>PLIP</span></div>
-        <table class="mat-tbl">
-          <thead><tr><th>Criterion</th><th class="win">PLIP</th><th>LigPlot+</th></tr></thead>
-          <tbody>
-            <tr><td>Halogen bonds</td><td class="win">3D rules</td><td>Not native</td></tr>
-            <tr><td>Input</td><td class="win">Direct 3D PDB</td><td>2D plot</td></tr>
-            <tr><td>Multi-copy dimers</td><td class="win">Fixed cutoffs</td><td>Manual</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 09 STEP A2: POCKET SCORING (Decompressed Open Split · 3 Short Rows + Clean Animated Visual) -->
-<section class="slide" id="s-pockets" data-tone="content" data-scene="" data-label="Step A2: Pocket scoring"
-  data-src="Xu (2018) · Tian (2023) · Le Guilloux, Schmidtke & Tufféry (2009)">
-  <div class="col" style="gap:calc(var(--u)*1.8)">
-    <h2 class="ttl sm st d1">Step A2 <span class="sep">|</span> <span class="sub">Allosteric Pocket Scoring</span></h2>
-    <div class="dark-split st d2">
-      <div class="dark-ledger">
-        <div class="dl-row"><span class="k">Tools</span><span class="v"><b>CavityPlus + PASSer</b><small>vs Fpocket (geometry only)</small></span></div>
-        <div class="dl-row"><span class="k">CorrSite</span><span class="v">Correlated motion with His132</span></div>
-        <div class="dl-row"><span class="k">Limit</span><span class="v">Tests score shifts; agreement ≠ proof</span></div>
-      </div>
-
-      <div class="scope-card">
-        <div class="scope-head"><span class="scope-title">Pocket Coupling</span></div>
-        <div class="scope-box">
-          <svg viewBox="0 0 420 156" role="img" aria-label="Animated pocket to active site elastic-network coupling">
-            <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
-              <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
-            </g>
-            <line x1="92" y1="78" x2="146" y2="78" stroke="rgba(124,183,255,0.28)" stroke-width="2.0"/>
-            <line x1="274" y1="78" x2="328" y2="78" stroke="rgba(124,183,255,0.28)" stroke-width="2.0"/>
-            <line class="anim-enm-l" x1="92" y1="78" x2="146" y2="78" stroke="#7CB7FF" stroke-width="2.4"/>
-            <line class="anim-enm-r" x1="274" y1="78" x2="328" y2="78" stroke="#7CB7FF" stroke-width="2.4"/>
-            <text x="119" y="66" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <text x="301" y="66" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="11" font-family="SFMono-Regular,Menlo,monospace">ENM</text>
-            <rect class="anim-box-glow" x="146" y="36" width="128" height="82" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <text x="210" y="67" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="13" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
-            <text x="210" y="88" text-anchor="middle" fill="#DCE4F2" font-size="11" font-family="SFMono-Regular,Menlo,monospace">271–286</text>
-            <text x="210" y="106" text-anchor="middle" fill="#9AA4B4" font-size="10" font-family="SFMono-Regular,Menlo,monospace">CorrSite + ML</text>
-            <circle cx="62" cy="78" r="28" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
-            <text x="62" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="62" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain A</text>
-            <circle cx="358" cy="78" r="28" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
-            <text x="358" y="75" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-            <text x="358" y="90" text-anchor="middle" fill="#B4BCC8" font-size="9.8" font-family="SFMono-Regular,Menlo,monospace">Chain B</text>
-          </svg>
-        </div>
-        <div class="scope-leg">
-          <span><i class="dash"></i>α10 interface</span>
-          <span><i style="background:#7CB7FF"></i>CorrSite ENM</span>
-          <span><i style="background:#FFFFFF"></i>His132 target</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 STEP B: NORMAL MODE ANALYSIS (Decompressed Open Split · 3 Short Rows + Clean Animated 2-Model Diagram) -->
-<section class="slide" id="s-nma" data-tone="content" data-scene="" data-label="Step B: Normal Mode Analysis"
-  data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Suhre & Sanejouand (2004) · Eyal, Lum & Bahar (2015)">
-  <div class="col" style="gap:calc(var(--u)*1.8)">
-    <h2 class="ttl sm st d1">Step B <span class="sep">|</span> <span class="sub">Normal Mode Analysis</span></h2>
-    <div class="dark-split st d2">
-      <div class="dark-ledger">
-        <div class="dl-row"><span class="k">Tools</span><span class="v"><b>iMODS (HA) + DynaMut2</b><small>vs ElNémo · ANM 2.0 (Cartesian Cα)</small></span></div>
-        <div class="dl-row"><span class="k">Checks</span><span class="v">Ligand retention &amp; homodimer first</span></div>
-        <div class="dl-row"><span class="k">Limit</span><span class="v">Predicted flexibility only · no solvent</span></div>
-      </div>
-
-      <div class="scope-card">
-        <div class="scope-head"><span class="scope-title">Two NMA Models</span></div>
+    <h2 class="ttl sm st d1">Methods <span class="sep">|</span> <span class="sub">Motions &amp; Residue Networks</span></h2>
+    <div class="meth-2col st d2">
+      <div class="meth-card">
+        <div class="scope-head"><span class="scope-title">Step B · Normal Mode Analysis</span></div>
         <div class="scope-box">
           <svg viewBox="0 0 420 160" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha springs">
             <text x="12" y="22" fill="#7CB7FF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
@@ -1029,49 +957,35 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i class="dash"></i>HETATM drug</span>
           <span><i style="background:#C8D0DC"></i>Cα springs</span>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 STEP C: RESIDUE NETWORKS (Decompressed Open Split · 3 Short Rows + Clean Animated Network) -->
-<section class="slide" id="s-stepc" data-tone="content" data-scene="" data-label="Step C: Residue networks"
-  data-src="Felline, Seeber & Fanelli (2020) · Clementel (2022) · Yang (2010)">
-  <div class="col" style="gap:calc(var(--u)*1.8)">
-    <h2 class="ttl sm st d1">Step C <span class="sep">|</span> <span class="sub">Residue Interaction Networks</span></h2>
-    <div class="dark-split st d2">
-      <div class="dark-ledger">
-        <div class="dl-row"><span class="k">Tool</span><span class="v"><b>webPSN v2.0</b><small>vs RING 3.0 (local contacts only)</small></span></div>
-        <div class="dl-row"><span class="k">Ligands</span><span class="v">&gt;30,000 PDB groups · normalisation checked</span></div>
-        <div class="dl-row"><span class="k">Output</span><span class="v">Hub shifts &amp; potential α10–His132 paths</span></div>
+        <p class="meth-note"><b>Fast flexing in minutes</b> (no solvent) · ligand retention checked first.</p>
       </div>
 
-      <div class="scope-card">
-        <div class="scope-head"><span class="scope-title">Allosteric Path Model</span></div>
+      <div class="meth-card">
+        <div class="scope-head"><span class="scope-title">Step C · Residue Networks (webPSN)</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 156" role="img" aria-label="Animated residue network shortest path from alpha-10 to His132">
+          <svg viewBox="0 0 420 160" role="img" aria-label="Animated residue network shortest path from alpha-10 to His132">
             <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
-              <line x1="14" y1="30" x2="406" y2="30"/><line x1="14" y1="78" x2="406" y2="78"/><line x1="14" y1="126" x2="406" y2="126"/>
+              <line x1="14" y1="32" x2="406" y2="32"/><line x1="14" y1="80" x2="406" y2="80"/><line x1="14" y1="128" x2="406" y2="128"/>
             </g>
             <g stroke="rgba(255,255,255,0.20)" stroke-width="1.1">
-              <line x1="66" y1="78" x2="146" y2="34"/><line x1="146" y1="34" x2="254" y2="34"/><line x1="254" y1="34" x2="352" y2="78"/>
-              <line x1="66" y1="78" x2="146" y2="120"/><line x1="146" y1="120" x2="254" y2="120"/><line x1="254" y1="120" x2="352" y2="78"/>
-              <line x1="146" y1="34" x2="162" y2="78"/><line x1="254" y1="34" x2="258" y2="78"/>
-              <line x1="146" y1="120" x2="162" y2="78"/><line x1="254" y1="120" x2="258" y2="78"/>
+              <line x1="66" y1="80" x2="146" y2="36"/><line x1="146" y1="36" x2="254" y2="36"/><line x1="254" y1="36" x2="352" y2="80"/>
+              <line x1="66" y1="80" x2="146" y2="122"/><line x1="146" y1="122" x2="254" y2="122"/><line x1="254" y1="122" x2="352" y2="80"/>
+              <line x1="146" y1="36" x2="162" y2="80"/><line x1="254" y1="36" x2="258" y2="80"/>
+              <line x1="146" y1="122" x2="162" y2="80"/><line x1="254" y1="122" x2="258" y2="80"/>
             </g>
-            <line x1="66" y1="78" x2="352" y2="78" stroke="#3D689E" stroke-width="2.4"/>
-            <line class="anim-net-pulse" x1="66" y1="78" x2="352" y2="78" stroke="#7CB7FF" stroke-width="3.2" stroke-linecap="square"/>
+            <line x1="66" y1="80" x2="352" y2="80" stroke="#3D689E" stroke-width="2.4"/>
+            <line class="anim-net-pulse" x1="66" y1="80" x2="352" y2="80" stroke="#7CB7FF" stroke-width="3.2" stroke-linecap="square"/>
             <g fill="#7C8696">
-              <circle cx="146" cy="34" r="4.5"/><circle cx="254" cy="34" r="4.5"/>
-              <circle cx="146" cy="120" r="4.5"/><circle cx="254" cy="120" r="4.5"/>
+              <circle cx="146" cy="36" r="4.5"/><circle cx="254" cy="36" r="4.5"/>
+              <circle cx="146" cy="122" r="4.5"/><circle cx="254" cy="122" r="4.5"/>
             </g>
-            <circle cx="66" cy="78" r="25" fill="rgba(255,255,255,0.09)" stroke="#E4EAF2" stroke-width="1.8"/>
-            <text x="66" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <circle cx="162" cy="78" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle cx="258" cy="78" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle class="anim-net-ring" cx="352" cy="78" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
-            <circle cx="352" cy="78" r="25" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
-            <text x="352" y="82" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <circle cx="66" cy="80" r="25" fill="rgba(255,255,255,0.09)" stroke="#E4EAF2" stroke-width="1.8"/>
+            <text x="66" y="84" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <circle cx="162" cy="80" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="258" cy="80" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle class="anim-net-ring" cx="352" cy="80" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
+            <circle cx="352" cy="80" r="25" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="352" y="84" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
           </svg>
         </div>
         <div class="scope-leg">
@@ -1079,100 +993,23 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <span><i class="sq" style="background:#E4EAF2"></i>α10 source</span>
           <span><i style="background:#FFFFFF"></i>His132 target</span>
         </div>
+        <p class="meth-note"><b>Contacts + motion</b> (&gt;30k PDB groups) · potential paths only.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 STEP D: EXPLICIT-SOLVENT MD & TECHNICAL LIMITS (Ultra-Clean Neuralink Open Hairline 2x2 Grid) -->
-<section class="slide" id="s-md" data-tone="content" data-scene="" data-label="Optional MD & limits"
-  data-src="Eastman (2017) · Abraham (2015) · Hollingsworth & Dror (2018) · Grossfield (2018) · Wang (2004) · Boothroyd (2023)">
-  <div class="col" style="gap:calc(var(--u)*1.45)">
-    <h2 class="ttl sm st d1">Step D <span class="sep">|</span> <span class="sub">Explicit-Solvent MD Limits</span></h2>
-    <div class="md-scale st d2">
-      <div><b>Core (Steps B–C)</b><span>Minutes · no solvent</span></div>
-      <div><b>Optional MD</b><span>OpenMM / GROMACS · GPU</span></div>
-    </div>
-    <div class="md-grid st d3">
-      <div class="md-cell">
-        <span class="mc-k">Force fields</span>
-        <span class="mc-t">Ligand &amp; NADP(H) parameters</span>
-        <span class="mc-p">GAFF or OpenFF 2.0 validation.</span>
-      </div>
-      <div class="md-cell">
-        <span class="mc-k">Input prep</span>
-        <span class="mc-t">Missing α10 loops</span>
-        <span class="mc-p">Loop modelling in 3 PDBs.</span>
-      </div>
-      <div class="md-cell">
-        <span class="mc-k">System size</span>
-        <span class="mc-t">Solvated ~93 kDa dimer</span>
-        <span class="mc-p">&gt;50,000–100,000 atoms on GPU.</span>
-      </div>
-      <div class="md-cell">
-        <span class="mc-k">Sampling</span>
-        <span class="mc-t">Independent replicates</span>
-        <span class="mc-p">Multiple runs for autocorrelation.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 13 PROPOSED PROJECT PLAN (Open Horizontal Roadmap over Glossy Liquid-Mercury) -->
-<section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Workflow & Data Prep"
-  data-src="Core Steps A–C achievable in timeframe · Step D optional">
-  <div class="col" style="gap:calc(var(--u)*1.45)">
-    <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Workflow &amp; Data Preparation</span></h2>
-    <div class="plan-rows st d2">
-      <div class="prow prep">
-        <span class="st-k">Prep</span>
-        <span class="st-h">Data Preparation</span>
-        <span class="st-d">Chains, altLocs &amp; α10 gaps</span>
-        <span class="st-t">RCSB PDB · ChimeraX</span>
-      </div>
-      <div class="prow">
-        <span class="st-k">Step A</span>
-        <span class="st-h">Structure &amp; Pockets</span>
-        <span class="st-d">Alignments, Cα maps, contacts, pockets</span>
-        <span class="st-t">ChimeraX · PLIP · CavityPlus · PASSer</span>
-      </div>
-      <div class="prow">
-        <span class="st-k">Step B</span>
-        <span class="st-h">Collective Motions</span>
-        <span class="st-d">Heavy-atom vs Cα NMA</span>
-        <span class="st-t">iMODS (HA) · DynaMut2</span>
-      </div>
-      <div class="prow">
-        <span class="st-k">Step C</span>
-        <span class="st-h">Residue Networks</span>
-        <span class="st-d">Hubs &amp; potential α10–His132 paths</span>
-        <span class="st-t">webPSN v2.0</span>
-      </div>
-      <div class="prow ext">
-        <span class="st-k">Step D*</span>
-        <span class="st-h">Solvent MD (Optional)</span>
-        <span class="st-d">Only if Steps A–C finish early</span>
-        <span class="st-t">OpenMM / GROMACS</span>
-      </div>
-    </div>
-    <div class="plan-ctl st d3">
-      <span><b>Controls:</b> 6ADG &amp; cryo-EM 9YHA</span>
-      <span>Protein-only fallback if ligand NMA fails</span>
-    </div>
-  </div>
-</section>
-
-<!-- 14 CONTROLS AND INTERPRETATION CRITERIA (Decompressed Open Split · Zero Nested Boxes!) -->
-<section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & criteria"
-  data-src="RCSB PDB records · Ma & Yun (2018) · Liu (2023) · McCoy (2024) · Hu (2026)">
+<!-- 09 CONTROLS, GAPS & MD LIMITS (Open Split · Real RCSB Coverage + Baseline + Why MD Optional) -->
+<section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & Limits"
+  data-src="RCSB PDB · Ma & Yun (2018) · Liu (2023) · Hu (2026) · Hollingsworth & Dror (2018) · Grossfield (2018)">
   <div class="col" style="gap:calc(var(--u)*1.55)">
-    <h2 class="ttl sm st d1">Controls <span class="sep">|</span> <span class="sub">Interpretation Criteria</span></h2>
+    <h2 class="ttl sm st d1">Controls <span class="sep">|</span> <span class="sub">Guardrails &amp; MD Limits</span></h2>
     <div class="ctrl-split">
       <div class="dec-rows st d2">
-        <div class="dec-row"><span class="t">Variability baseline</span><span class="s">6VEI vs 6ADG (comparable shifts inconclusive)</span></div>
+        <div class="dec-row"><span class="t">Variability baseline</span><span class="s">6VEI vs 6ADG (practical reference, not cutoff)</span></div>
         <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA (matched residues)</span></div>
-        <div class="dec-row"><span class="t">Server limits</span><span class="s">Agreement ≠ proof; assumptions reported</span></div>
-        <div class="dec-row"><span class="t">Binding vs inhibition</span><span class="s">Equilibrium K<sub>D</sub> ≠ IC<sub>50</sub> (Liu, 2023)</span></div>
+        <div class="dec-row"><span class="t">Why MD is optional</span><span class="s">Parameters, α10 loops, ~100k atoms, repeats</span></div>
+        <div class="dec-row"><span class="t">Limits &amp; binding</span><span class="s">Agreement ≠ proof · K<sub>D</sub> ≠ IC<sub>50</sub> (Liu, 2023)</span></div>
       </div>
 
       <div class="scope-stack st d3">
@@ -1252,22 +1089,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 15 SUMMARY (Airy Open Hairlines over Midnight-Slate) -->
-<section class="slide" id="s-summary" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Summary"
-  data-src="40 peer-reviewed references">
-  <div class="keynote-center">
-    <div class="keynote-inner" style="max-width:none; gap:calc(var(--u)*2.2)">
-      <h2 class="keynote-q st d1" style="font-size:clamp(34px,calc(var(--u)*4.1),58px)">Summary</h2>
-      <div class="keynote-sum-list st d2">
-        <div class="keynote-sum-item"><b>Target</b><span>Six IDH1 R132H PDBs · three inhibitors &amp; two controls.</span></div>
-        <div class="keynote-sum-item"><b>Software</b><span>Free literature-selected tools; MD limits assessed upfront.</span></div>
-        <div class="keynote-sum-item"><b>Plan</b><span>Prep + Core Steps A–C realistic; Step D optional.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 16 THANK YOU & ACKNOWLEDGEMENTS (Apple Keynote Midnight-Slate Horizon Glow) -->
+<!-- 10 THANK YOU & ACKNOWLEDGEMENTS (Apple Keynote Midnight-Slate Horizon Glow) -->
 <section class="slide" id="s-ack" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Thank You & Acknowledgements"
   data-src="">
   <div class="keynote-center">
@@ -1354,7 +1176,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
 <div id="foot">
   <span id="src"></span>
-  <button id="count" title="Slide index">01 / 16</button>
+  <button id="count" title="Slide index">01 / 10</button>
 </div>
 
 <aside id="notes" hidden>
@@ -1371,7 +1193,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 
 <div id="jump-drawer" hidden role="dialog" aria-modal="true" aria-label="Slide index">
   <div class="panel">
-    <div class="top"><h3>Slides (16 main + 3 backups)</h3><button class="close" id="jump-close">Close</button></div>
+    <div class="top"><h3>Slides (10 main + 3 backups)</h3><button class="close" id="jump-close">Close</button></div>
     <div class="grid" id="jump-grid"></div>
   </div>
 </div>
@@ -1379,7 +1201,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <script>
 (() => {
 "use strict";
-const NOTES = ["Good morning. Today I am presenting my preliminary literature review and computational project plan comparing how three approved allosteric inhibitors interact with mutant IDH1 R132H. Everything here is based on published literature, Protein Data Bank records and official software documentation — no computational runs have been carried out yet.", "To set the biological context: wild-type Isocitrate Dehydrogenase 1, or IDH1, normally converts isocitrate to alpha-ketoglutarate (alpha-KG) while producing NADPH. In gliomas and acute myeloid leukaemia, the R132H point mutation impairs that normal reaction and instead uses NADPH to reduce alpha-KG into the oncometabolite D-2-hydroxyglutarate, or D-2-HG (Dang et al., 2009).\nD-2-HG accumulates to high concentrations and competitively inhibits alpha-KG-dependent dioxygenases — including TET2 DNA demethylases and histone demethylases (Xu et al., 2011). That causes DNA and histone hypermethylation and blocks normal cell differentiation (Lu et al., 2012; Turcan et al., 2012). Inhibiting mutant IDH1 lowers D-2-HG and promotes differentiation (Rohle et al., 2013).", "Structurally, IDH1 works as a homodimer — Chain A in light grey and Chain B in darker grey — with two catalytic active sites near His132 shown in pink.\nRather than binding at His132, all three approved inhibitors sit inside an allosteric pocket right between the two golden alpha-10 helices (residues 271 to 286) at the dimer interface, spatially separated from the active sites (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Here are the three approved drugs with their 2D chemical structures and crystal binding poses inside the alpha-10 pocket: ivosidenib and olutasidenib are used in acute myeloid leukaemia, and vorasidenib in low-grade glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023a,b).\nEven though they share the same pocket, they differ clearly in size, copy number and reported contacts: ivosidenib at 583.0 daltons binds one copy and hydrogen-bonds Ser280; vorasidenib at 414.7 daltons binds one copy and bridges Gln277 across both chains; and olutasidenib at 354.8 daltons is small enough that two copies bind symmetrically per dimer with no direct Ser280 hydrogen bond.", "To compare these drugs directly, I selected six experimental Biological Assembly 1 homodimers from the RCSB Protein Data Bank — no AlphaFold predictions and no docking.\nFive structures come from X-ray crystallography — where proteins are packed into a repeating crystal lattice — giving inhibitor-free, NADP+-bound 3MAR at 3.41 angstroms (Yang et al., 2010), plus one ~2.1-angstrom complex per drug: 6VEI for vorasidenib (Konteatis et al., 2020), 8T7O for ivosidenib (McCoy et al., 2024), and 6U4J for olutasidenib (Caravella et al., 2020).\nAlongside them are two controls: 6ADG, a second independent vorasidenib crystal (Ma and Yun, 2018) to gauge crystal-to-crystal variability, and 9YHA, a 2.69-angstrom inhibitor-free cryo-EM structure (Hu et al., 2026) — flash-frozen in thin ice without crystal packing contacts, letting me check consistency across experimental methods. Note that 6VEI and 6ADG carry NADPH while the rest carry NADP+, and alpha-10 is partly unresolved in 3MAR, 9YHA and Chain B of 8T7O.", "Because these published structures were solved by different groups using different methods, it is difficult to compare the three drugs directly across studies.\nMy research question asks: do ivosidenib, vorasidenib and olutasidenib differ in their associated conformations, predicted motions and residue networks in IDH1 R132H compared with inhibitor-free structures?\nMy hypothesis is that differences in drug size, binding stoichiometry and contacts at Gln277 and Ser280 are expected to be associated with distinct alpha-10 conformations, predicted flexibility and potential alpha-10-to-His132 pathways — interpreted alongside 6ADG and 9YHA controls, with resistance mutations such as S280F excluded.", "Because this is a computational project, evaluating software from the literature and official documentation is central to the plan. This table summarises the five analysis layers — structure and alignment, contacts, pocket scoring, collective motions and residue networks — alongside the alternatives I reviewed and why each free tool is proposed, with explicit-solvent MD kept optional.", "For Step A1, I chose UCSF ChimeraX (Meng et al., 2023) over PyMOL and VMD because it is free for academic use, handles both X-ray crystals and the cryo-EM reference 9YHA natively, and records automatic command logs to support reproducibility. Because ChimeraX lacks a built-in distance difference map tool, I will pair it with a short Python script to compute superposition-free C-alpha distance matrices on matched resolved residues.\nFor ligand contacts, I chose PLIP (Adasme et al., 2021) over LigPlot+ (Laskowski and Swindells, 2011) because PLIP evaluates 3D PDB files directly under fixed geometric cutoffs and checks potential directional halogen-bond geometries (noting chlorine in all three drugs is a much more typical halogen-bond donor than fluorine).", "For Step A2 pocket analysis, Fpocket (2009) scores static geometry alone without testing active-site coupling. I propose combining CavityPlus (Xu et al., 2018) — using CorrSite to test motion correlation against a defined region around His132 — with PASSer (Tian et al., 2023) for an independent machine-learning score. Crystals already confirm the pocket, so agreement does not prove an allosteric site; instead, both servers will test whether predicted volumes and coupling scores shift between inhibitor-free and bound dimers.", "Static structures cannot show global dimer breathing directly, so Step B uses Normal Mode Analysis to predict low-frequency harmonic flexibility rapidly without explicit solvent (Bahar et al., 2010). Older Cartesian C-alpha servers like ElNemo and ANM 2.0 can distort bond geometry and drop ligands.\nAs shown on the right, I propose comparing two distinct models: iMODS (Lopez-Blanco et al., 2014) in heavy-atom internal phi/psi dihedral angles — checking upfront whether our drugs and NADP(H) are retained — alongside DynaMut2 (Rodrigues et al., 2021), which runs standalone C-alpha elastic-network NMA via Bio3D, typically without ligands. Differences between them reflect model assumptions rather than proving direct causation.", "For Step C, RING 3.0 (Clementel et al., 2022) focuses on local contact chemistry, whereas webPSN v2.0 (Felline, Seeber and Fanelli, 2020) combines weighted residue contact graphs with correlated motions to trace potential long-range pathways across the dimer. It includes normalisation factors for over 30,000 non-protein PDB groups, though I will check upfront that our inhibitors and cofactors normalise properly, and treat any alpha-10-to-His132 routes strictly as potential pathways.", "NMA runs in minutes without solvent, whereas explicit-solvent molecular dynamics in open-source GPU engines like OpenMM (Eastman et al., 2017) or GROMACS (Abraham et al., 2015) would capture water bridges and bond lifetimes — but adds four practical bottlenecks:\nFirst, halogenated drugs and NADP(H) require GAFF or OpenFF 2.0 parameter validation. Second, unresolved alpha-10 loops in 3MAR, 9YHA and 8T7O Chain B need loop modelling and protonation checks. Third, a solvated ~93-kilodalton dimer can reach tens of thousands to over 100,000 atoms, requiring GPU compute. Fourth, single runs are autocorrelated, so uncertainty demands multiple independent replicates (Hollingsworth and Dror, 2018; Grossfield et al., 2018). MD therefore remains optional.", "This roadmap summarises execution order. First comes Data Preparation: downloading all six Biological Assembly 1 PDBs, checking chain IDs, alternate conformations and documenting unresolved alpha-10 gaps separately.\nThen Core Steps A, B and C run across all six structures using ChimeraX, Python and free web servers — with a comparable protein-only fallback in Step B if ligand-inclusive NMA cannot be generated consistently. Optional Step D only runs if Steps A to C finish early and ligand parameters validate.", "Four controls keep the interpretation rigorous. On the top right is real published RCSB PDB coverage across residues 262 to 300: those red bars show exact unresolved alpha-10 gaps in 3MAR, 9YHA and 8T7O Chain B, which is why alignments only compare matched resolved residues.\nBelow that is the variability rule: 6VEI versus 6ADG gives a practical baseline — not a statistical threshold — so shifts comparable to that baseline are reported as inconclusive, while larger shifts are inspected alongside resolution, cofactor and crystal-packing confounders. Finally, equilibrium binding affinity KD is never equated to enzymatic IC50 (Liu et al., 2023).", "To summarise: six published IDH1 R132H structures span three approved inhibitors and two controls; free tools were selected from published literature with explicit-solvent MD limits assessed upfront; and Data Preparation plus Core Steps A to C provide a realistic workflow to test in the next phase, with Step D kept optional.", "Thank you for your attention. I would also like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout this literature review and project plan. I am happy to take any questions.", "Backup B1 lists all six RCSB PDB Biological Assembly 1 homodimers proposed for this study: inhibitor-free NADP+-bound 3MAR, the three ~2.1-angstrom inhibitor complexes (6VEI, 8T7O, 6U4J), the independent vorasidenib variability reference 6ADG (Ma and Yun, 2018), and the inhibitor-free cryo-EM reference 9YHA (Hu et al., 2026).", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan across software and MD (21), structure and drugs (10), and biology and clinical studies (9).", "Backup B3 provides supporting literature context for Q&A: S280F cellular resistance data (Reinbold et al., 2022; noting published crystals 7PJM and 7PJN carry R132C rather than R132H), plus Lipinski's Rule of 5 (2001) alongside RCSB PDB molecular weights — noting MW alone does not determine blood-brain barrier entry and in perioperative glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) reduced tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
+const NOTES = ["Good morning. Today I'm presenting my literature review and project plan comparing three approved drugs for mutant IDH1 R132H. Everything here is based on published papers, PDB structures, and software manuals — no computational runs have been done yet.", "Normal IDH1 (Isocitrate Dehydrogenase 1) turns isocitrate into alpha-ketoglutarate (alpha-KG) and makes NADPH. In gliomas and AML, the R132H mutation breaks that job and instead uses NADPH to turn alpha-KG into D-2-HG (Dang et al., 2009).\nBecause D-2-HG looks almost identical to alpha-KG, it steals alpha-KG's spot and blocks TET2 and JMJD (Xu et al., 2011). Those enzymes normally remove methyl tags from DNA and histones — when blocked, methyl tags pile up, switching off differentiation genes so cells stay stuck dividing as cancer cells (Lu et al., 2012; Turcan et al., 2012). Blocking mutant IDH1 drops D-2-HG and lets cells mature again (Rohle et al., 2013).", "IDH1 works as a pair of identical halves — Chain A in light grey and Chain B in darker grey — with two active sites at His132 shown in pink. None of the drugs bind at His132; instead they sit in a remote pocket right in the middle between the two gold alpha-10 helices (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Zooming straight into the centre of the dimer, you can see how the two golden alpha-10 helices (residues 271 to 286) frame the drug pocket around vorasidenib. The key anchor residues are Gln277 and Ser280, shown in white — published structures show binding here locks the dimer in an inactive open shape so the active site and Mg2+ cannot line up properly.", "Here are the three approved drugs — ivosidenib and olutasidenib for AML, and vorasidenib for glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023). Even in the same alpha-10 pocket, they bind very differently: ivosidenib is biggest at 583 Da (1 copy, H-bonds Ser280); vorasidenib is medium at 415 Da (1 copy, bridges Gln277 across both chains); and olutasidenib is smallest at 355 Da so two copies fit symmetrically with no Ser280 H-bond.", "Because different labs solved these structures with different tools, all three drugs haven't been compared one consistent way. My question asks whether the three drugs differ in 3D shape, predicted motions, and residue networks compared with inhibitor-free IDH1 R132H.\nMy hypothesis is that differences in drug size, copy number, and Gln277/Ser280 contacts alter alpha-10 flexibility and potential alpha-10-to-His132 paths. I'll use six real experimental PDB structures — no AlphaFold or docking — including 6ADG and cryo-EM 9YHA controls, with S280F excluded.", "This roadmap shows my complete free workflow. First is Data Prep: checking all six real PDBs, chains, and missing alpha-10 gaps in ChimeraX. Step A compares shapes, Python C-alpha distance maps (to avoid overlap bias), 3D contacts in PLIP (including halogen bonds), and His132 pocket coupling in CavityPlus and PASSer. Step B runs Normal Mode Analysis in iMODS and DynaMut2 (with a protein-only fallback if ligand NMA fails). Step C maps residue networks in webPSN. Step D — full GPU molecular dynamics in OpenMM or GROMACS — is strictly optional if Steps A to C finish early.", "To go beyond frozen crystals quickly, Step B uses Normal Mode Analysis — treating bonds like springs to estimate slow flexing in minutes without water (Bahar et al., 2010) — comparing heavy-atom iMODS (checking first that drugs stay in) against C-alpha DynaMut2 (Lopez-Blanco et al., 2014; Rodrigues et al., 2021).\nOn the right, Step C uses webPSN v2.0 (Felline et al., 2020) to turn the dimer into a connected residue map combining contacts and motion, searching for hubs and potential alpha-10-to-His132 paths — strictly treated as potential paths, not proven mechanisms.", "Four rules keep the interpretation honest. Top right shows real RCSB PDB missing alpha-10 residues in red (3MAR, 9YHA, and 8T7O Chain B), so I only compare matched resolved residues. Bottom right shows the variability baseline: comparing two separate vorasidenib crystals (6VEI vs 6ADG, Ma & Yun, 2018) gives a practical reference — not a statistical cutoff — and comparing X-ray 3MAR with flash-frozen cryo-EM 9YHA (Hu et al., 2026) checks consistency without crystal packing.\nWater-box MD stays optional because of drug force-field parameters, missing alpha-10 loops, ~100k solvated atoms, and independent repeats (Hollingsworth & Dror, 2018; Grossfield et al., 2018). Finally, server agreement is not proof, and binding affinity KD is not equal to IC50 (Liu et al., 2023).", "Thank you for listening. I'd like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout this literature review and project plan. I'm happy to take any questions.", "Backup B1 lists all six experimental RCSB PDB Biological Assembly 1 homodimers: inhibitor-free NADP+-bound 3MAR (3.41 A), the three ~2.1 A drug complexes (6VEI vorasidenib, 8T7O ivosidenib, 6U4J olutasidenib), the second vorasidenib variability crystal 6ADG (3.00 A, Ma & Yun, 2018), and the inhibitor-free cryo-EM control 9YHA (2.69 A, Hu et al., 2026). Note 6VEI and 6ADG carry NADPH while the rest carry NADP+.", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan across software and MD (21), structure and drugs (10), and biology and clinical studies (9).", "Backup B3 covers two Q&A topics: S280F blocks ivosidenib and vorasidenib while olutasidenib keeps working (Reinbold et al., 2022), but published S280F crystals 7PJM and 7PJN carry R132C rather than R132H; and while ivosidenib (583 Da) exceeds Lipinski's 500 Da guideline, MW alone does not determine blood-brain barrier entry — in glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) cut tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
 const PDBS = null;
 const DATA_DIR = "";
 
@@ -1625,18 +1447,19 @@ const FluidBg = (() => {
   return { resize, setActive, start, stop };
 })();
 
-/* ────────────── Luminous Perimeter-Shimmer + Cursor-Reactive IDH1 R132H Dot-Matrix (Zero Stars) ────────────── */
+/* ────────────── Luminous Glowing + Cursor-Reactive IDH1 R132H Dot-Matrix (Zero Stars) ────────────── */
 const Sky = (() => {
   const cvs = $("#sky-canvas"), ctx = cvs.getContext("2d");
   let W = 0, H = 0, dpr = 1, wordDots = [], wordMinX = 0, wordSpanX = 1, raf = 0, activeMode = "";
+  let glowCvs = null, glowX = 0, glowY = 0, glowW = 0, glowH = 0;
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false };
 
   function buildCover() {
     wordDots = [];
     const padX = Math.max(28, W * 0.036);
     const availW = W - padX * 2;
-    const bandH = Math.min(H * 0.21, availW * 0.142);
-    const yBottom = H - Math.max(46, H * 0.062);
+    const bandH = Math.min(H * 0.195, availW * 0.135);
+    const yBottom = H - Math.max(44, H * 0.056);
     const yTop = yBottom - bandH;
 
     const off = document.createElement("canvas");
@@ -1660,6 +1483,24 @@ const Sky = (() => {
     const ox0 = (W - drawW) / 2, oy0 = yTop + (bandH - drawH) / 2;
     wordMinX = ox0; wordSpanX = Math.max(1, drawW);
 
+    // Pre-bake pure optical glow silhouette (shadow-only pass so dot-matrix stays razor-sharp in front)
+    const gPad = 76;
+    glowX = ox0 - gPad; glowY = oy0 - gPad;
+    glowW = Math.ceil(drawW + gPad * 2); glowH = Math.ceil(drawH + gPad * 2);
+    glowCvs = document.createElement("canvas");
+    glowCvs.width = glowW; glowCvs.height = glowH;
+    const gctx = glowCvs.getContext("2d");
+    const shift = 6000;
+    gctx.shadowOffsetX = shift; gctx.shadowOffsetY = 0;
+    [
+      ["rgba(116, 178, 255, 0.72)", 54],
+      ["rgba(168, 214, 255, 0.85)", 26],
+      ["rgba(235, 246, 255, 0.90)", 11]
+    ].forEach(([col, blur]) => {
+      gctx.shadowColor = col; gctx.shadowBlur = blur;
+      gctx.drawImage(off, minX, minY, inkW, inkH, gPad - shift, gPad, drawW, drawH);
+    });
+
     const step = W < 820 ? 6 : Math.max(6.2, Math.min(8.0, drawW / 158));
     const cols = Math.floor(drawW / step), rows = Math.floor(drawH / step);
     const grid = new Uint8Array((rows + 1) * (cols + 1));
@@ -1672,15 +1513,14 @@ const Sky = (() => {
     for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) {
       const a = grid[r * (cols + 1) + c];
       if (!a) continue;
-      // Detect outer perimeter dots of every letter for subtle architectural rim glow
       const isEdge = (r === 0 || r === rows || c === 0 || c === cols ||
         !grid[(r - 1) * (cols + 1) + c] || !grid[(r + 1) * (cols + 1) + c] ||
         !grid[r * (cols + 1) + (c - 1)] || !grid[r * (cols + 1) + (c + 1)]);
       const px = ox0 + c * step, py = oy0 + r * step;
       wordDots.push({
         ox: px, oy: py, x: px, y: py, vx: 0, vy: 0,
-        rad: step * (isEdge ? 0.305 : 0.255),
-        baseA: isEdge ? 0.88 : 0.50,
+        rad: step * (isEdge ? 0.32 : 0.265),
+        baseA: isEdge ? 0.96 : 0.70,
         u: (px - wordMinX) / wordSpanX,
         isEdge,
         phase: c * 0.17 + r * 0.29
@@ -1702,8 +1542,15 @@ const Sky = (() => {
     ctx.clearRect(0, 0, W, H);
     if (!wordDots.length) return;
     const t = now * 0.001;
-    // Calm architectural light sweep gliding across the letters every ~6.5 seconds
-    const cycle = (t * 0.155) % 1.38 - 0.19;
+    // Continuous luminous aura behind IDH1 R132H with gentle breathing radiance
+    if (glowCvs) {
+      ctx.save();
+      ctx.globalAlpha = REDUCED ? 0.85 : (0.78 + 0.18 * Math.sin(t * 1.15));
+      ctx.drawImage(glowCvs, glowX, glowY, glowW, glowH);
+      ctx.restore();
+    }
+    // Radiant light sweep gliding across the glowing letters every ~5.4 seconds
+    const cycle = (t * 0.185) % 1.38 - 0.19;
     const radius = 118, r2 = radius * radius;
 
     for (let i = 0; i < wordDots.length; i++) {
@@ -1724,16 +1571,18 @@ const Sky = (() => {
 
       const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
       const distSweep = Math.abs(d.u - cycle);
-      const wave = REDUCED ? 0 : Math.exp(-(distSweep * distSweep) / (2 * 0.055 * 0.055));
-      const shimmer = REDUCED ? 0 : Math.sin(t * 1.4 + d.phase) * 0.035;
-      const edgeBoost = d.isEdge ? wave * 0.36 : wave * 0.24;
-      const alpha = Math.max(0.28, Math.min(1, d.baseA + shimmer + edgeBoost + Math.min(0.26, disp * 0.014)));
-      const rad = d.rad + (d.isEdge ? wave * 0.55 : wave * 0.25) + Math.min(1.0, disp * 0.018);
+      const wave = REDUCED ? 0 : Math.exp(-(distSweep * distSweep) / (2 * 0.068 * 0.068));
+      const shimmer = REDUCED ? 0 : Math.sin(t * 1.6 + d.phase) * 0.04;
+      const edgeBoost = d.isEdge ? wave * 0.42 : wave * 0.28;
+      const alpha = Math.max(0.45, Math.min(1, d.baseA + shimmer + edgeBoost + Math.min(0.26, disp * 0.014)));
+      const rad = d.rad + (d.isEdge ? wave * 0.65 : wave * 0.32) + Math.min(1.0, disp * 0.018);
 
-      // Subtle optical halo on letter perimeters as the luminous wave glides past
-      if (d.isEdge && wave > 0.14) {
-        ctx.fillStyle = `rgba(195,222,255,${(wave * 0.22).toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(d.x, d.y, rad * 2.55, 0, Math.PI * 2); ctx.fill();
+      // Continuous subtle perimeter glow + bright ice-white surge as the sweep passes
+      if (d.isEdge) {
+        const haloA = 0.20 + wave * 0.42;
+        const haloR = rad * (2.35 + wave * 1.15);
+        ctx.fillStyle = `rgba(175,216,255,${haloA.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(d.x, d.y, haloR, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
       ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2); ctx.fill();
@@ -1878,14 +1727,15 @@ const Scopes = (() => {
 })();
 
 /* ───────────────────────── Slide Engine ───────────────────────── */
-const slides = $$(".slide"), MAIN = 16;
+const slides = $$(".slide"), MAIN = 10;
 const stageEl = $("#stage"), viewerEl = $("#viewer"), statusEl = $("#status");
 const srcEl = $("#src"), countEl = $("#count"), notesBodyEl = $("#notesBody");
-let cur = -1, stageVisible = false, curRect = null, activeRectKey = "", resizeT = 0;
+let cur = -1, stageVisible = false, curRect = null, activeRectKey = "", activeSceneName = "", resizeT = 0;
 
 const RECT = {
-  "s-cover":  [.08, .11, .84, .60],
-  "s-target": [.40, 0, .60, 1]
+  "s-cover":  [.02, .125, .96, .625],
+  "s-target": [.40, 0, .60, 1],
+  "s-pocket": [.40, 0, .60, 1]
 };
 
 function computeRect(id) {
@@ -2060,6 +1910,19 @@ const centroid = list => { let x=0,y=0,z=0; for (const a of list){x+=a.x;y+=a.y;
 const cartoon = (color, extra = {}) => ({ cartoon: Object.assign({ color, thickness: 0.40, arrows: true, tubes: false }, extra) });
 function qmul(a, b) { return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1], a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0], a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]; }
 function qAxis(ax, ay, az, deg) { const h = deg * Math.PI / 360, s = Math.sin(h); return [ax*s, ay*s, az*s, Math.cos(h)]; }
+function qslerp(a, b, t) {
+  let dot = a[0]*b[0] + a[1]*b[1] + a[2]*b[2] + a[3]*b[3];
+  let bx = b[0], by = b[1], bz = b[2], bw = b[3];
+  if (dot < 0) { dot = -dot; bx = -bx; by = -by; bz = -bz; bw = -bw; }
+  if (dot > 0.9995) {
+    const r = [a[0]+(bx-a[0])*t, a[1]+(by-a[1])*t, a[2]+(bz-a[2])*t, a[3]+(bw-a[3])*t];
+    const l = Math.hypot(r[0], r[1], r[2], r[3]) || 1;
+    return [r[0]/l, r[1]/l, r[2]/l, r[3]/l];
+  }
+  const th0 = Math.acos(Math.min(1, Math.max(-1, dot))), th = th0 * t, s0 = Math.sin(th0);
+  const w0 = Math.sin(th0 - th) / s0, w1 = Math.sin(th) / s0;
+  return [a[0]*w0 + bx*w1, a[1]*w0 + by*w1, a[2]*w0 + bz*w1, a[3]*w0 + bw*w1];
+}
 function setViewSilent(inst, v) { if (!inst || !inst.modelGroup) return; inst.modelGroup.position.set(v[0], v[1], v[2]); inst.rotationGroup.position.z = v[3]; inst.rotationGroup.quaternion.set(v[4], v[5], v[6], v[7]); }
 
 function applyFullStyle(m, withHis = false) {
@@ -2069,6 +1932,47 @@ function applyFullStyle(m, withHis = false) {
   V.setStyle({ model: m, chain: "B", resi: "271-286" }, cartoon(COL.a10B, { thickness: 0.48 }));
   V.setStyle({ model: m, resn: "9UO" }, { sphere: { color: COL.vor, scale: 0.94 } });
   if (withHis) V.addStyle({ model: m, resi: 132 }, { sphere: { color: COL.his, scale: 1.0 } });
+}
+
+function applyPocketStyle(m) {
+  V.setStyle({ model: m }, cartoon("#6C7484", { opacity: 0.24, thickness: 0.30 }));
+  V.setStyle({ model: m, chain: "A", resi: "271-286" }, cartoon(COL.a10A, { thickness: 0.54 }));
+  V.setStyle({ model: m, chain: "B", resi: "271-286" }, cartoon(COL.a10B, { thickness: 0.54 }));
+  V.addStyle({ model: m, resi: [277, 280] }, { stick: { radius: 0.18, colorscheme: "whiteCarbon" } });
+  V.setStyle({ model: m, resn: "9UO" }, {
+    stick: { radius: 0.25, color: COL.vor },
+    sphere: { scale: 0.34, color: COL.vor }
+  });
+  V.addStyle({ model: m, resn: "9UO", elem: "F" }, { sphere: { scale: 0.42, color: "#4EE6CE" } });
+  V.addStyle({ model: m, resn: "9UO", elem: "Cl" }, { sphere: { scale: 0.46, color: "#6AEF8C" } });
+}
+
+function makeLblStyle(borderCol = "#FFFFFF") {
+  return {
+    font: "SFMono-Regular, Menlo, monospace", fontSize: 13, fontColor: "#FFFFFF",
+    backgroundColor: "#050506", backgroundOpacity: 0.92, borderThickness: 1, borderColor: borderCol,
+    padding: 4, inFront: true, alignment: "center"
+  };
+}
+
+function addDimerOverlay(m) {
+  const dc = centroid(atoms(m, { resn: "9UO" }));
+  for (const ch of ["A", "B"]) {
+    const ca = atoms(m, { chain: ch, resi: 132, atom: "CA" })[0];
+    if (ca) {
+      V.addCylinder({ start: dc, end: {x:ca.x,y:ca.y,z:ca.z}, radius: 0.14, color: COL.his, dashed: true, dashLength: 0.35, gapLength: 0.25, fromCap: 1, toCap: 1 });
+      V.addLabel(`His132 ${ch}`, Object.assign({ position: { x: ca.x, y: ca.y + 4.4, z: ca.z } }, makeLblStyle("#FFFFFF")), null, true);
+    }
+  }
+}
+
+function addPocketOverlay(m) {
+  const dc = centroid(atoms(m, { resn: "9UO" }));
+  V.addLabel("Vorasidenib", Object.assign({ position: { x: dc.x, y: dc.y + 3.6, z: dc.z } }, makeLblStyle(COL.vor)), null, true);
+  const qB = atoms(m, { chain: "B", resi: 277, atom: "CA" })[0];
+  if (qB) V.addLabel("Gln277", Object.assign({ position: { x: qB.x + 1.4, y: qB.y - 2.0, z: qB.z } }, makeLblStyle("#E4EAF2")), null, true);
+  const sA = atoms(m, { chain: "A", resi: 280, atom: "CA" })[0];
+  if (sA) V.addLabel("Ser280", Object.assign({ position: { x: sA.x - 1.4, y: sA.y - 2.0, z: sA.z } }, makeLblStyle("#E4EAF2")), null, true);
 }
 
 async function ensureVariant(key) {
@@ -2083,7 +1987,7 @@ async function ensureVariant(key) {
 }
 
 const Rig = {
-  raf: 0, mode: "off", idleKind: null, userPaused: false, held: false, resumeT: 0,
+  raf: 0, mode: "off", idleKind: null, spinSpeed: 0.009, userPaused: false, held: false, resumeT: 0,
   lastT: 0, idleT0: 0, baseView: null, spinDeg: 0, lastPreset: null,
   stop() { cancelAnimationFrame(this.raf); this.raf = 0; this.mode = "off"; },
   beginIdle() {
@@ -2094,7 +1998,12 @@ const Rig = {
   computeTarget(cacheKey, m, atomSel, zoom, rot) {
     const r = curRect || { w: innerWidth, h: innerHeight, W: innerWidth, H: innerHeight };
     const fullKey = `${cacheKey}|${r.w}x${r.h}|${r.W}x${r.H}`;
-    const hit = VIEW_CACHE.get(fullKey); if (hit) return hit.slice();
+    const hit = VIEW_CACHE.get(fullKey);
+    if (hit) {
+      const out = hit.slice();
+      if (rot) { out[4] = rot[0]; out[5] = rot[1]; out[6] = rot[2]; out[7] = rot[3]; }
+      return out;
+    }
     const ats = atoms(m, atomSel || {});
     let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
     for (const a of ats) { if(a.x<minX)minX=a.x; if(a.x>maxX)maxX=a.x; if(a.y<minY)minY=a.y; if(a.y>maxY)maxY=a.y; if(a.z<minZ)minZ=a.z; if(a.z>maxZ)maxZ=a.z; }
@@ -2107,10 +2016,46 @@ const Rig = {
     if (V && typeof V.adjustZoomToLimits === "function") finalZ = V.adjustZoomToLimits(finalZ);
     const q = rot || [0, 0, 0, 1];
     const to = [-cx, -cy, -cz, finalZ, q[0], q[1], q[2], q[3]];
-    VIEW_CACHE.set(fullKey, to.slice()); return to;
+    VIEW_CACHE.set(fullKey, [-cx, -cy, -cz, finalZ, 0, 0, 0, 1]);
+    return to;
   },
   snapSilent(to, preset) { this.stop(); this.lastPreset = preset; V.setSlab(-120, 120); setViewSilent(V, to); },
-  flyTo(to, dur, preset) { this.snapSilent(to, preset); V.render(); this.beginIdle(); },
+  animateTo(from, to, dur, preset, onDone) {
+    this.stop(); this.lastPreset = preset; V.setSlab(-120, 120);
+    if (REDUCED || dur <= 0) {
+      setViewSilent(V, to); V.render();
+      if (onDone) onDone();
+      this.beginIdle(); return;
+    }
+    this.mode = "tween";
+    const t0 = performance.now();
+    const fq = [from[4], from[5], from[6], from[7]], tq = [to[4], to[5], to[6], to[7]];
+    const vBuf = [0,0,0,0,0,0,0,1];
+    const step = now => {
+      this.raf = 0;
+      if (this.mode !== "tween") return;
+      const p = Math.min(1, (now - t0) / dur);
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      vBuf[0] = from[0] + (to[0] - from[0]) * e;
+      vBuf[1] = from[1] + (to[1] - from[1]) * e;
+      vBuf[2] = from[2] + (to[2] - from[2]) * e;
+      vBuf[3] = from[3] + (to[3] - from[3]) * e;
+      const q = qslerp(fq, tq, e);
+      vBuf[4] = q[0]; vBuf[5] = q[1]; vBuf[6] = q[2]; vBuf[7] = q[3];
+      V.setView(vBuf);
+      if (p < 1) { this.raf = requestAnimationFrame(step); }
+      else {
+        this.mode = "off";
+        if (onDone) onDone();
+        this.beginIdle();
+      }
+    };
+    this.raf = requestAnimationFrame(step);
+  },
+  flyTo(to, dur, preset) {
+    if (V && stageVisible && dur > 0) this.animateTo(V.getView().slice(), to, dur, preset);
+    else { this.snapSilent(to, preset); V.render(); this.beginIdle(); }
+  },
   ensureLoop() {
     if (this.raf) return;
     const vBuf = [0,0,0,0,0,0,0,1];
@@ -2120,7 +2065,7 @@ const Rig = {
       const dt = Math.min(40, Math.max(1, now - this.lastT)); this.lastT = now;
       const el = now - this.idleT0, ramp = Math.min(1, el / 800), s = ramp * ramp * (3 - 2 * ramp);
       const bv = this.baseView, bq = [bv[4], bv[5], bv[6], bv[7]];
-      this.spinDeg += dt * 0.009 * s;
+      this.spinDeg += dt * this.spinSpeed * s;
       const q = qmul(bq, qAxis(0, 1, 0, this.spinDeg));
       vBuf[0]=bv[0]; vBuf[1]=bv[1]; vBuf[2]=bv[2]; vBuf[3]=bv[3];
       vBuf[4]=q[0]; vBuf[5]=q[1]; vBuf[6]=q[2]; vBuf[7]=q[3];
@@ -2136,10 +2081,15 @@ addEventListener("pointerup", () => { if (!Rig.held) return; Rig.held = false; c
 let sceneToken = 0;
 async function scene(name, sid) {
   const tok = ++sceneToken;
+  const prevScene = activeSceneName;
+  activeSceneName = name || "";
   if (!name) { Rig.stop(); setStageVisible(false); return; }
-  Rig.stop();
   const nextRect = computeRect(sid);
   const sameBox = stageVisible && nextRect && nextRect.key === activeRectKey;
+  const smoothZoom = sameBox && ((prevScene === "dimer" && name === "pocket") || (prevScene === "pocket" && name === "dimer"));
+  const fromView = (smoothZoom && V) ? V.getView().slice() : null;
+
+  Rig.stop();
   if (stageVisible && !sameBox) { setStageVisible(false); await sleep(REDUCED ? 0 : 140); if (tok !== sceneToken) return; }
   if (!sameBox && nextRect) applyStageBox(nextRect);
 
@@ -2154,46 +2104,46 @@ async function scene(name, sid) {
   V.removeAllShapes(); V.removeAllLabels();
   m.show();
 
-  if (name === "dimer") {
-    const dc = centroid(atoms(m, { resn: "9UO" }));
-    for (const ch of ["A", "B"]) {
-      const ca = atoms(m, { chain: ch, resi: 132, atom: "CA" })[0];
-      if (ca) {
-        V.addCylinder({ start: dc, end: {x:ca.x,y:ca.y,z:ca.z}, radius: 0.14, color: COL.his, dashed: true, dashLength: 0.35, gapLength: 0.25, fromCap: 1, toCap: 1 });
-        V.addLabel(`His132 ${ch}`, {
-          position: { x: ca.x, y: ca.y + 4.4, z: ca.z },
-          font: "SFMono-Regular, Menlo, monospace", fontSize: 13, fontColor: "#FFFFFF",
-          backgroundColor: "#050506", backgroundOpacity: 0.92, borderThickness: 1, borderColor: "#FFFFFF",
-          padding: 4, inFront: true, alignment: "center"
-        }, null, true);
-      }
-    }
-  }
+  if (name === "pocket") applyPocketStyle(m);
+  else if (name === "dimer") applyFullStyle(m, true);
 
-  const preset = { cacheKey: name, m, atomSel: {}, zoom: name === "cover" ? 1.44 : 1.04, rot: null };
-  Rig.snapSilent(Rig.computeTarget(preset.cacheKey, m, {}, preset.zoom, null), preset);
-  V.render();
+  const atomSel = name === "pocket" ? { resi: "271-286" } : {};
+  const zoom = name === "cover" ? 1.66 : (name === "pocket" ? 1.24 : 1.04);
+  const rot = fromView ? qmul([fromView[4], fromView[5], fromView[6], fromView[7]], qAxis(0, 1, 0, name === "pocket" ? 16 : -14)) : null;
+  const preset = { cacheKey: name, m, atomSel, zoom, rot: null };
+  const targetView = Rig.computeTarget(preset.cacheKey, m, atomSel, zoom, rot);
+
   Rig.held = false; Rig.idleKind = "spin";
-  requestAnimationFrame(() => {
-    if (tok !== sceneToken) return;
-    setStageVisible(true);
-    Rig.beginIdle();
-  });
+  Rig.spinSpeed = name === "pocket" ? 0.0068 : 0.009;
+
+  if (smoothZoom && fromView) {
+    V.render();
+    Rig.animateTo(fromView, targetView, name === "pocket" ? 1150 : 950, preset, () => {
+      if (tok !== sceneToken) return;
+      if (name === "pocket") addPocketOverlay(m);
+      else if (name === "dimer") addDimerOverlay(m);
+      V.render();
+    });
+  } else {
+    if (name === "dimer") addDimerOverlay(m);
+    else if (name === "pocket") addPocketOverlay(m);
+    Rig.snapSilent(targetView, preset);
+    V.render();
+    requestAnimationFrame(() => {
+      if (tok !== sceneToken) return;
+      setStageVisible(true);
+      Rig.beginIdle();
+    });
+  }
 }
 
-/* ───────────────────────── Live Spinning Multi-Viewer Engine (Slides 04 & 05!) ───────────────────────── */
+/* ───────────────────────── Live Spinning Multi-Viewer Engine (Slide 05 Three Drugs!) ───────────────────────── */
 const MiniRig = (() => {
   const GROUPS = {
     drugs: [
       { id: "m-ivo", pdb: "8t7o", mode: "pocket", lig: "IV3", color: COL.ivo },
       { id: "m-vor", pdb: "6vei", mode: "pocket", lig: "9UO", color: COL.vor },
       { id: "m-olu", pdb: "6u4j", mode: "pocket", lig: "PWV", color: COL.olu }
-    ],
-    dataset: [
-      { id: "d-3mar", pdb: "3mar", mode: "dimer", lig: null,  color: "#B4BAC6" },
-      { id: "d-6vei", pdb: "6vei", mode: "dimer", lig: "9UO", color: COL.vor },
-      { id: "d-8t7o", pdb: "8t7o", mode: "dimer", lig: "IV3", color: COL.ivo },
-      { id: "d-6u4j", pdb: "6u4j", mode: "dimer", lig: "PWV", color: COL.olu }
     ]
   };
   const INST = {};
