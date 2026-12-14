@@ -474,6 +474,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 @keyframes nmaFlex { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
 @keyframes nmaFlexDn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3.5px); } }
 @keyframes nmaStretch { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.045); } }
+@keyframes hingeL { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-6deg); } }
+@keyframes hingeR { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(6deg); } }
 .anim-net-pulse { stroke-dasharray: 42 198; animation: netPulse 2.3s linear infinite; }
 .anim-net-ring { transform-box: fill-box; transform-origin: center; animation: netRing 2.3s ease-out infinite; }
 .anim-enm-l { stroke-dasharray: 8 8; animation: enmFlowRev 1.9s linear infinite; }
@@ -482,6 +484,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .anim-flex-up { animation: nmaFlex 2.8s ease-in-out infinite; }
 .anim-flex-dn { animation: nmaFlexDn 2.8s ease-in-out infinite; }
 .anim-ca-wave { transform-box: fill-box; transform-origin: center; animation: nmaStretch 3.1s ease-in-out infinite; }
+.anim-hinge-l { animation: hingeL 3.2s ease-in-out infinite; }
+.anim-hinge-r { animation: hingeR 3.2s ease-in-out infinite; }
 
 /* ── 12 MD TECHNICAL LIMITS (Neuralink Open Hairline 2x2 Architectural Grid) ── */
 .md-scale {
@@ -521,7 +525,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 .prow {
-  display: grid; grid-template-columns: 88px 276px 1fr 366px; gap: calc(var(--u) * 1.35);
+  display: grid; grid-template-columns: 88px 252px 1fr 366px; gap: calc(var(--u) * 1.35);
   align-items: baseline;
   padding: calc(var(--u) * 1.35) calc(var(--u) * 1.35);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -552,7 +556,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 .meth-card {
   background: #06080B; border-top: 1.5px solid rgba(255, 255, 255, 0.34);
   padding: calc(var(--u) * 1.15) calc(var(--u) * 1.35) calc(var(--u) * 1.05);
-  display: grid; grid-template-rows: auto 1fr auto auto; gap: calc(var(--u) * .85);
+  display: grid; grid-template-rows: auto 1fr auto; gap: calc(var(--u) * .95);
 }
 .meth-note {
   padding-top: calc(var(--u) * .65);
@@ -728,40 +732,46 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 02 BIOLOGY & CANCER MECHANISM (Open, Minimal, Unboxed) -->
-<section class="slide" id="s-bio" data-tone="content" data-bg="black" data-scene="" data-label="Biology & D-2-HG"
+<!-- 02 BIOLOGY & CANCER MECHANISM (Plain English, Clear Cause-and-Effect) -->
+<section class="slide" id="s-bio" data-tone="content" data-bg="black" data-scene="" data-label="IDH1 R132H & D-2-HG"
   data-src="Dang (2009) · Xu (2011) · Lu (2012) · Turcan (2012) · Rohle (2013)">
-  <div class="col" style="gap:calc(var(--u)*1.95)">
-    <h2 class="ttl sm st d1">Biology <span class="sep">|</span> <span class="sub">IDH1 R132H &amp; D-2-HG</span></h2>
+  <div class="col" style="gap:calc(var(--u)*2.1)">
+    <h2 class="ttl sm st d1">IDH1 R132H &amp; D-2-HG</h2>
 
     <div class="bio-split st d2">
       <div class="bio-col">
-        <span class="bio-k">Wild-type IDH1</span>
+        <span class="bio-k">Normal IDH1</span>
         <div class="bio-eq">Isocitrate → α-KG + NADPH</div>
-        <div class="bio-p">Normal cytosolic metabolism.</div>
       </div>
       <div class="bio-col mut">
-        <span class="bio-k">Mutant R132H (Glioma &amp; AML)</span>
+        <span class="bio-k">Mutant R132H (glioma &amp; AML)</span>
         <div class="bio-eq">α-KG + NADPH → D-2-HG</div>
-        <div class="bio-p">Neomorphic reaction (Dang et al., 2009).</div>
       </div>
     </div>
 
-    <div class="scope-box st d3" style="padding:calc(var(--u)*.6) 0">
-      <svg viewBox="0 0 860 108" role="img" aria-label="D-2-HG accumulation inhibits TET2 and JMJD causing differentiation block">
-        <rect x="6" y="10" width="234" height="60" fill="rgba(232,99,82,0.09)" stroke="#E86352" stroke-width="1.4"/>
-        <text x="123" y="45" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG accumulates</text>
-        <line x1="240" y1="40" x2="314" y2="40" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
-        <line class="anim-enm-r" x1="240" y1="40" x2="314" y2="40" stroke="#E86352" stroke-width="2.6"/>
-        <polygon points="314,35 322,40 314,45" fill="#E86352"/>
-        <rect x="322" y="10" width="230" height="60" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
-        <text x="437" y="45" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16" font-family="Helvetica Neue,Inter,sans-serif">Blocks TET2 &amp; JMJD</text>
-        <line x1="552" y1="40" x2="624" y2="40" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
-        <line class="anim-enm-r" x1="552" y1="40" x2="624" y2="40" stroke="#E86352" stroke-width="2.6"/>
-        <polygon points="624,35 632,40 624,45" fill="#E86352"/>
-        <rect x="632" y="10" width="222" height="60" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
-        <text x="743" y="45" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16" font-family="Helvetica Neue,Inter,sans-serif">Differentiation block</text>
-        <text x="430" y="98" text-anchor="middle" fill="#7CB7FF" font-size="13" font-family="SFMono-Regular,Menlo,monospace">Inhibitors lower D-2-HG and restore differentiation (Rohle et al., 2013)</text>
+    <div class="scope-box st d3" style="padding:calc(var(--u)*.5) 0">
+      <svg viewBox="0 0 860 124" role="img" aria-label="D-2-HG builds up, blocks TET2 and JMJD methyl removal, and keeps cells immature">
+        <rect x="6" y="8" width="236" height="76" fill="rgba(232,99,82,0.09)" stroke="#E86352" stroke-width="1.4"/>
+        <text x="124" y="40" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16.5" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG builds up</text>
+        <text x="124" y="64" text-anchor="middle" fill="#D8B0AA" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">chemically mimics α-KG</text>
+
+        <line x1="242" y1="46" x2="312" y2="46" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
+        <line class="anim-enm-r" x1="242" y1="46" x2="312" y2="46" stroke="#E86352" stroke-width="2.6"/>
+        <polygon points="312,41 320,46 312,51" fill="#E86352"/>
+
+        <rect x="320" y="8" width="234" height="76" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
+        <text x="437" y="40" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16.5" font-family="Helvetica Neue,Inter,sans-serif">Blocks TET2 &amp; JMJD</text>
+        <text x="437" y="64" text-anchor="middle" fill="#B8C0CC" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">methyl tags pile up on DNA</text>
+
+        <line x1="554" y1="46" x2="622" y2="46" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
+        <line class="anim-enm-r" x1="554" y1="46" x2="622" y2="46" stroke="#E86352" stroke-width="2.6"/>
+        <polygon points="622,41 630,46 622,51" fill="#E86352"/>
+
+        <rect x="630" y="8" width="224" height="76" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
+        <text x="742" y="40" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16.5" font-family="Helvetica Neue,Inter,sans-serif">Cells stay immature</text>
+        <text x="742" y="64" text-anchor="middle" fill="#B8C0CC" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">cannot mature normally</text>
+
+        <text x="430" y="114" text-anchor="middle" fill="#7CB7FF" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">IDH1 inhibitors lower D-2-HG so cells can mature again (Rohle et al., 2013)</text>
       </svg>
     </div>
 
@@ -774,14 +784,14 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 </section>
 
 <!-- 03 TARGET STRUCTURE: FULL HOMODIMER (Spinning 3D 6VEI → smoothly zooms into Slide 04!) -->
-<section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="Target: Full Homodimer"
+<section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="IDH1 R132H Structure"
   data-src="Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:35ch; gap:calc(var(--u)*1.7)">
-      <h2 class="ttl sm st d1">Target <span class="sep">|</span> <span class="sub">IDH1 Homodimer</span></h2>
-      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.05)">
-        <p>Two chains (A &amp; B) · active sites at His132.</p>
-        <p>Drugs bind the central α10 seam, away from His132.</p>
+    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.7)">
+      <h2 class="ttl sm st d1">IDH1 R132H Structure</h2>
+      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.1)">
+        <p>IDH1 works as two identical halves (Chain A and Chain B), each with an active site at His132.</p>
+        <p>Instead of binding at the active site, all three drugs sit in a pocket between the two α10 helices in the middle.</p>
       </div>
       <div class="legend-min st d3">
         <span><i class="dot" style="background:#F2F0EA"></i>Chain A</span>
@@ -795,14 +805,14 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 </section>
 
 <!-- 04 TARGET CLOSE-UP: SMOOTH 3D ZOOM INTO THE α10 INTERFACE -->
-<section class="slide has3d" id="s-pocket" data-tone="content" data-scene="pocket" data-scrim="left" data-label="Target: α10 Pocket Zoom"
+<section class="slide has3d" id="s-pocket" data-tone="content" data-scene="pocket" data-scrim="left" data-label="The α10 Drug Pocket"
   data-src="PDB 6VEI · Konteatis (2020) · Yang (2010) · Caravella (2020) · McCoy (2024)">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:35ch; gap:calc(var(--u)*1.7)">
-      <h2 class="ttl sm st d1">Pocket <span class="sep">|</span> <span class="sub">Inside the α10 Interface</span></h2>
-      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.05)">
-        <p>Both α10 helices (271–286) frame the drug pocket.</p>
-        <p>Key anchors Gln277 &amp; Ser280 lock an inactive open shape.</p>
+    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.7)">
+      <h2 class="ttl sm st d1">The α10 Drug Pocket</h2>
+      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.1)">
+        <p>In the centre of the dimer, the two α10 helices (residues 271–286) form the pocket around vorasidenib.</p>
+        <p>Contacting residues such as Gln277 and Ser280 holds the enzyme in an inactive open shape.</p>
       </div>
       <div class="legend-min st d3">
         <span><i class="dot" style="background:var(--mol-a10)"></i>α10 (271–286)</span>
@@ -814,10 +824,10 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 </section>
 
 <!-- 05 THREE APPROVED INHIBITORS (2D SVGs + 3 Spinning 3D Crystal Pockets · Deliberately omits FDA dates & Lipinski!) -->
-<section class="slide" id="s-drugs" data-tone="content" data-scene="" data-mini="drugs" data-label="Three Inhibitors"
+<section class="slide" id="s-drugs" data-tone="content" data-scene="" data-mini="drugs" data-label="Three Approved Inhibitors"
   data-src="RCSB PDB · DiNardo (2018) · de Botton (2023) · Mellinghoff (2023a,b) · Konteatis (2020) · Caravella (2020) · McCoy (2024)">
   <div class="col">
-    <h2 class="ttl sm st d1">Inhibitors <span class="sep">|</span> <span class="sub">Three Approved Drugs</span></h2>
+    <h2 class="ttl sm st d1">Three Approved Inhibitors</h2>
     <div class="drug-grid st d2">
       <div class="drug-col">
         <div class="dc-head"><span class="dc-nm"><i class="dot" style="background:var(--mol-ivo)"></i>Ivosidenib</span><span class="ref-tag">PDB 8T7O</span></div>
@@ -852,169 +862,185 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 06 RESEARCH GAP, QUESTION & HYPOTHESIS (Airy Apple Keynote · Includes 6 PDBs & Controls) -->
-<section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Question & Hypothesis"
+<!-- 06 RESEARCH QUESTION & HYPOTHESIS (Clean Apple Keynote — No Top Gap Line, No Bottom PDB Line) -->
+<section class="slide" id="s-question" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Research Question"
   data-src="Yang (2010) · Ma & Yun (2018) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · Hu (2026)">
   <div class="keynote-center">
-    <div class="keynote-inner" style="gap:calc(var(--u)*2.0)">
-      <div class="q-gap st d1">Gap · Published structures lack one consistent comparison</div>
-      <h2 class="keynote-q st d2">Do these three drugs differ in shape, predicted motions and residue networks in IDH1 R132H vs inhibitor-free structures?</h2>
-      <p class="q-hyp st d3"><b>Hypothesis:</b> Drug size, copy number and Gln277/Ser280 contacts alter α10 flexibility and potential α10–His132 paths.</p>
-      <p class="keynote-sub st d4">6 real PDBs (4 core + 6ADG &amp; cryo-EM 9YHA controls) · S280F excluded</p>
+    <div class="keynote-inner" style="gap:calc(var(--u)*2.2)">
+      <h2 class="keynote-q st d1">Do ivosidenib, vorasidenib and olutasidenib differ in their effects on IDH1 R132H structure, predicted motions and residue networks?</h2>
+      <p class="q-hyp st d2"><b>Hypothesis:</b> Because the drugs differ in size, copy number and contacts at Gln277 and Ser280, they are expected to show distinct α10 shapes, flexibility and potential paths to His132.</p>
     </div>
   </div>
 </section>
 
-<!-- 07 PLAN & FREE SOFTWARE (Single Clean Liquid-Mercury Roadmap · Replaces 4 Dense Software Slides!) -->
-<section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Plan & Software"
+<!-- 07 PLANNED WORKFLOW & SOFTWARE (Plain-English Single-Line Roadmap over Liquid-Mercury) -->
+<section class="slide" id="s-plan" data-tone="content" data-bg="mercury" data-scene="" data-label="Workflow & Software"
   data-src="Meng (2023) · Adasme (2021) · Xu (2018) · Tian (2023) · López-Blanco (2014) · Rodrigues (2021) · Felline (2020) · Eastman (2017)">
   <div class="col" style="gap:calc(var(--u)*1.45)">
-    <h2 class="ttl sm st d1">Plan <span class="sep">|</span> <span class="sub">Free Software &amp; Workflow</span></h2>
+    <h2 class="ttl sm st d1">Planned Workflow &amp; Software</h2>
     <div class="plan-rows st d2">
       <div class="prow prep">
         <span class="st-k">Prep</span>
-        <span class="st-h">Data Preparation</span>
-        <span class="st-d">6 experimental PDBs · chains &amp; α10 gaps</span>
+        <span class="st-h">Prepare Structures</span>
+        <span class="st-d">Check 6 PDB files and missing α10 regions</span>
         <span class="st-t">RCSB PDB · ChimeraX</span>
       </div>
       <div class="prow">
         <span class="st-k">Step A</span>
-        <span class="st-h">Structure &amp; Pockets</span>
-        <span class="st-d">Align, Cα maps, contacts, His132 pockets</span>
+        <span class="st-h">Shape &amp; Contacts</span>
+        <span class="st-d">Compare 3D shape, contacts and pocket scores</span>
         <span class="st-t">ChimeraX · PLIP · CavityPlus · PASSer</span>
       </div>
       <div class="prow">
         <span class="st-k">Step B</span>
-        <span class="st-h">Collective Motions</span>
-        <span class="st-d">Heavy-atom φ/ψ vs Cα spring NMA</span>
-        <span class="st-t">iMODS (HA) · DynaMut2</span>
+        <span class="st-h">Predicted Motions</span>
+        <span class="st-d">Estimate how the protein flexes with each drug</span>
+        <span class="st-t">iMODS · DynaMut2</span>
       </div>
       <div class="prow">
         <span class="st-k">Step C</span>
         <span class="st-h">Residue Networks</span>
-        <span class="st-d">Hubs &amp; potential α10–His132 paths</span>
+        <span class="st-d">Trace possible routes from α10 to His132</span>
         <span class="st-t">webPSN v2.0</span>
       </div>
       <div class="prow ext">
         <span class="st-k">Step D*</span>
-        <span class="st-h">Solvent MD (Optional)</span>
-        <span class="st-d">GPU water box · only if Steps A–C early</span>
+        <span class="st-h">Molecular Dynamics</span>
+        <span class="st-d">Optional water-box simulation if time allows</span>
         <span class="st-t">OpenMM / GROMACS</span>
       </div>
     </div>
     <div class="plan-ctl st d3">
-      <span><b>Reviewed vs:</b> PyMOL · VMD · LigPlot+ · Fpocket · ElNémo · RING 3.0</span>
-      <span>Protein-only fallback if ligand NMA fails</span>
+      <span><b>Other tools considered:</b> PyMOL, VMD, LigPlot+, Fpocket, ElNémo, RING 3.0</span>
     </div>
   </div>
 </section>
 
-<!-- 08 METHODS: MOTIONS & NETWORKS (Pure Two-Up Animated Visual Powerhouse · Zero Text Walls!) -->
-<section class="slide" id="s-methods" data-tone="content" data-scene="" data-label="Motions & Networks"
+<!-- 08 PREDICTING MOTIONS & PATHWAYS (Clear Visual Mechanics for Biology Audience) -->
+<section class="slide" id="s-methods" data-tone="content" data-scene="" data-label="Motions & Pathways"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Felline, Seeber & Fanelli (2020)">
   <div class="col" style="gap:calc(var(--u)*1.7)">
-    <h2 class="ttl sm st d1">Methods <span class="sep">|</span> <span class="sub">Motions &amp; Residue Networks</span></h2>
+    <h2 class="ttl sm st d1">Predicting Motions &amp; Pathways</h2>
     <div class="meth-2col st d2">
       <div class="meth-card">
-        <div class="scope-head"><span class="scope-title">Step B · Normal Mode Analysis</span></div>
+        <div class="scope-head"><span class="scope-title">Normal Mode Analysis (iMODS &amp; DynaMut2)</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 160" role="img" aria-label="Animated comparison of iMODS heavy-atom dihedral NMA versus DynaMut2 C-alpha springs">
-            <text x="12" y="22" fill="#7CB7FF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">1 · iMODS (HA) — internal φ/ψ hinges</text>
-            <g class="anim-flex-up">
-              <polyline points="22,56 74,40 126,58 182,42 236,56" stroke="#7CB7FF" stroke-width="2.2" fill="none"/>
-              <path d="M66,45 A10,10 0 0,1 82,45" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-              <path d="M118,53 A10,10 0 0,0 134,53" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-              <text x="74" y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">φ</text>
-              <text x="126" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">ψ</text>
-              <g fill="#06080B" stroke="#7CB7FF" stroke-width="1.8">
-                <circle cx="22" cy="56" r="5"/><circle cx="74" cy="40" r="5"/><circle cx="126" cy="58" r="5"/><circle cx="182" cy="42" r="5"/><circle cx="236" cy="56" r="5"/>
+          <svg viewBox="0 0 420 185" role="img" aria-label="Animated IDH1 dimer flexing open and closed around the central alpha-10 hinge, comparing iMODS and DynaMut2">
+            <!-- Motion guide arcs -->
+            <path d="M52,32 Q34,66 52,100" fill="none" stroke="rgba(124,183,255,0.45)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <polygon points="50,27 56,34 47,35" fill="#7CB7FF"/>
+            <polygon points="50,105 56,98 47,97" fill="#7CB7FF"/>
+            <path d="M368,32 Q386,66 368,100" fill="none" stroke="rgba(124,183,255,0.45)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <polygon points="370,27 364,34 373,35" fill="#7CB7FF"/>
+            <polygon points="370,105 364,98 373,97" fill="#7CB7FF"/>
+
+            <!-- Left half of dimer (Chain A) hinging smoothly from central α10 pivot (210, 66) -->
+            <g transform="translate(210,66)">
+              <g class="anim-hinge-l">
+                <path d="M-34,-26 L-126,-34 Q-148,-34 -148,0 Q-148,34 -126,34 L-34,26 Z" fill="rgba(228,234,242,0.08)" stroke="#D4DCE8" stroke-width="1.5"/>
+                <line x1="-116" y1="-16" x2="-46" y2="-12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="-116" y1="16" x2="-46" y2="12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="-116" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="-116" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+                <text x="-72" y="3" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="Helvetica Neue,Inter,sans-serif">Chain A</text>
               </g>
             </g>
-            <rect class="anim-box-glow" x="260" y="34" width="146" height="32" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <text x="333" y="54" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">+ Bound drug</text>
 
-            <line x1="12" y1="84" x2="408" y2="84" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 3"/>
-
-            <text x="12" y="106" fill="#C8D0DC" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">2 · DynaMut2 — Cα springs (Bio3D)</text>
-            <g class="anim-ca-wave">
-              <g stroke="#6A7C94" stroke-width="1.6" stroke-dasharray="4 3">
-                <line x1="30" y1="136" x2="100" y2="128"/><line x1="100" y1="128" x2="170" y2="142"/><line x1="170" y1="142" x2="236" y2="132"/>
-                <line x1="30" y1="136" x2="170" y2="142" opacity="0.45"/><line x1="100" y1="128" x2="236" y2="132" opacity="0.45"/>
-              </g>
-              <g fill="#06080B" stroke="#C8D0DC" stroke-width="1.8">
-                <circle cx="30" cy="136" r="7.5"/><circle cx="100" cy="128" r="7.5"/><circle cx="170" cy="142" r="7.5"/><circle cx="236" cy="132" r="7.5"/>
-              </g>
-              <g fill="#FFFFFF" font-size="8.6" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
-                <text x="30" y="139">Cα</text><text x="100" y="131">Cα</text><text x="170" y="145">Cα</text><text x="236" y="135">Cα</text>
+            <!-- Right half of dimer (Chain B) hinging symmetrically -->
+            <g transform="translate(210,66)">
+              <g class="anim-hinge-r">
+                <path d="M34,-26 L126,-34 Q148,-34 148,0 Q148,34 126,34 L34,26 Z" fill="rgba(124,183,255,0.08)" stroke="#7CB7FF" stroke-width="1.5"/>
+                <line x1="116" y1="-16" x2="46" y2="-12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="116" y1="16" x2="46" y2="12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="116" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="116" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+                <text x="72" y="3" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="Helvetica Neue,Inter,sans-serif">Chain B</text>
               </g>
             </g>
-            <rect x="260" y="118" width="146" height="32" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-            <text x="333" y="138" text-anchor="middle" fill="#C8D0DC" font-weight="600" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">Backbone only</text>
+
+            <!-- Central α10 hinge + drug -->
+            <rect class="anim-box-glow" x="178" y="36" width="64" height="60" fill="#06080B" stroke="#E4EAF2" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="210" y="61" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <text x="210" y="79" text-anchor="middle" fill="#7CB7FF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">+ drug</text>
+
+            <!-- Clear model comparison underneath -->
+            <line x1="14" y1="124" x2="406" y2="124" stroke="rgba(255,255,255,0.14)"/>
+            <text x="16" y="146" fill="#7CB7FF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">iMODS</text>
+            <text x="88" y="146" fill="#DCE2EC" font-size="11.5" font-family="Helvetica Neue,Inter,sans-serif">All heavy atoms · twists backbone hinges</text>
+            <text x="16" y="170" fill="#C8D0DC" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">DynaMut2</text>
+            <text x="88" y="170" fill="#A8B2C2" font-size="11.5" font-family="Helvetica Neue,Inter,sans-serif">Simplified backbone beads linked by springs</text>
           </svg>
         </div>
-        <div class="scope-leg">
-          <span><i style="background:#7CB7FF"></i>Internal φ/ψ</span>
-          <span><i class="dash"></i>HETATM drug</span>
-          <span><i style="background:#C8D0DC"></i>Cα springs</span>
-        </div>
-        <p class="meth-note"><b>Fast flexing in minutes</b> (no solvent) · ligand retention checked first.</p>
+        <p class="meth-note">Estimates how the two halves of the protein flex in minutes, without simulating water.</p>
       </div>
 
       <div class="meth-card">
-        <div class="scope-head"><span class="scope-title">Step C · Residue Networks (webPSN)</span></div>
+        <div class="scope-head"><span class="scope-title">Residue Interaction Networks (webPSN)</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 160" role="img" aria-label="Animated residue network shortest path from alpha-10 to His132">
-            <g stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
-              <line x1="14" y1="32" x2="406" y2="32"/><line x1="14" y1="80" x2="406" y2="80"/><line x1="14" y1="128" x2="406" y2="128"/>
-            </g>
+          <svg viewBox="0 0 420 185" role="img" aria-label="Animated residue network showing touching amino acids, a central hub residue, and a shortest potential path from alpha-10 to His132">
+            <text x="14" y="18" fill="#9AA4B4" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Touching amino acids (nodes &amp; contacts)</text>
+
+            <!-- Background residue mesh -->
             <g stroke="rgba(255,255,255,0.20)" stroke-width="1.1">
-              <line x1="66" y1="80" x2="146" y2="36"/><line x1="146" y1="36" x2="254" y2="36"/><line x1="254" y1="36" x2="352" y2="80"/>
-              <line x1="66" y1="80" x2="146" y2="122"/><line x1="146" y1="122" x2="254" y2="122"/><line x1="254" y1="122" x2="352" y2="80"/>
-              <line x1="146" y1="36" x2="162" y2="80"/><line x1="254" y1="36" x2="258" y2="80"/>
-              <line x1="146" y1="122" x2="162" y2="80"/><line x1="254" y1="122" x2="258" y2="80"/>
+              <line x1="62" y1="96" x2="132" y2="46"/><line x1="132" y1="46" x2="214" y2="42"/><line x1="214" y1="42" x2="294" y2="52"/><line x1="294" y1="52" x2="358" y2="96"/>
+              <line x1="62" y1="96" x2="136" y2="146"/><line x1="136" y1="146" x2="214" y2="152"/><line x1="214" y1="152" x2="294" y2="144"/><line x1="294" y1="144" x2="358" y2="96"/>
+              <!-- Spokes into the Hub residue at (214, 96) -->
+              <line x1="132" y1="46" x2="214" y2="96"/><line x1="214" y1="42" x2="214" y2="96"/><line x1="294" y1="52" x2="214" y2="96"/>
+              <line x1="136" y1="146" x2="214" y2="96"/><line x1="214" y1="152" x2="214" y2="96"/><line x1="294" y1="144" x2="214" y2="96"/>
             </g>
-            <line x1="66" y1="80" x2="352" y2="80" stroke="#3D689E" stroke-width="2.4"/>
-            <line class="anim-net-pulse" x1="66" y1="80" x2="352" y2="80" stroke="#7CB7FF" stroke-width="3.2" stroke-linecap="square"/>
-            <g fill="#7C8696">
-              <circle cx="146" cy="36" r="4.5"/><circle cx="254" cy="36" r="4.5"/>
-              <circle cx="146" cy="122" r="4.5"/><circle cx="254" cy="122" r="4.5"/>
+
+            <!-- Shortest weighted path: α10 rim (87) -> relay -> Hub -> relay -> His132 rim (333) -->
+            <line x1="87" y1="96" x2="333" y2="96" stroke="#3D689E" stroke-width="2.4"/>
+            <line class="anim-net-pulse" x1="87" y1="96" x2="333" y2="96" stroke="#7CB7FF" stroke-width="3.2" stroke-linecap="square"/>
+
+            <!-- Background amino acid nodes -->
+            <g fill="#6E7888">
+              <circle cx="132" cy="46" r="4.5"/><circle cx="214" cy="42" r="4.5"/><circle cx="294" cy="52" r="4.5"/>
+              <circle cx="136" cy="146" r="4.5"/><circle cx="214" cy="152" r="4.5"/><circle cx="294" cy="144" r="4.5"/>
             </g>
-            <circle cx="66" cy="80" r="25" fill="rgba(255,255,255,0.09)" stroke="#E4EAF2" stroke-width="1.8"/>
-            <text x="66" y="84" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <circle cx="162" cy="80" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle cx="258" cy="80" r="7" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle class="anim-net-ring" cx="352" cy="80" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
-            <circle cx="352" cy="80" r="25" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
-            <text x="352" y="84" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+
+            <!-- Source: α10 pocket -->
+            <circle cx="62" cy="96" r="25" fill="#0E1218" stroke="#E4EAF2" stroke-width="1.8"/>
+            <text x="62" y="93" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <text x="62" y="107" text-anchor="middle" fill="#B8C0CC" font-size="9" font-family="Helvetica Neue,Inter,sans-serif">pocket</text>
+
+            <!-- Relay nodes + Central Hub -->
+            <circle cx="140" cy="96" r="6" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="214" cy="96" r="13" fill="#0C1726" stroke="#7CB7FF" stroke-width="2.2"/>
+            <text x="214" y="75" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Hub residue</text>
+            <circle cx="290" cy="96" r="6" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+
+            <!-- Target: His132 -->
+            <circle class="anim-net-ring" cx="358" cy="96" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
+            <circle cx="358" cy="96" r="25" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="358" y="93" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">His132</text>
+            <text x="358" y="107" text-anchor="middle" fill="#B8C0CC" font-size="9" font-family="Helvetica Neue,Inter,sans-serif">active site</text>
+
+            <text x="210" y="177" text-anchor="middle" fill="#7CB7FF" font-size="11" font-family="Helvetica Neue,Inter,sans-serif">Shortest potential path (contacts + shared motion)</text>
           </svg>
         </div>
-        <div class="scope-leg">
-          <span><i style="background:#7CB7FF"></i>Potential path</span>
-          <span><i class="sq" style="background:#E4EAF2"></i>α10 source</span>
-          <span><i style="background:#FFFFFF"></i>His132 target</span>
-        </div>
-        <p class="meth-note"><b>Contacts + motion</b> (&gt;30k PDB groups) · potential paths only.</p>
+        <p class="meth-note">Maps touching amino acids and shared motions to find hubs and possible routes to His132.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 09 CONTROLS, GAPS & MD LIMITS (Open Split · Real RCSB Coverage + Baseline + Why MD Optional) -->
-<section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & Limits"
+<!-- 09 CONTROLS & LIMITATIONS (Plain-English Scientific Guardrails) -->
+<section class="slide" id="s-outcomes" data-tone="content" data-bg="black" data-scene="" data-label="Controls & Limitations"
   data-src="RCSB PDB · Ma & Yun (2018) · Liu (2023) · Hu (2026) · Hollingsworth & Dror (2018) · Grossfield (2018)">
   <div class="col" style="gap:calc(var(--u)*1.55)">
-    <h2 class="ttl sm st d1">Controls <span class="sep">|</span> <span class="sub">Guardrails &amp; MD Limits</span></h2>
+    <h2 class="ttl sm st d1">Controls &amp; Limitations</h2>
     <div class="ctrl-split">
       <div class="dec-rows st d2">
-        <div class="dec-row"><span class="t">Variability baseline</span><span class="s">6VEI vs 6ADG (practical reference, not cutoff)</span></div>
-        <div class="dec-row"><span class="t">Cross-method check</span><span class="s">3MAR vs cryo-EM 9YHA (matched residues)</span></div>
-        <div class="dec-row"><span class="t">Why MD is optional</span><span class="s">Parameters, α10 loops, ~100k atoms, repeats</span></div>
-        <div class="dec-row"><span class="t">Limits &amp; binding</span><span class="s">Agreement ≠ proof · K<sub>D</sub> ≠ IC<sub>50</sub> (Liu, 2023)</span></div>
+        <div class="dec-row"><span class="t">Crystal variation (6VEI vs 6ADG)</span><span class="s">Two vorasidenib crystals give a reference for normal differences.</span></div>
+        <div class="dec-row"><span class="t">X-ray vs cryo-EM (3MAR vs 9YHA)</span><span class="s">Checks inhibitor-free shape without crystal packing; only matched residues compared.</span></div>
+        <div class="dec-row"><span class="t">Why MD stays optional</span><span class="s">Needs custom drug parameters, rebuilt α10 loops, a GPU and repeat runs.</span></div>
+        <div class="dec-row"><span class="t">Limits of predictions</span><span class="s">Computational agreement is not proof, and binding (K<sub>D</sub>) is not IC<sub>50</sub>.</span></div>
       </div>
 
       <div class="scope-stack st d3">
         <div class="scope-card">
-          <div class="scope-head"><span class="scope-title">Published α10 Coverage (262–300)</span></div>
+          <div class="scope-head"><span class="scope-title">Missing α10 Residues in the 6 PDB Files</span></div>
           <div class="scope-box">
             <svg viewBox="0 0 420 140" role="img" aria-label="Published RCSB PDB residue coverage across alpha-10 helix residues 262 to 300 for all six structures">
               <rect x="131.1" y="4" width="147.7" height="112" fill="rgba(255,255,255,0.06)" stroke="#E4EAF2" stroke-width="1.0" stroke-dasharray="3 2.5"/>
@@ -1075,12 +1101,12 @@ body.tone-keynote #bg-keynote { opacity: 1; }
         </div>
 
         <div class="scope-card">
-          <div class="scope-head"><span class="scope-title">Variability Reference Rule</span></div>
+          <div class="scope-head"><span class="scope-title">How the 6VEI–6ADG Reference Works (Schematic)</span></div>
           <div class="scope-box">
-            <canvas id="scope-ctrl" width="440" height="96" role="img" aria-label="Qualitative variability reference decision-rule schematic"></canvas>
+            <canvas id="scope-ctrl" width="440" height="96" role="img" aria-label="Schematic illustrating how the 6VEI versus 6ADG baseline separates inconclusive noise from shifts to inspect"></canvas>
           </div>
           <div class="scope-leg">
-            <span><i style="background:#7CB7FF"></i>Comparison</span>
+            <span><i style="background:#7CB7FF"></i>Example comparison</span>
             <span><i class="dash"></i>6VEI–6ADG baseline</span>
           </div>
         </div>
@@ -1089,16 +1115,15 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 10 THANK YOU & ACKNOWLEDGEMENTS (Apple Keynote Midnight-Slate Horizon Glow) -->
-<section class="slide" id="s-ack" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Thank You & Acknowledgements"
+<!-- 10 THANK YOU & ACKNOWLEDGEMENTS (Minimal Apple Keynote) -->
+<section class="slide" id="s-ack" data-tone="keynote" data-bg="keynote" data-scene="" data-label="Thank You"
   data-src="">
   <div class="keynote-center">
-    <div class="keynote-inner" style="gap:calc(var(--u)*1.75)">
+    <div class="keynote-inner" style="gap:calc(var(--u)*1.85)">
       <h2 class="ack-title st d1">Thank You</h2>
       <div class="ack-block st d2">
         <span class="q-gap">Acknowledgements</span>
         <div class="ack-name">Aaron Maguire</div>
-        <p class="ack-role">Project Supervisor · BSc (Hons) Bioanalytical Science · Atlantic Technological University</p>
       </div>
       <div class="keynote-end st d3">Questions?</div>
     </div>
@@ -1201,7 +1226,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <script>
 (() => {
 "use strict";
-const NOTES = ["Good morning. Today I'm presenting my literature review and project plan comparing three approved drugs for mutant IDH1 R132H. Everything here is based on published papers, PDB structures, and software manuals — no computational runs have been done yet.", "Normal IDH1 (Isocitrate Dehydrogenase 1) turns isocitrate into alpha-ketoglutarate (alpha-KG) and makes NADPH. In gliomas and AML, the R132H mutation breaks that job and instead uses NADPH to turn alpha-KG into D-2-HG (Dang et al., 2009).\nBecause D-2-HG looks almost identical to alpha-KG, it steals alpha-KG's spot and blocks TET2 and JMJD (Xu et al., 2011). Those enzymes normally remove methyl tags from DNA and histones — when blocked, methyl tags pile up, switching off differentiation genes so cells stay stuck dividing as cancer cells (Lu et al., 2012; Turcan et al., 2012). Blocking mutant IDH1 drops D-2-HG and lets cells mature again (Rohle et al., 2013).", "IDH1 works as a pair of identical halves — Chain A in light grey and Chain B in darker grey — with two active sites at His132 shown in pink. None of the drugs bind at His132; instead they sit in a remote pocket right in the middle between the two gold alpha-10 helices (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Zooming straight into the centre of the dimer, you can see how the two golden alpha-10 helices (residues 271 to 286) frame the drug pocket around vorasidenib. The key anchor residues are Gln277 and Ser280, shown in white — published structures show binding here locks the dimer in an inactive open shape so the active site and Mg2+ cannot line up properly.", "Here are the three approved drugs — ivosidenib and olutasidenib for AML, and vorasidenib for glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023). Even in the same alpha-10 pocket, they bind very differently: ivosidenib is biggest at 583 Da (1 copy, H-bonds Ser280); vorasidenib is medium at 415 Da (1 copy, bridges Gln277 across both chains); and olutasidenib is smallest at 355 Da so two copies fit symmetrically with no Ser280 H-bond.", "Because different labs solved these structures with different tools, all three drugs haven't been compared one consistent way. My question asks whether the three drugs differ in 3D shape, predicted motions, and residue networks compared with inhibitor-free IDH1 R132H.\nMy hypothesis is that differences in drug size, copy number, and Gln277/Ser280 contacts alter alpha-10 flexibility and potential alpha-10-to-His132 paths. I'll use six real experimental PDB structures — no AlphaFold or docking — including 6ADG and cryo-EM 9YHA controls, with S280F excluded.", "This roadmap shows my complete free workflow. First is Data Prep: checking all six real PDBs, chains, and missing alpha-10 gaps in ChimeraX. Step A compares shapes, Python C-alpha distance maps (to avoid overlap bias), 3D contacts in PLIP (including halogen bonds), and His132 pocket coupling in CavityPlus and PASSer. Step B runs Normal Mode Analysis in iMODS and DynaMut2 (with a protein-only fallback if ligand NMA fails). Step C maps residue networks in webPSN. Step D — full GPU molecular dynamics in OpenMM or GROMACS — is strictly optional if Steps A to C finish early.", "To go beyond frozen crystals quickly, Step B uses Normal Mode Analysis — treating bonds like springs to estimate slow flexing in minutes without water (Bahar et al., 2010) — comparing heavy-atom iMODS (checking first that drugs stay in) against C-alpha DynaMut2 (Lopez-Blanco et al., 2014; Rodrigues et al., 2021).\nOn the right, Step C uses webPSN v2.0 (Felline et al., 2020) to turn the dimer into a connected residue map combining contacts and motion, searching for hubs and potential alpha-10-to-His132 paths — strictly treated as potential paths, not proven mechanisms.", "Four rules keep the interpretation honest. Top right shows real RCSB PDB missing alpha-10 residues in red (3MAR, 9YHA, and 8T7O Chain B), so I only compare matched resolved residues. Bottom right shows the variability baseline: comparing two separate vorasidenib crystals (6VEI vs 6ADG, Ma & Yun, 2018) gives a practical reference — not a statistical cutoff — and comparing X-ray 3MAR with flash-frozen cryo-EM 9YHA (Hu et al., 2026) checks consistency without crystal packing.\nWater-box MD stays optional because of drug force-field parameters, missing alpha-10 loops, ~100k solvated atoms, and independent repeats (Hollingsworth & Dror, 2018; Grossfield et al., 2018). Finally, server agreement is not proof, and binding affinity KD is not equal to IC50 (Liu et al., 2023).", "Thank you for listening. I'd like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout this literature review and project plan. I'm happy to take any questions.", "Backup B1 lists all six experimental RCSB PDB Biological Assembly 1 homodimers: inhibitor-free NADP+-bound 3MAR (3.41 A), the three ~2.1 A drug complexes (6VEI vorasidenib, 8T7O ivosidenib, 6U4J olutasidenib), the second vorasidenib variability crystal 6ADG (3.00 A, Ma & Yun, 2018), and the inhibitor-free cryo-EM control 9YHA (2.69 A, Hu et al., 2026). Note 6VEI and 6ADG carry NADPH while the rest carry NADP+.", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan across software and MD (21), structure and drugs (10), and biology and clinical studies (9).", "Backup B3 covers two Q&A topics: S280F blocks ivosidenib and vorasidenib while olutasidenib keeps working (Reinbold et al., 2022), but published S280F crystals 7PJM and 7PJN carry R132C rather than R132H; and while ivosidenib (583 Da) exceeds Lipinski's 500 Da guideline, MW alone does not determine blood-brain barrier entry — in glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) cut tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
+const NOTES = ["Good morning. Today I'm presenting my literature review and project plan comparing three approved drugs for mutant IDH1 R132H. Everything here is based on published papers, PDB structures and software documentation — no computational runs have been done yet.", "Normal IDH1 converts isocitrate into alpha-ketoglutarate (alpha-KG) and makes NADPH. In gliomas and AML, the R132H mutation breaks that normal job and instead uses NADPH to turn alpha-KG into D-2-HG (Dang et al., 2009).\nBecause D-2-HG looks almost identical to alpha-KG, it steals alpha-KG's spot and blocks TET2 and JMJD (Xu et al., 2011). Those enzymes normally remove methyl tags from DNA and histones — when blocked, methyl tags pile up, keeping maturation genes switched off so cells stay stuck dividing as cancer cells (Lu et al., 2012; Turcan et al., 2012). Mutant IDH1 inhibitors lower D-2-HG so cells can mature again (Rohle et al., 2013).", "IDH1 works as two identical halves — Chain A in light grey and Chain B in darker grey — with two active sites at His132 shown in pink. Instead of blocking the active site directly, all three drugs sit in a pocket between the two golden alpha-10 helices in the middle (Yang et al., 2010; Konteatis et al., 2020; Caravella et al., 2020; McCoy et al., 2024).", "Zooming into the centre of the dimer shows how the two golden alpha-10 helices (residues 271 to 286) form the drug pocket around vorasidenib. Contacting residues such as Gln277 and Ser280, shown in white, holds the enzyme in an inactive open shape so the active site and Mg2+ cannot line up properly.", "Here are the three approved inhibitors — ivosidenib and olutasidenib for AML, and vorasidenib for glioma (DiNardo et al., 2018; de Botton et al., 2023; Mellinghoff et al., 2023). Even though they share the same pocket, they bind differently: ivosidenib is largest at 583 Da (1 copy, H-bonds Ser280); vorasidenib is 415 Da (1 copy, bridges Gln277 across both chains); and olutasidenib is smallest at 355 Da so two copies fit symmetrically with no Ser280 H-bond.", "Because different labs solved these crystal and cryo-EM structures using different methods, all three drugs haven't been compared under one consistent workflow. So my main question asks whether ivosidenib, vorasidenib and olutasidenib differ in their effects on IDH1 R132H structure, predicted motions and residue networks.\nMy hypothesis is that because they differ in size, copy number and contacts at Gln277 and Ser280, they should show distinct alpha-10 shapes, flexibility and potential paths to His132. I'll test this using six real experimental PDBs — no AlphaFold or docking — leaving S280F resistance mutations out of scope.", "Here is the free workflow I plan to run. First, Data Preparation checks all six PDB files, chains and missing alpha-10 regions in ChimeraX. Step A compares 3D shape (with a short Python C-alpha distance map to avoid overlap bias), 3D contacts in PLIP (including halogen bonds), and pocket coupling in CavityPlus and PASSer. Step B estimates how the protein flexes using iMODS and DynaMut2. Step C traces possible alpha-10-to-His132 residue routes in webPSN. Step D — water-box molecular dynamics in OpenMM or GROMACS — is strictly optional if time allows.", "Because crystal structures are frozen snapshots, Step B uses Normal Mode Analysis — shown on the left — to quickly estimate how the two halves of IDH1 flex around the central alpha-10 hinge without simulating water (Bahar et al., 2010), comparing heavy-atom iMODS against simpler spring-based DynaMut2 (Lopez-Blanco et al., 2014; Rodrigues et al., 2021).\nOn the right, Step C uses webPSN v2.0 (Felline et al., 2020) to turn touching amino acids and shared motions into a network map, identifying central hub residues and shortest potential paths from the alpha-10 pocket to His132.", "Finally, four controls keep the analysis honest. Top right shows the real missing alpha-10 regions in the PDB files in red (3MAR, 9YHA and 8T7O Chain B), so I only compare matched resolved residues. Bottom right is a schematic of how two separate vorasidenib crystals (6VEI vs 6ADG, Ma & Yun, 2018) give a reference for normal crystal variation, while comparing X-ray 3MAR with cryo-EM 9YHA (Hu et al., 2026) checks the inhibitor-free shape without crystal packing.\nFull water-box MD stays optional because of drug force-field parameters, loop rebuilding, GPU size and repeat runs (Grossfield et al., 2018). And computational predictions are not proof, while binding affinity KD is not equal to IC50 (Liu et al., 2023).", "Thank you for listening. I would also like to thank my supervisor, Aaron Maguire, for his guidance and feedback throughout this literature review and project plan. I'm happy to take any questions.", "Backup B1 lists all six experimental RCSB PDB Biological Assembly 1 homodimers: inhibitor-free NADP+-bound 3MAR (3.41 A), the three ~2.1 A drug complexes (6VEI vorasidenib, 8T7O ivosidenib, 6U4J olutasidenib), the second vorasidenib crystal 6ADG (3.00 A, Ma & Yun, 2018), and the inhibitor-free cryo-EM reference 9YHA (2.69 A, Hu et al., 2026). Note 6VEI and 6ADG carry NADPH while the rest carry NADP+.", "Backup B2 lists all 40 verified peer-reviewed references matched 1:1 with the submitted Literature Review and Project Plan.", "Backup B3 covers two Q&A topics: S280F blocks ivosidenib and vorasidenib while olutasidenib keeps working (Reinbold et al., 2022), but published S280F crystals 7PJM and 7PJN carry R132C rather than R132H; and while ivosidenib (583 Da) exceeds Lipinski's 500 Da guideline, size alone does not decide brain entry — in glioma trials both vorasidenib (92.6%) and ivosidenib (91.1%) cut tumour 2-HG by over 90% (Mellinghoff et al., 2023a)."];
 const PDBS = null;
 const DATA_DIR = "";
 
