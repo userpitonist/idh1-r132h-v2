@@ -599,35 +599,35 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   gap: calc(var(--u) * 2.8); align-items: center;
 }
 .lit-col {
-  display: grid; gap: calc(var(--u) * .95); align-content: start;
+  display: grid; gap: calc(var(--u) * .9); align-content: start;
   padding-top: calc(var(--u) * 1.0);
   border-top: 2px solid rgba(255, 255, 255, 0.72);
 }
 .lit-col.opt { border-top-color: rgba(255, 255, 255, 0.34); }
 .lit-cat {
-  font: 600 max(12px, calc(var(--u) * .98))/1 var(--mono);
+  font: 600 max(12.5px, calc(var(--u) * 1.0))/1 var(--mono);
   text-transform: uppercase; letter-spacing: .08em; color: var(--dim);
 }
 .lit-tool {
-  font: 600 clamp(20px, calc(var(--u) * 2.05), 30px)/1.12 var(--sans);
+  font: 600 clamp(21px, calc(var(--u) * 2.12), 31px)/1.12 var(--sans);
   letter-spacing: -0.028em; color: #FFFFFF;
 }
 .lit-tool span {
   display: block; margin-top: 4px;
-  font: 500 max(13px, calc(var(--u) * 1.04))/1.2 var(--mono); color: #7CB7FF;
+  font: 500 max(13.5px, calc(var(--u) * 1.06))/1.2 var(--mono); color: #7CB7FF;
 }
 .lit-alt {
-  padding-bottom: calc(var(--u) * .75);
+  padding-bottom: calc(var(--u) * .72);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  font: 400 max(15.5px, calc(var(--u) * 1.26))/1.38 var(--sans); color: var(--dim);
+  font: 400 max(16px, calc(var(--u) * 1.30))/1.36 var(--sans); color: var(--dim);
 }
 .lit-alt b { color: #D8DFE9; font-weight: 600; }
 .lit-pts {
-  list-style: none; display: grid; gap: calc(var(--u) * .68);
+  list-style: none; display: grid; gap: calc(var(--u) * .72);
 }
 .lit-pts li {
   position: relative; padding-left: 16px;
-  font: 400 max(16.5px, calc(var(--u) * 1.34))/1.38 var(--sans); color: var(--body);
+  font: 400 max(17.5px, calc(var(--u) * 1.40))/1.36 var(--sans); color: var(--body);
 }
 .lit-pts li::before {
   content: ""; position: absolute; left: 0; top: 0.56em;
@@ -1030,49 +1030,49 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 07 SOFTWARE REVIEW 1: STRUCTURE, CONTACTS & POCKETS (Clear Alternative -> Choice -> Why Format!) -->
+<!-- 07 SOFTWARE REVIEW 1: STRUCTURE, CONTACTS & POCKETS (Ultra-Clean Scannable 3-Column Review) -->
 <section class="slide" id="s-soft1" data-tone="content" data-bg="black" data-scene="" data-label="Software: Shape & Pockets"
   data-src="Meng (2023) · Humphrey (1996) · Adasme (2021) · Laskowski & Swindells (2011) · Xu (2018) · Tian (2023) · Le Guilloux (2009)">
   <div class="col" style="gap:calc(var(--u)*1.75)">
     <h2 class="ttl sm st d1">Software Review: Shape, Contacts &amp; Pockets</h2>
     <div class="lit-3col st d2">
       <div class="lit-col">
-        <span class="lit-cat">1 · 3D Structure &amp; Alignment</span>
+        <span class="lit-cat">1 · 3D Alignment</span>
         <div class="lit-tool">UCSF ChimeraX + Python<span>Meng et al. (2023)</span></div>
-        <p class="lit-alt"><b>Alternatives read:</b> PyMOL (main builds paid) and VMD (built for MD, awkward Tcl menus — Humphrey, 1996).</p>
+        <p class="lit-alt"><b>Instead of:</b> PyMOL (paid builds) · VMD (MD-focused, clunky Tcl — Humphrey, 1996)</p>
         <ul class="lit-pts">
-          <li>Free for students; handles both <b>X-ray</b> and <b>cryo-EM (9YHA)</b></li>
-          <li>Saves a command log so every step is repeatable</li>
-          <li>Short <b>Python script</b> builds Cα distance maps (no alignment bias)</li>
+          <li>Free; handles <b>X-ray &amp; cryo-EM (9YHA)</b></li>
+          <li>Saves a command log for repeatability</li>
+          <li><b>Python Cα distance maps</b> avoid alignment bias</li>
         </ul>
       </div>
 
       <div class="lit-col">
-        <span class="lit-cat">2 · Drug–Protein Contacts</span>
+        <span class="lit-cat">2 · Drug Contacts</span>
         <div class="lit-tool">PLIP<span>Adasme et al. (2021)</span></div>
-        <p class="lit-alt"><b>Alternative read:</b> LigPlot+ (Laskowski &amp; Swindells, 2011) — flattens into 2D drawings and misses halogen bonds.</p>
+        <p class="lit-alt"><b>Instead of:</b> LigPlot+ (2011) — 2D drawings only, misses halogen bonds</p>
         <ul class="lit-pts">
-          <li>Reads <b>3D PDB files</b> directly using fixed distance and angle rules</li>
-          <li>Checks potential <b>halogen bonds</b> (all three drugs contain chlorine)</li>
-          <li>Handles 2-copy olutasidenib binding consistently</li>
+          <li>Scans <b>3D PDBs</b> using fixed geometric rules</li>
+          <li>Checks <b>halogen bonds</b> (all 3 drugs have Cl)</li>
+          <li>Handles <b>2-copy olutasidenib</b> cleanly</li>
         </ul>
       </div>
 
       <div class="lit-col">
-        <span class="lit-cat">3 · Allosteric Pocket Scoring</span>
+        <span class="lit-cat">3 · Allosteric Pockets</span>
         <div class="lit-tool">CavityPlus + PASSer<span>Xu (2018) · Tian (2023)</span></div>
-        <p class="lit-alt"><b>Alternative read:</b> Fpocket (Le Guilloux, 2009) — scores static pocket shape only; ignores the active site.</p>
+        <p class="lit-alt"><b>Instead of:</b> Fpocket (2009) — static pocket shape only</p>
         <ul class="lit-pts">
-          <li><b>CavityPlus (CorrSite)</b> tests if α10 motion links to His132</li>
-          <li><b>PASSer</b> adds an independent machine-learning score</li>
+          <li><b>CavityPlus</b> tests α10–His132 motion link</li>
+          <li><b>PASSer</b> adds a machine-learning score</li>
         </ul>
-        <p class="lit-lim"><b>Limit:</b> Agreement is not proof — only tests whether scores shift across drugs.</p>
+        <p class="lit-lim"><b>Limit:</b> Agreement is not proof — checks whether scores shift across drugs.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 08 SOFTWARE REVIEW 2: PREDICTING MOTIONS (NMA Prompts + Animated Spring-Mesh Flexing Dimer!) -->
+<!-- 08 SOFTWARE REVIEW 2: PREDICTING MOTIONS (Clean Text + Zero-Butterfly Mechanistic NMA Diagram!) -->
 <section class="slide" id="s-soft2" data-tone="content" data-bg="black" data-scene="" data-label="Software: Motions (NMA)"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Suhre & Sanejouand (2004) · Eyal, Lum & Bahar (2015)">
   <div class="col" style="gap:calc(var(--u)*1.75)">
@@ -1081,78 +1081,108 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="lit-col">
         <span class="lit-cat">Step B · Normal Mode Analysis</span>
         <div class="lit-tool">iMODS + DynaMut2<span>López-Blanco (2014) · Rodrigues (2021)</span></div>
-        <p class="lit-alt"><b>Alternatives read:</b> ElNémo (2004) and ANM 2.0 (2015) — simple Cα beads in straight space that drop bound drugs.</p>
+        <p class="lit-alt"><b>Instead of:</b> ElNémo (2004) &amp; ANM 2.0 (2015) — Cα beads only, drop bound drugs</p>
         <ul class="lit-pts">
-          <li>Crystals are frozen snapshots; <b>NMA</b> models bonds as springs to estimate slow flexing in minutes (Bahar, 2010)</li>
-          <li><b>iMODS</b> keeps all heavy atoms and twists real backbone hinges (ligand retention tested first)</li>
-          <li><b>DynaMut2</b> runs a simpler Cα spring model (backbone only) for comparison</li>
+          <li>Crystals are frozen; <b>NMA</b> uses elastic springs to estimate slow flexing in minutes (Bahar, 2010)</li>
+          <li><b>iMODS:</b> keeps heavy atoms &amp; twists backbone hinges (ligand retention checked first)</li>
+          <li><b>DynaMut2:</b> simpler <b>Cα spring model</b> for comparison</li>
         </ul>
-        <p class="lit-lim"><b>Limit:</b> Predicts harmonic flexibility without water — differences reflect model setup, not proven causation.</p>
+        <p class="lit-lim"><b>Limit:</b> Predicts flexibility without water — differences reflect model setup, not proven causation.</p>
       </div>
 
       <div class="meth-card">
-        <div class="scope-head"><span class="scope-title">How Normal Mode Analysis Works</span></div>
+        <div class="scope-head"><span class="scope-title">What Normal Mode Analysis Models</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 190" role="img" aria-label="Protein modelled as atom beads connected by elastic springs flexing around the central alpha-10 hinge, comparing iMODS and DynaMut2">
-            <text x="14" y="16" fill="#9AA4B4" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Atoms linked by springs → predicts slow dimer flexing</text>
+          <svg viewBox="0 0 440 248" role="img" aria-label="Comparison of iMODS heavy-atom backbone hinges with drug versus DynaMut2 alpha-carbon beads connected by coil springs, outputting a predicted flexibility profile along the protein chain">
+            <!-- ROW 1: iMODS (Heavy atoms + real backbone hinges + bound drug) -->
+            <text x="12" y="18" fill="#7CB7FF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">iMODS</text>
+            <text x="64" y="18" fill="#B8C2D2" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">Heavy atoms · real backbone hinges (+ drug)</text>
 
-            <path d="M46,42 Q28,74 46,106" fill="none" stroke="rgba(124,183,255,0.50)" stroke-width="1.3" stroke-dasharray="3 3"/>
-            <polygon points="44,37 50,44 41,45" fill="#7CB7FF"/>
-            <polygon points="44,111 50,104 41,103" fill="#7CB7FF"/>
-            <path d="M374,42 Q392,74 374,106" fill="none" stroke="rgba(124,183,255,0.50)" stroke-width="1.3" stroke-dasharray="3 3"/>
-            <polygon points="376,37 370,44 379,45" fill="#7CB7FF"/>
-            <polygon points="376,111 370,104 379,103" fill="#7CB7FF"/>
+            <!-- Left backbone arm gently flexing -->
+            <g class="anim-flex-up">
+              <polyline fill="none" stroke="#DCE4F0" stroke-width="2.1" stroke-linejoin="round"
+                points="24,58 52,44 80,60 108,44 136,58 164,47"/>
+              <!-- Side-chain heavy atom stubs -->
+              <g stroke="rgba(220,228,240,0.48)" stroke-width="1.3">
+                <line x1="52" y1="44" x2="52" y2="33"/><line x1="80" y1="60" x2="80" y2="71"/>
+                <line x1="108" y1="44" x2="108" y2="33"/><line x1="136" y1="58" x2="136" y2="69"/>
+              </g>
+              <g fill="#06080B" stroke="#DCE4F0" stroke-width="1.3">
+                <circle cx="52" cy="31" r="2.6"/><circle cx="80" cy="73" r="2.6"/>
+                <circle cx="108" cy="31" r="2.6"/><circle cx="136" cy="71" r="2.6"/>
+              </g>
+              <!-- Curved torsion hinge rotation arc -->
+              <path d="M68,42 Q80,32 92,42" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
+              <polygon points="94,43 87,42 91,37" fill="#7CB7FF"/>
+            </g>
 
-            <g transform="translate(210,74)">
-              <g class="anim-hinge-l">
-                <path d="M-34,-26 L-126,-34 Q-150,-34 -150,0 Q-150,34 -126,34 L-34,26 Z" fill="rgba(228,234,242,0.06)" stroke="rgba(212,220,232,0.55)" stroke-width="1.3"/>
-                <g stroke="rgba(180,196,216,0.50)" stroke-width="1.15" stroke-dasharray="3 2.5">
-                  <line x1="-122" y1="-15" x2="-82" y2="-18"/><line x1="-82" y1="-18" x2="-44" y2="-13"/>
-                  <line x1="-122" y1="15" x2="-82" y2="18"/><line x1="-82" y1="18" x2="-44" y2="13"/>
-                  <line x1="-122" y1="-15" x2="-82" y2="18"/><line x1="-122" y1="15" x2="-82" y2="-18"/>
-                  <line x1="-82" y1="-18" x2="-44" y2="13"/><line x1="-82" y1="18" x2="-44" y2="-13"/>
-                  <line x1="-82" y1="-18" x2="-82" y2="18"/>
-                </g>
-                <g fill="#06080B" stroke="#D4DCE8" stroke-width="1.4">
-                  <circle cx="-82" cy="-18" r="3.5"/><circle cx="-82" cy="18" r="3.5"/>
-                  <circle cx="-44" cy="-13" r="3.5"/><circle cx="-44" cy="13" r="3.5"/>
-                </g>
-                <circle cx="-122" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="-122" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
+            <!-- Center α10 + drug pocket -->
+            <rect class="anim-box-glow" x="172" y="34" width="96" height="44" rx="4" fill="rgba(124,183,255,0.06)" stroke="rgba(228,234,242,0.55)" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
+            <rect x="192" y="45" width="56" height="22" rx="11" fill="rgba(124,183,255,0.20)" stroke="#7CB7FF" stroke-width="1.6"/>
+            <text x="220" y="59.5" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="10.2" font-family="SFMono-Regular,Menlo,monospace">drug</text>
+            <text x="220" y="89" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="SFMono-Regular,Menlo,monospace">α10 pocket</text>
+
+            <!-- Right backbone arm gently flexing -->
+            <g class="anim-flex-dn">
+              <polyline fill="none" stroke="#DCE4F0" stroke-width="2.1" stroke-linejoin="round"
+                points="276,47 304,58 332,44 360,60 388,44 416,58"/>
+              <g stroke="rgba(220,228,240,0.48)" stroke-width="1.3">
+                <line x1="304" y1="58" x2="304" y2="69"/><line x1="332" y1="44" x2="332" y2="33"/>
+                <line x1="360" y1="60" x2="360" y2="71"/><line x1="388" y1="44" x2="388" y2="33"/>
+              </g>
+              <g fill="#06080B" stroke="#DCE4F0" stroke-width="1.3">
+                <circle cx="304" cy="71" r="2.6"/><circle cx="332" cy="31" r="2.6"/>
+                <circle cx="360" cy="73" r="2.6"/><circle cx="388" cy="31" r="2.6"/>
+              </g>
+              <path d="M348,42 Q360,32 372,42" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
+              <polygon points="346,43 353,42 349,37" fill="#7CB7FF"/>
+            </g>
+
+            <!-- Divider 1 -->
+            <line x1="12" y1="98" x2="428" y2="98" stroke="rgba(255,255,255,0.14)"/>
+
+            <!-- ROW 2: DynaMut2 (Cα beads + classic zigzag coil springs, no drug) -->
+            <text x="12" y="117" fill="#E4EAF2" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">DynaMut2</text>
+            <text x="86" y="117" fill="#9AA4B4" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">1 bead per amino acid (Cα) · springs only</text>
+
+            <g class="anim-ca-wave">
+              <!-- 5 crisp zigzag coil springs -->
+              <g fill="none" stroke="#7CB7FF" stroke-width="1.5" stroke-linejoin="round">
+                <polyline points="49,144 55,144 61,137 70,151 79,137 88,151 97,144 103,144"/>
+                <polyline points="121,144 127,144 133,137 142,151 151,137 160,151 169,144 175,144"/>
+                <polyline points="193,144 199,144 205,137 214,151 223,137 232,151 241,144 247,144"/>
+                <polyline points="265,144 271,144 277,137 286,151 295,137 304,151 313,144 319,144"/>
+                <polyline points="337,144 343,144 349,137 358,151 367,137 376,151 385,144 391,144"/>
+              </g>
+              <!-- 6 Cα amino-acid beads -->
+              <g fill="#06080B" stroke="#E4EAF2" stroke-width="1.8">
+                <circle cx="40" cy="144" r="9"/><circle cx="112" cy="144" r="9"/>
+                <circle cx="184" cy="144" r="9"/><circle cx="256" cy="144" r="9"/>
+                <circle cx="328" cy="144" r="9"/><circle cx="400" cy="144" r="9"/>
+              </g>
+              <g fill="#C4CEDE" font-size="8.2" font-weight="600" font-family="SFMono-Regular,Menlo,monospace" text-anchor="middle">
+                <text x="40" y="147">Cα</text><text x="112" y="147">Cα</text>
+                <text x="184" y="147">Cα</text><text x="256" y="147">Cα</text>
+                <text x="328" y="147">Cα</text><text x="400" y="147">Cα</text>
               </g>
             </g>
 
-            <g transform="translate(210,74)">
-              <g class="anim-hinge-r">
-                <path d="M34,-26 L126,-34 Q150,-34 150,0 Q150,34 126,34 L34,26 Z" fill="rgba(124,183,255,0.06)" stroke="rgba(124,183,255,0.60)" stroke-width="1.3"/>
-                <g stroke="rgba(124,183,255,0.52)" stroke-width="1.15" stroke-dasharray="3 2.5">
-                  <line x1="122" y1="-15" x2="82" y2="-18"/><line x1="82" y1="-18" x2="44" y2="-13"/>
-                  <line x1="122" y1="15" x2="82" y2="18"/><line x1="82" y1="18" x2="44" y2="13"/>
-                  <line x1="122" y1="-15" x2="82" y2="18"/><line x1="122" y1="15" x2="82" y2="-18"/>
-                  <line x1="82" y1="-18" x2="44" y2="13"/><line x1="82" y1="18" x2="44" y2="-13"/>
-                  <line x1="82" y1="-18" x2="82" y2="18"/>
-                </g>
-                <g fill="#06080B" stroke="#7CB7FF" stroke-width="1.4">
-                  <circle cx="82" cy="-18" r="3.5"/><circle cx="82" cy="18" r="3.5"/>
-                  <circle cx="44" cy="-13" r="3.5"/><circle cx="44" cy="13" r="3.5"/>
-                </g>
-                <circle cx="122" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="122" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-              </g>
-            </g>
+            <!-- Divider 2 -->
+            <line x1="12" y1="170" x2="428" y2="170" stroke="rgba(255,255,255,0.14)"/>
 
-            <rect class="anim-box-glow" x="178" y="44" width="64" height="60" fill="#06080B" stroke="#E4EAF2" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="210" y="69" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <text x="210" y="87" text-anchor="middle" fill="#7CB7FF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">+ drug</text>
+            <!-- ROW 3: Plain-English Output (Predicted flexibility curve) -->
+            <text x="12" y="189" fill="#9AA4B4" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">OUTPUT</text>
+            <text x="68" y="189" fill="#B8C2D2" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">Predicted flexibility along the protein chain</text>
 
-            <line x1="14" y1="130" x2="406" y2="130" stroke="rgba(255,255,255,0.14)"/>
-            <text x="16" y="152" fill="#7CB7FF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">iMODS</text>
-            <text x="88" y="152" fill="#DCE2EC" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">All heavy atoms · twists backbone bonds (+ drug)</text>
-            <text x="16" y="176" fill="#C8D0DC" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">DynaMut2</text>
-            <text x="88" y="176" fill="#A8B2C2" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">1 bead per amino acid · backbone springs only</text>
+            <rect x="172" y="198" width="96" height="33" fill="rgba(124,183,255,0.08)"/>
+            <line x1="24" y1="231" x2="416" y2="231" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <path d="M24,225 C55,224 72,201 102,202 C132,203 156,225 186,226 C210,227 230,227 254,226 C284,225 308,203 338,202 C368,201 385,224 416,225"
+              fill="none" stroke="#7CB7FF" stroke-width="2.1"/>
+            <text x="102" y="244" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="Helvetica Neue,Inter,sans-serif">Flexible loop</text>
+            <text x="220" y="244" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="9.5" font-family="SFMono-Regular,Menlo,monospace">α10 (stiffer?)</text>
+            <text x="338" y="244" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="Helvetica Neue,Inter,sans-serif">Flexible loop</text>
           </svg>
         </div>
-        <p class="meth-note">Two models compared so results do not rely on a single software assumption.</p>
       </div>
     </div>
   </div>
@@ -1167,39 +1197,40 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="lit-col">
         <span class="lit-cat">Step C · Residue Interaction Networks</span>
         <div class="lit-tool">webPSN v2.0<span>Felline, Seeber &amp; Fanelli (2020)</span></div>
-        <p class="lit-alt"><b>Alternative read:</b> RING 3.0 (Clementel, 2022) — maps local bonds only (overlaps with PLIP).</p>
+        <p class="lit-alt"><b>Instead of:</b> RING 3.0 (2022) — static local bonds only (overlaps PLIP)</p>
         <ul class="lit-pts">
-          <li>Maps touching amino acids + shared motion across <b>&gt;30,000 PDB groups</b></li>
-          <li>Finds central <b>hubs</b> and shortest <b>potential paths</b> from α10 to His132</li>
+          <li>Links touching residues + shared motion (<b>&gt;30,000 PDB groups</b>)</li>
+          <li>Finds <b>hubs</b> and shortest <b>potential paths</b> from α10 to His132</li>
         </ul>
-        <div class="scope-box" style="margin-top:4px; background:#06080B; padding:10px 10px 6px; border-top:1px solid rgba(255,255,255,0.20)">
-          <svg viewBox="0 0 420 156" role="img" aria-label="Weighted amino-acid contact network with central hub residue and zigzag shortest potential path from alpha-10 to His132">
-            <g stroke="rgba(255,255,255,0.18)" stroke-width="1.0">
-              <line x1="82" y1="68" x2="124" y2="30"/><line x1="124" y1="30" x2="206" y2="32"/><line x1="206" y1="32" x2="278" y2="54"/>
-              <line x1="124" y1="30" x2="138" y2="56"/><line x1="206" y1="32" x2="206" y2="86"/>
-              <line x1="82" y1="94" x2="136" y2="124"/><line x1="136" y1="124" x2="206" y2="86"/>
-              <line x1="136" y1="124" x2="224" y2="128"/><line x1="224" y1="128" x2="294" y2="116"/><line x1="294" y1="116" x2="338" y2="94"/>
-              <line x1="206" y1="86" x2="224" y2="128"/><line x1="206" y1="86" x2="294" y2="116"/>
-              <line x1="278" y1="54" x2="294" y2="116"/><line x1="138" y1="56" x2="136" y2="124"/>
+        <div class="scope-box" style="margin-top:4px; background:#06080B; padding:10px 10px 6px; border-top:1px solid rgba(255,255,255,0.22)">
+          <svg viewBox="0 0 420 162" role="img" aria-label="Amino-acid contact network showing dots as amino acids, lines as touching residues moving together, a central hub residue, and a potential shortest path from alpha-10 to His132">
+            <text x="210" y="15" text-anchor="middle" fill="#9AA4B4" font-size="10.4" font-family="Helvetica Neue,Inter,sans-serif">Dots = amino acids · Lines = touching + moving together</text>
+            <g stroke="rgba(255,255,255,0.16)" stroke-width="1.0">
+              <line x1="80" y1="74" x2="124" y2="38"/><line x1="124" y1="38" x2="206" y2="40"/><line x1="206" y1="40" x2="278" y2="62"/>
+              <line x1="124" y1="38" x2="138" y2="64"/><line x1="206" y1="40" x2="206" y2="94"/>
+              <line x1="80" y1="100" x2="136" y2="128"/><line x1="136" y1="128" x2="206" y2="94"/>
+              <line x1="136" y1="128" x2="224" y2="132"/><line x1="224" y1="132" x2="294" y2="122"/><line x1="294" y1="122" x2="340" y2="100"/>
+              <line x1="206" y1="94" x2="224" y2="132"/><line x1="206" y1="94" x2="294" y2="122"/>
+              <line x1="278" y1="62" x2="294" y2="122"/><line x1="138" y1="64" x2="136" y2="128"/>
             </g>
-            <path d="M87,80 L138,56 L206,86 L278,54 L333,80" fill="none" stroke="#3D689E" stroke-width="2.6" stroke-linejoin="round"/>
-            <path class="anim-net-pulse" pathLength="240" d="M87,80 L138,56 L206,86 L278,54 L333,80" fill="none" stroke="#7CB7FF" stroke-width="3.3" stroke-linejoin="round"/>
+            <path d="M84,88 L138,64 L206,94 L278,62 L336,88" fill="none" stroke="#3D689E" stroke-width="2.6" stroke-linejoin="round"/>
+            <path class="anim-net-pulse" pathLength="240" d="M84,88 L138,64 L206,94 L278,62 L336,88" fill="none" stroke="#7CB7FF" stroke-width="3.3" stroke-linejoin="round"/>
             <g fill="#6E7888">
-              <circle cx="124" cy="30" r="4"/><circle cx="206" cy="32" r="4"/>
-              <circle cx="136" cy="124" r="4"/><circle cx="224" cy="128" r="4"/><circle cx="294" cy="116" r="4"/>
+              <circle cx="124" cy="38" r="3.8"/><circle cx="206" cy="40" r="3.8"/>
+              <circle cx="136" cy="128" r="3.8"/><circle cx="224" cy="132" r="3.8"/><circle cx="294" cy="122" r="3.8"/>
             </g>
-            <circle cx="138" cy="56" r="5.5" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle cx="206" cy="86" r="11.5" fill="#0C1726" stroke="#7CB7FF" stroke-width="2.1"/>
-            <text x="206" y="111" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10" font-family="Helvetica Neue,Inter,sans-serif">Hub residue</text>
-            <circle cx="278" cy="54" r="5.5" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle cx="62" cy="80" r="24" fill="#0E1218" stroke="#E4EAF2" stroke-width="1.7"/>
-            <text x="62" y="77" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <text x="62" y="90" text-anchor="middle" fill="#B8C0CC" font-size="8.8" font-family="Helvetica Neue,Inter,sans-serif">pocket</text>
-            <circle class="anim-net-ring" cx="358" cy="80" r="24" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
-            <circle cx="358" cy="80" r="24" fill="#06080B" stroke="#FFFFFF" stroke-width="1.7"/>
-            <text x="358" y="77" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">His132</text>
-            <text x="358" y="90" text-anchor="middle" fill="#B8C0CC" font-size="8.8" font-family="Helvetica Neue,Inter,sans-serif">active site</text>
-            <text x="210" y="149" text-anchor="middle" fill="#7CB7FF" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Potential shortest path (not confirmed mechanism)</text>
+            <circle cx="138" cy="64" r="5.5" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="206" cy="94" r="11.5" fill="#0C1726" stroke="#7CB7FF" stroke-width="2.1"/>
+            <text x="206" y="119" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.2" font-family="Helvetica Neue,Inter,sans-serif">Hub residue</text>
+            <circle cx="278" cy="62" r="5.5" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="58" cy="88" r="24" fill="#0E1218" stroke="#E4EAF2" stroke-width="1.7"/>
+            <text x="58" y="85" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <text x="58" y="98" text-anchor="middle" fill="#B8C0CC" font-size="8.8" font-family="Helvetica Neue,Inter,sans-serif">pocket</text>
+            <circle class="anim-net-ring" cx="362" cy="88" r="24" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
+            <circle cx="362" cy="88" r="24" fill="#06080B" stroke="#FFFFFF" stroke-width="1.7"/>
+            <text x="362" y="85" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">His132</text>
+            <text x="362" y="98" text-anchor="middle" fill="#B8C0CC" font-size="8.8" font-family="Helvetica Neue,Inter,sans-serif">active site</text>
+            <text x="210" y="155" text-anchor="middle" fill="#7CB7FF" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Shortest potential path (not confirmed mechanism)</text>
           </svg>
         </div>
       </div>
@@ -1207,13 +1238,12 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="lit-col opt">
         <span class="lit-cat">Optional Step D · Explicit-Solvent MD</span>
         <div class="lit-tool">OpenMM / GROMACS<span>Eastman (2017) · Abraham (2015)</span></div>
-        <p class="lit-alt"><b>Alternatives read:</b> AMBER (paid GPU licence) and NAMD (built mainly for large HPC clusters).</p>
+        <p class="lit-alt"><b>Instead of:</b> AMBER (paid GPU licence) · NAMD (built for HPC clusters)</p>
         <ul class="lit-pts">
-          <li>Water-box simulations capture water bridges and real H-bond lifetimes, <b>but four practical limits keep MD optional:</b></li>
-          <li><b>Custom parameters</b> needed for halogenated drugs &amp; NADP(H) (GAFF / OpenFF)</li>
+          <li><b>Custom parameters</b> needed for halogenated drugs &amp; NADP(H)</li>
           <li><b>Missing α10 loops</b> in 3 PDBs must be rebuilt first</li>
-          <li><b>~50,000–100,000+ atoms</b> in water require GPU compute</li>
-          <li><b>Multiple repeat runs</b> needed for reliable error bars (Grossfield, 2018)</li>
+          <li><b>50k–100k+ atoms</b> in water require GPU compute</li>
+          <li><b>Multiple repeat runs</b> needed for error bars (Grossfield, 2018)</li>
         </ul>
       </div>
     </div>
