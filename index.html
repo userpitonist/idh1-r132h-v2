@@ -190,40 +190,65 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   color: var(--dim); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
 }
 
-/* ── 02 BIOLOGY & CANCER MECHANISM (Open Hairline Split + Unboxed Animated Cascade) ── */
-.bio-split {
-  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2.8);
+/* ── 02 BIOLOGY & CANCER MECHANISM (Crystal-Clear 2-Track Left-to-Right Story) ── */
+.bio-head {
+  display: grid; grid-template-columns: 158px 1fr 22px 1fr 22px 1fr; gap: 12px; align-items: end;
+  padding-bottom: calc(var(--u) * .45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  font: 600 max(12px, calc(var(--u) * .96))/1.1 var(--mono);
+  text-transform: uppercase; letter-spacing: .08em; color: var(--dim);
 }
-.bio-col {
-  padding: calc(var(--u) * 1.1) 0 calc(var(--u) * .4);
-  border-top: 2px solid #FFFFFF;
-  display: grid; gap: 10px; align-content: start;
+.bio-tracks { display: grid; gap: calc(var(--u) * 1.15); }
+.bio-track {
+  display: grid; grid-template-columns: 158px 1fr 22px 1fr 22px 1fr; gap: 12px; align-items: center;
+  padding: calc(var(--u) * 1.45) calc(var(--u) * 1.15);
+  border-left: 3px solid #FFFFFF;
+  background: rgba(255, 255, 255, 0.03);
 }
-.bio-col.mut { border-top-color: #E86352; }
-.bio-k { font: 600 max(12.5px, calc(var(--u) * 1.02))/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
-.bio-col.mut .bio-k { color: #E86352; }
-.bio-eq { font: 600 max(20px, calc(var(--u) * 1.75))/1.2 var(--mono); color: #FFFFFF; }
-.bio-p { font: 400 max(17px, calc(var(--u) * 1.40))/1.36 var(--sans); color: var(--dim); }
+.bio-track.mut {
+  border-left-color: #E86352;
+  background: rgba(232, 99, 82, 0.065);
+}
+.bt-lbl { font: 700 max(13.5px, calc(var(--u) * 1.08))/1.25 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #FFFFFF; }
+.bio-track.mut .bt-lbl { color: #E86352; }
+.bt-lbl small { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--dim); margin-top: 3px; font-size: .88em; }
+.bt-step { display: grid; gap: 4px; }
+.bt-main { font: 600 max(18px, calc(var(--u) * 1.50))/1.25 var(--sans); color: #FFFFFF; }
+.bt-eq { font: 600 max(17.5px, calc(var(--u) * 1.44))/1.22 var(--mono); color: #FFFFFF; }
+.bt-sub { font: 400 max(15px, calc(var(--u) * 1.22))/1.3 var(--sans); color: var(--dim); }
+.bt-arr { text-align: center; font: 600 18px/1 var(--sans); color: rgba(255, 255, 255, 0.42); }
+.bio-track.mut .bt-arr { color: #E86352; }
+
+.bio-rescue {
+  border-left: 3px solid #7CB7FF;
+  padding: calc(var(--u) * .72) calc(var(--u) * 1.15);
+  background: rgba(124, 183, 255, 0.06);
+  font: 500 max(17.5px, calc(var(--u) * 1.44))/1.35 var(--sans); color: #DCE6F4;
+}
+.bio-rescue b { color: #7CB7FF; font-weight: 600; }
+
 .bio-abbr {
-  display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: calc(var(--u) * .6);
+  display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: calc(var(--u) * .55);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font: 400 max(14.5px, calc(var(--u) * 1.14))/1.25 var(--mono); color: var(--dim);
+  font: 400 max(14.5px, calc(var(--u) * 1.12))/1.25 var(--mono); color: var(--dim);
 }
 .bio-abbr b { color: #FFFFFF; font-weight: 600; }
 
-/* ── 03 TARGET PROTEIN (Spinning 3D 6VEI over Flowing Grey Liquid) ── */
-.rxn-box {
-  border: 1px solid var(--hair); border-left: 3px solid #FFFFFF; background: var(--sheet);
-  padding: calc(var(--u) * 1.1) calc(var(--u) * 1.35);
-  display: grid; gap: 8px;
+/* ── 03 & 04 TARGET PROTEIN (Clean Scannable Bullets Next to Spinning 3D Structure) ── */
+.target-list {
+  list-style: none; display: grid; gap: calc(var(--u) * 1.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: calc(var(--u) * 1.25);
 }
-.rxn-line {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  font: 600 max(17px, calc(var(--u) * 1.44))/1.2 var(--mono); color: #FFFFFF;
+.target-list li {
+  position: relative; padding-left: 20px;
+  font: 400 max(19px, calc(var(--u) * 1.60))/1.38 var(--sans); color: var(--body);
 }
-.rxn-sub { font: 400 max(16px, calc(var(--u) * 1.32))/1.38 var(--sans); color: var(--body); }
-.target-points { display: grid; gap: calc(var(--u) * .85); border-top: 1px dotted var(--hair-dot); padding-top: calc(var(--u) * 1.0); }
-.target-points p { font: 400 max(18px, calc(var(--u) * 1.56))/1.4 var(--sans); color: var(--body); }
+.target-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.56em;
+  width: 6px; height: 6px; background: #7CB7FF;
+}
+.target-list li b { color: #FFFFFF; font-weight: 600; }
 .legend-min {
   display: flex; flex-wrap: wrap; gap: 14px 18px;
   font: 400 max(13.5px, calc(var(--u) * 1.08))/1.2 var(--mono); color: var(--dim);
@@ -695,7 +720,8 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 }
 @media (max-width: 820px) {
   :root { --u: 11.5px; }
-  .grid6, .bio-split, .meth-2col, .ctrl-split, .drug-grid, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .grid6, .bio-head, .bio-track, .meth-2col, .ctrl-split, .drug-grid, .b3-grid, .ref-scroll { grid-template-columns: minmax(0,1fr); gap: 12px; height: auto; }
+  .bio-head, .bt-arr { display: none; }
   .prow { grid-template-columns: minmax(0,1fr); gap: 4px; }
   .prow .st-t { text-align: left; }
   #s-cover .cover-bar { flex-direction: column; gap: 6px; }
@@ -732,47 +758,58 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 02 BIOLOGY & CANCER MECHANISM (Plain English, Clear Cause-and-Effect) -->
+<!-- 02 BIOLOGY & CANCER MECHANISM (Crystal-Clear 2-Track Parallel Comparison) -->
 <section class="slide" id="s-bio" data-tone="content" data-bg="black" data-scene="" data-label="IDH1 R132H & D-2-HG"
   data-src="Dang (2009) · Xu (2011) · Lu (2012) · Turcan (2012) · Rohle (2013)">
-  <div class="col" style="gap:calc(var(--u)*2.1)">
+  <div class="col" style="gap:calc(var(--u)*1.45)">
     <h2 class="ttl sm st d1">IDH1 R132H &amp; D-2-HG</h2>
 
-    <div class="bio-split st d2">
-      <div class="bio-col">
-        <span class="bio-k">Normal IDH1</span>
-        <div class="bio-eq">Isocitrate → α-KG + NADPH</div>
+    <div class="bio-head st d2">
+      <span></span>
+      <span>Enzyme reaction</span>
+      <span></span>
+      <span>Effect on DNA &amp; histones</span>
+      <span></span>
+      <span>Cell outcome</span>
+    </div>
+
+    <div class="bio-tracks st d2">
+      <div class="bio-track">
+        <div class="bt-lbl">Normal IDH1</div>
+        <div class="bt-step">
+          <span class="bt-eq">Isocitrate → α-KG + NADPH</span>
+        </div>
+        <span class="bt-arr">→</span>
+        <div class="bt-step">
+          <span class="bt-main">TET2 &amp; JMJD work normally</span>
+          <span class="bt-sub">remove methyl tags using α-KG</span>
+        </div>
+        <span class="bt-arr">→</span>
+        <div class="bt-step">
+          <span class="bt-main">Normal cell maturation</span>
+        </div>
       </div>
-      <div class="bio-col mut">
-        <span class="bio-k">Mutant R132H (glioma &amp; AML)</span>
-        <div class="bio-eq">α-KG + NADPH → D-2-HG</div>
+
+      <div class="bio-track mut">
+        <div class="bt-lbl">Mutant R132H<small>glioma &amp; AML</small></div>
+        <div class="bt-step">
+          <span class="bt-eq">α-KG + NADPH → D-2-HG</span>
+        </div>
+        <span class="bt-arr">→</span>
+        <div class="bt-step">
+          <span class="bt-main">D-2-HG blocks TET2 &amp; JMJD</span>
+          <span class="bt-sub">mimics α-KG, so methyl tags pile up</span>
+        </div>
+        <span class="bt-arr">→</span>
+        <div class="bt-step">
+          <span class="bt-main">Cells stay immature</span>
+          <span class="bt-sub">tumour growth</span>
+        </div>
       </div>
     </div>
 
-    <div class="scope-box st d3" style="padding:calc(var(--u)*.5) 0">
-      <svg viewBox="0 0 860 124" role="img" aria-label="D-2-HG builds up, blocks TET2 and JMJD methyl removal, and keeps cells immature">
-        <rect x="6" y="8" width="236" height="76" fill="rgba(232,99,82,0.09)" stroke="#E86352" stroke-width="1.4"/>
-        <text x="124" y="40" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16.5" font-family="Helvetica Neue,Inter,sans-serif">D-2-HG builds up</text>
-        <text x="124" y="64" text-anchor="middle" fill="#D8B0AA" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">chemically mimics α-KG</text>
-
-        <line x1="242" y1="46" x2="312" y2="46" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
-        <line class="anim-enm-r" x1="242" y1="46" x2="312" y2="46" stroke="#E86352" stroke-width="2.6"/>
-        <polygon points="312,41 320,46 312,51" fill="#E86352"/>
-
-        <rect x="320" y="8" width="234" height="76" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
-        <text x="437" y="40" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16.5" font-family="Helvetica Neue,Inter,sans-serif">Blocks TET2 &amp; JMJD</text>
-        <text x="437" y="64" text-anchor="middle" fill="#B8C0CC" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">methyl tags pile up on DNA</text>
-
-        <line x1="554" y1="46" x2="622" y2="46" stroke="rgba(232,99,82,0.35)" stroke-width="2"/>
-        <line class="anim-enm-r" x1="554" y1="46" x2="622" y2="46" stroke="#E86352" stroke-width="2.6"/>
-        <polygon points="622,41 630,46 622,51" fill="#E86352"/>
-
-        <rect x="630" y="8" width="224" height="76" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.2"/>
-        <text x="742" y="40" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="16.5" font-family="Helvetica Neue,Inter,sans-serif">Cells stay immature</text>
-        <text x="742" y="64" text-anchor="middle" fill="#B8C0CC" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">cannot mature normally</text>
-
-        <text x="430" y="114" text-anchor="middle" fill="#7CB7FF" font-size="13.5" font-family="Helvetica Neue,Inter,sans-serif">IDH1 inhibitors lower D-2-HG so cells can mature again (Rohle et al., 2013)</text>
-      </svg>
+    <div class="bio-rescue st d3">
+      <b>Mutant IDH1 inhibitors</b> lower D-2-HG so cells can mature again (Rohle et al., 2013).
     </div>
 
     <div class="bio-abbr st d3">
@@ -783,16 +820,17 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 03 TARGET STRUCTURE: FULL HOMODIMER (Spinning 3D 6VEI → smoothly zooms into Slide 04!) -->
+<!-- 03 TARGET STRUCTURE: FULL HOMODIMER (Clean Bullets + Spinning 3D 6VEI → smoothly zooms into Slide 04!) -->
 <section class="slide has3d" id="s-target" data-tone="content" data-scene="dimer" data-scrim="left" data-label="IDH1 R132H Structure"
   data-src="Yang (2010) · Konteatis (2020) · Caravella (2020) · McCoy (2024) · PDB 6VEI">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.7)">
+    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.55)">
       <h2 class="ttl sm st d1">IDH1 R132H Structure</h2>
-      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.1)">
-        <p>IDH1 works as two identical halves (Chain A and Chain B), each with an active site at His132.</p>
-        <p>Instead of binding at the active site, all three drugs sit in a pocket between the two α10 helices in the middle.</p>
-      </div>
+      <ul class="target-list st d2">
+        <li>Works as two identical halves (<b>Chain A</b> and <b>Chain B</b>)</li>
+        <li>Two active sites located at <b>His132</b> (pink)</li>
+        <li>All three drugs bind the middle <b>α10 pocket</b>, away from His132</li>
+      </ul>
       <div class="legend-min st d3">
         <span><i class="dot" style="background:#F2F0EA"></i>Chain A</span>
         <span><i class="dot" style="background:#8D94A3"></i>Chain B</span>
@@ -808,12 +846,13 @@ body.tone-keynote #bg-keynote { opacity: 1; }
 <section class="slide has3d" id="s-pocket" data-tone="content" data-scene="pocket" data-scrim="left" data-label="The α10 Drug Pocket"
   data-src="PDB 6VEI · Konteatis (2020) · Yang (2010) · Caravella (2020) · McCoy (2024)">
   <div class="grid6">
-    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.7)">
+    <div class="col" style="grid-column:1 / span 3; max-width:36ch; gap:calc(var(--u)*1.55)">
       <h2 class="ttl sm st d1">The α10 Drug Pocket</h2>
-      <div class="target-points st d2" style="border-top:none; padding-top:0; gap:calc(var(--u)*1.1)">
-        <p>In the centre of the dimer, the two α10 helices (residues 271–286) form the pocket around vorasidenib.</p>
-        <p>Contacting residues such as Gln277 and Ser280 holds the enzyme in an inactive open shape.</p>
-      </div>
+      <ul class="target-list st d2">
+        <li>Formed by the two <b>α10 helices</b> (residues 271–286)</li>
+        <li><b>Vorasidenib</b> sits right between both chains</li>
+        <li>Contacts at <b>Gln277</b> and <b>Ser280</b> hold the enzyme open and inactive</li>
+      </ul>
       <div class="legend-min st d3">
         <span><i class="dot" style="background:var(--mol-a10)"></i>α10 (271–286)</span>
         <span><i class="dot" style="background:var(--mol-vor)"></i>Vorasidenib</span>
@@ -916,7 +955,7 @@ body.tone-keynote #bg-keynote { opacity: 1; }
   </div>
 </section>
 
-<!-- 08 PREDICTING MOTIONS & PATHWAYS (Clear Visual Mechanics for Biology Audience) -->
+<!-- 08 PREDICTING MOTIONS & PATHWAYS (Reality-Faithful, Instantly Clear Mechanics) -->
 <section class="slide" id="s-methods" data-tone="content" data-scene="" data-label="Motions & Pathways"
   data-src="Bahar (2010) · López-Blanco (2014) · Rodrigues (2021) · Felline, Seeber & Fanelli (2020)">
   <div class="col" style="gap:calc(var(--u)*1.7)">
@@ -925,98 +964,122 @@ body.tone-keynote #bg-keynote { opacity: 1; }
       <div class="meth-card">
         <div class="scope-head"><span class="scope-title">Normal Mode Analysis (iMODS &amp; DynaMut2)</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 185" role="img" aria-label="Animated IDH1 dimer flexing open and closed around the central alpha-10 hinge, comparing iMODS and DynaMut2">
-            <!-- Motion guide arcs -->
-            <path d="M52,32 Q34,66 52,100" fill="none" stroke="rgba(124,183,255,0.45)" stroke-width="1.3" stroke-dasharray="3 3"/>
-            <polygon points="50,27 56,34 47,35" fill="#7CB7FF"/>
-            <polygon points="50,105 56,98 47,97" fill="#7CB7FF"/>
-            <path d="M368,32 Q386,66 368,100" fill="none" stroke="rgba(124,183,255,0.45)" stroke-width="1.3" stroke-dasharray="3 3"/>
-            <polygon points="370,27 364,34 373,35" fill="#7CB7FF"/>
-            <polygon points="370,105 364,98 373,97" fill="#7CB7FF"/>
+          <svg viewBox="0 0 420 190" role="img" aria-label="Protein modelled as atom beads connected by elastic springs flexing around the central alpha-10 hinge, comparing iMODS and DynaMut2">
+            <text x="14" y="16" fill="#9AA4B4" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Atoms linked by springs → predicts slow dimer flexing</text>
 
-            <!-- Left half of dimer (Chain A) hinging smoothly from central α10 pivot (210, 66) -->
-            <g transform="translate(210,66)">
+            <!-- Curved flexing motion guides -->
+            <path d="M46,42 Q28,74 46,106" fill="none" stroke="rgba(124,183,255,0.50)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <polygon points="44,37 50,44 41,45" fill="#7CB7FF"/>
+            <polygon points="44,111 50,104 41,103" fill="#7CB7FF"/>
+            <path d="M374,42 Q392,74 374,106" fill="none" stroke="rgba(124,183,255,0.50)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <polygon points="376,37 370,44 379,45" fill="#7CB7FF"/>
+            <polygon points="376,111 370,104 379,103" fill="#7CB7FF"/>
+
+            <!-- Left half (Chain A) spring-mesh hinging smoothly from central α10 pivot (210, 74) -->
+            <g transform="translate(210,74)">
               <g class="anim-hinge-l">
-                <path d="M-34,-26 L-126,-34 Q-148,-34 -148,0 Q-148,34 -126,34 L-34,26 Z" fill="rgba(228,234,242,0.08)" stroke="#D4DCE8" stroke-width="1.5"/>
-                <line x1="-116" y1="-16" x2="-46" y2="-12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <line x1="-116" y1="16" x2="-46" y2="12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <circle cx="-116" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="-116" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-                <text x="-72" y="3" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="Helvetica Neue,Inter,sans-serif">Chain A</text>
+                <path d="M-34,-26 L-126,-34 Q-150,-34 -150,0 Q-150,34 -126,34 L-34,26 Z" fill="rgba(228,234,242,0.06)" stroke="rgba(212,220,232,0.55)" stroke-width="1.3"/>
+                <!-- Internal elastic spring mesh -->
+                <g stroke="rgba(180,196,216,0.50)" stroke-width="1.15" stroke-dasharray="3 2.5">
+                  <line x1="-122" y1="-15" x2="-82" y2="-18"/><line x1="-82" y1="-18" x2="-44" y2="-13"/>
+                  <line x1="-122" y1="15" x2="-82" y2="18"/><line x1="-82" y1="18" x2="-44" y2="13"/>
+                  <line x1="-122" y1="-15" x2="-82" y2="18"/><line x1="-122" y1="15" x2="-82" y2="-18"/>
+                  <line x1="-82" y1="-18" x2="-44" y2="13"/><line x1="-82" y1="18" x2="-44" y2="-13"/>
+                  <line x1="-82" y1="-18" x2="-82" y2="18"/>
+                </g>
+                <g fill="#06080B" stroke="#D4DCE8" stroke-width="1.4">
+                  <circle cx="-82" cy="-18" r="3.5"/><circle cx="-82" cy="18" r="3.5"/>
+                  <circle cx="-44" cy="-13" r="3.5"/><circle cx="-44" cy="13" r="3.5"/>
+                </g>
+                <circle cx="-122" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="-122" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
               </g>
             </g>
 
-            <!-- Right half of dimer (Chain B) hinging symmetrically -->
-            <g transform="translate(210,66)">
+            <!-- Right half (Chain B) spring-mesh hinging symmetrically -->
+            <g transform="translate(210,74)">
               <g class="anim-hinge-r">
-                <path d="M34,-26 L126,-34 Q148,-34 148,0 Q148,34 126,34 L34,26 Z" fill="rgba(124,183,255,0.08)" stroke="#7CB7FF" stroke-width="1.5"/>
-                <line x1="116" y1="-16" x2="46" y2="-12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <line x1="116" y1="16" x2="46" y2="12" stroke="rgba(124,183,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <circle cx="116" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="116" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
-                <text x="72" y="3" text-anchor="middle" fill="#9AA4B4" font-size="9.5" font-family="Helvetica Neue,Inter,sans-serif">Chain B</text>
+                <path d="M34,-26 L126,-34 Q150,-34 150,0 Q150,34 126,34 L34,26 Z" fill="rgba(124,183,255,0.06)" stroke="rgba(124,183,255,0.60)" stroke-width="1.3"/>
+                <g stroke="rgba(124,183,255,0.52)" stroke-width="1.15" stroke-dasharray="3 2.5">
+                  <line x1="122" y1="-15" x2="82" y2="-18"/><line x1="82" y1="-18" x2="44" y2="-13"/>
+                  <line x1="122" y1="15" x2="82" y2="18"/><line x1="82" y1="18" x2="44" y2="13"/>
+                  <line x1="122" y1="-15" x2="82" y2="18"/><line x1="122" y1="15" x2="82" y2="-18"/>
+                  <line x1="82" y1="-18" x2="44" y2="13"/><line x1="82" y1="18" x2="44" y2="-13"/>
+                  <line x1="82" y1="-18" x2="82" y2="18"/>
+                </g>
+                <g fill="#06080B" stroke="#7CB7FF" stroke-width="1.4">
+                  <circle cx="82" cy="-18" r="3.5"/><circle cx="82" cy="18" r="3.5"/>
+                  <circle cx="44" cy="-13" r="3.5"/><circle cx="44" cy="13" r="3.5"/>
+                </g>
+                <circle cx="122" cy="0" r="14" fill="#06080B" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="122" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="600" font-family="SFMono-Regular,Menlo,monospace">H132</text>
               </g>
             </g>
 
             <!-- Central α10 hinge + drug -->
-            <rect class="anim-box-glow" x="178" y="36" width="64" height="60" fill="#06080B" stroke="#E4EAF2" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="210" y="61" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
-            <text x="210" y="79" text-anchor="middle" fill="#7CB7FF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">+ drug</text>
+            <rect class="anim-box-glow" x="178" y="44" width="64" height="60" fill="#06080B" stroke="#E4EAF2" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="210" y="69" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
+            <text x="210" y="87" text-anchor="middle" fill="#7CB7FF" font-size="10" font-family="SFMono-Regular,Menlo,monospace">+ drug</text>
 
             <!-- Clear model comparison underneath -->
-            <line x1="14" y1="124" x2="406" y2="124" stroke="rgba(255,255,255,0.14)"/>
-            <text x="16" y="146" fill="#7CB7FF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">iMODS</text>
-            <text x="88" y="146" fill="#DCE2EC" font-size="11.5" font-family="Helvetica Neue,Inter,sans-serif">All heavy atoms · twists backbone hinges</text>
-            <text x="16" y="170" fill="#C8D0DC" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">DynaMut2</text>
-            <text x="88" y="170" fill="#A8B2C2" font-size="11.5" font-family="Helvetica Neue,Inter,sans-serif">Simplified backbone beads linked by springs</text>
+            <line x1="14" y1="130" x2="406" y2="130" stroke="rgba(255,255,255,0.14)"/>
+            <text x="16" y="152" fill="#7CB7FF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">iMODS</text>
+            <text x="88" y="152" fill="#DCE2EC" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">All heavy atoms · twists backbone bonds (+ drug)</text>
+            <text x="16" y="176" fill="#C8D0DC" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">DynaMut2</text>
+            <text x="88" y="176" fill="#A8B2C2" font-size="11.2" font-family="Helvetica Neue,Inter,sans-serif">1 bead per amino acid · backbone springs only</text>
           </svg>
         </div>
-        <p class="meth-note">Estimates how the two halves of the protein flex in minutes, without simulating water.</p>
+        <p class="meth-note">Predicts how the two halves of the protein flex in minutes, without simulating water.</p>
       </div>
 
       <div class="meth-card">
         <div class="scope-head"><span class="scope-title">Residue Interaction Networks (webPSN)</span></div>
         <div class="scope-box">
-          <svg viewBox="0 0 420 185" role="img" aria-label="Animated residue network showing touching amino acids, a central hub residue, and a shortest potential path from alpha-10 to His132">
-            <text x="14" y="18" fill="#9AA4B4" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Touching amino acids (nodes &amp; contacts)</text>
+          <svg viewBox="0 0 420 190" role="img" aria-label="Realistic weighted amino-acid contact network with a central hub residue and zigzag shortest potential path from alpha-10 to His132">
+            <text x="14" y="16" fill="#9AA4B4" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Each dot = 1 amino acid · thicker line = stronger contact</text>
 
-            <!-- Background residue mesh -->
-            <g stroke="rgba(255,255,255,0.20)" stroke-width="1.1">
-              <line x1="62" y1="96" x2="132" y2="46"/><line x1="132" y1="46" x2="214" y2="42"/><line x1="214" y1="42" x2="294" y2="52"/><line x1="294" y1="52" x2="358" y2="96"/>
-              <line x1="62" y1="96" x2="136" y2="146"/><line x1="136" y1="146" x2="214" y2="152"/><line x1="214" y1="152" x2="294" y2="144"/><line x1="294" y1="144" x2="358" y2="96"/>
-              <!-- Spokes into the Hub residue at (214, 96) -->
-              <line x1="132" y1="46" x2="214" y2="96"/><line x1="214" y1="42" x2="214" y2="96"/><line x1="294" y1="52" x2="214" y2="96"/>
-              <line x1="136" y1="146" x2="214" y2="96"/><line x1="214" y1="152" x2="214" y2="96"/><line x1="294" y1="144" x2="214" y2="96"/>
+            <!-- Weak background contacts (thin edges) -->
+            <g stroke="rgba(255,255,255,0.18)" stroke-width="1.0">
+              <line x1="82" y1="82" x2="124" y2="42"/><line x1="124" y1="42" x2="206" y2="46"/><line x1="206" y1="46" x2="278" y2="68"/>
+              <line x1="124" y1="42" x2="138" y2="70"/><line x1="206" y1="46" x2="206" y2="104"/>
+              <line x1="82" y1="112" x2="136" y2="146"/><line x1="136" y1="146" x2="206" y2="104"/>
+              <line x1="136" y1="146" x2="224" y2="154"/><line x1="224" y1="154" x2="294" y2="138"/><line x1="294" y1="138" x2="338" y2="112"/>
+              <line x1="206" y1="104" x2="224" y2="154"/><line x1="206" y1="104" x2="294" y2="138"/>
+              <line x1="278" y1="68" x2="294" y2="138"/><line x1="138" y1="70" x2="136" y2="146"/>
+            </g>
+            <!-- Medium-weight secondary contacts -->
+            <g stroke="rgba(180,198,220,0.34)" stroke-width="1.7">
+              <line x1="138" y1="70" x2="206" y2="46"/><line x1="206" y1="104" x2="294" y2="138"/>
             </g>
 
-            <!-- Shortest weighted path: α10 rim (87) -> relay -> Hub -> relay -> His132 rim (333) -->
-            <line x1="87" y1="96" x2="333" y2="96" stroke="#3D689E" stroke-width="2.4"/>
-            <line class="anim-net-pulse" x1="87" y1="96" x2="333" y2="96" stroke="#7CB7FF" stroke-width="3.2" stroke-linecap="square"/>
+            <!-- Realistic zigzag shortest potential path (weighted contacts + shared motion) -->
+            <path d="M87,96 L138,70 L206,104 L278,68 L333,96" fill="none" stroke="#3D689E" stroke-width="2.8" stroke-linejoin="round"/>
+            <path class="anim-net-pulse" pathLength="240" d="M87,96 L138,70 L206,104 L278,68 L333,96" fill="none" stroke="#7CB7FF" stroke-width="3.5" stroke-linejoin="round"/>
 
-            <!-- Background amino acid nodes -->
+            <!-- Background amino-acid nodes -->
             <g fill="#6E7888">
-              <circle cx="132" cy="46" r="4.5"/><circle cx="214" cy="42" r="4.5"/><circle cx="294" cy="52" r="4.5"/>
-              <circle cx="136" cy="146" r="4.5"/><circle cx="214" cy="152" r="4.5"/><circle cx="294" cy="144" r="4.5"/>
+              <circle cx="124" cy="42" r="4.5"/><circle cx="206" cy="46" r="4.5"/>
+              <circle cx="136" cy="146" r="4.5"/><circle cx="224" cy="154" r="4.5"/><circle cx="294" cy="138" r="4.5"/>
             </g>
 
-            <!-- Source: α10 pocket -->
+            <!-- Relay nodes + Central Hub (6 spokes!) -->
+            <circle cx="138" cy="70" r="6" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+            <circle cx="206" cy="104" r="12.5" fill="#0C1726" stroke="#7CB7FF" stroke-width="2.2"/>
+            <text x="206" y="131" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.2" font-family="Helvetica Neue,Inter,sans-serif">Hub (many contacts)</text>
+            <circle cx="278" cy="68" r="6" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
+
+            <!-- Source: α10 pocket (opaque fill) -->
             <circle cx="62" cy="96" r="25" fill="#0E1218" stroke="#E4EAF2" stroke-width="1.8"/>
             <text x="62" y="93" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="SFMono-Regular,Menlo,monospace">α10</text>
             <text x="62" y="107" text-anchor="middle" fill="#B8C0CC" font-size="9" font-family="Helvetica Neue,Inter,sans-serif">pocket</text>
 
-            <!-- Relay nodes + Central Hub -->
-            <circle cx="140" cy="96" r="6" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-            <circle cx="214" cy="96" r="13" fill="#0C1726" stroke="#7CB7FF" stroke-width="2.2"/>
-            <text x="214" y="75" text-anchor="middle" fill="#7CB7FF" font-weight="600" font-size="10.5" font-family="Helvetica Neue,Inter,sans-serif">Hub residue</text>
-            <circle cx="290" cy="96" r="6" fill="#06080B" stroke="#7CB7FF" stroke-width="2"/>
-
-            <!-- Target: His132 -->
+            <!-- Target: His132 active site (opaque fill) -->
             <circle class="anim-net-ring" cx="358" cy="96" r="25" fill="none" stroke="#7CB7FF" stroke-width="1.3"/>
             <circle cx="358" cy="96" r="25" fill="#06080B" stroke="#FFFFFF" stroke-width="1.8"/>
             <text x="358" y="93" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="11" font-family="SFMono-Regular,Menlo,monospace">His132</text>
             <text x="358" y="107" text-anchor="middle" fill="#B8C0CC" font-size="9" font-family="Helvetica Neue,Inter,sans-serif">active site</text>
 
-            <text x="210" y="177" text-anchor="middle" fill="#7CB7FF" font-size="11" font-family="Helvetica Neue,Inter,sans-serif">Shortest potential path (contacts + shared motion)</text>
+            <text x="210" y="180" text-anchor="middle" fill="#7CB7FF" font-size="11" font-family="Helvetica Neue,Inter,sans-serif">Shortest potential path (strongest contacts + shared motion)</text>
           </svg>
         </div>
         <p class="meth-note">Maps touching amino acids and shared motions to find hubs and possible routes to His132.</p>
@@ -1096,18 +1159,35 @@ body.tone-keynote #bg-keynote { opacity: 1; }
           <div class="scope-leg">
             <span><i class="sq" style="background:#7CB7FF"></i>Chain A</span>
             <span><i class="sq" style="background:#3D689E"></i>Chain B</span>
-            <span><i class="sq" style="background:#E86352"></i>Unresolved</span>
+            <span><i class="sq" style="background:#E86352"></i>Missing in PDB</span>
           </div>
         </div>
 
         <div class="scope-card">
-          <div class="scope-head"><span class="scope-title">How the 6VEI–6ADG Reference Works (Schematic)</span></div>
+          <div class="scope-head"><span class="scope-title">How the 6VEI–6ADG Control Works (Concept)</span></div>
           <div class="scope-box">
-            <canvas id="scope-ctrl" width="440" height="96" role="img" aria-label="Schematic illustrating how the 6VEI versus 6ADG baseline separates inconclusive noise from shifts to inspect"></canvas>
-          </div>
-          <div class="scope-leg">
-            <span><i style="background:#7CB7FF"></i>Example comparison</span>
-            <span><i class="dash"></i>6VEI–6ADG baseline</span>
+            <svg viewBox="0 0 420 108" role="img" aria-label="Three-bar conceptual rule showing 6VEI vs 6ADG normal crystal variation as the reference line: differences below it are inconclusive, differences clearly above it are inspected further">
+              <!-- Subtle shaded inconclusive zone left of reference line -->
+              <rect x="112" y="8" width="90" height="90" fill="rgba(255,255,255,0.035)"/>
+              <!-- Vertical dashed reference line from 6VEI vs 6ADG control -->
+              <line x1="202" y1="8" x2="202" y2="98" stroke="#E4EAF2" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+              <!-- Row 1: Same-drug control -->
+              <text x="104" y="28" text-anchor="end" fill="#FFFFFF" font-weight="600" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">6VEI vs 6ADG</text>
+              <rect x="112" y="17" width="90" height="14" fill="#DCE4F0"/>
+              <text x="212" y="28" fill="#DCE4F0" font-size="11" font-family="Helvetica Neue,Inter,sans-serif">Normal crystal variation (reference)</text>
+
+              <!-- Row 2: Difference within control -->
+              <text x="104" y="58" text-anchor="end" fill="#B4BCC8" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">Shift ≤ ref.</text>
+              <rect x="112" y="47" width="66" height="14" fill="#3D689E"/>
+              <text x="212" y="58" fill="#9EA8B8" font-size="11" font-family="Helvetica Neue,Inter,sans-serif">Inconclusive (within crystal noise)</text>
+
+              <!-- Row 3: Difference above control -->
+              <text x="104" y="88" text-anchor="end" fill="#FFFFFF" font-weight="600" font-size="10.8" font-family="SFMono-Regular,Menlo,monospace">Shift &gt; ref.</text>
+              <rect x="112" y="77" width="90" height="14" fill="#7CB7FF"/>
+              <rect x="202" y="77" width="76" height="14" fill="#E86352"/>
+              <text x="288" y="88" fill="#E86352" font-weight="600" font-size="11" font-family="Helvetica Neue,Inter,sans-serif">Inspect further</text>
+            </svg>
           </div>
         </div>
       </div>
@@ -1645,111 +1725,6 @@ const Sky = (() => {
   return { setMode, resize, start, stop };
 })();
 
-/* ────────────── Qualitative Variability-Rule Schematic (Slide 14 · Zero Arbitrary Units) ────────────── */
-const Scopes = (() => {
-  let activeId = "", raf = 0, softLast = 0;
-  const MONO = '10.5px "SFMono-Regular", Menlo, Consolas, monospace';
-
-  function prepCanvas(el) {
-    if (!el) return null;
-    const dpr = Math.min(REAL_DPR, 2);
-    if (el._dpr !== dpr) {
-      const baseW = parseInt(el.getAttribute("width"), 10) || 440;
-      const baseH = parseInt(el.getAttribute("height"), 10) || 94;
-      el._w = baseW; el._h = baseH; el._dpr = dpr;
-      el.width = Math.round(baseW * dpr); el.height = Math.round(baseH * dpr);
-    }
-    const ctx = el.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w: el._w, h: el._h };
-  }
-
-  function drawCtrl(t) {
-    const p = prepCanvas($("#scope-ctrl")); if (!p) return;
-    const { ctx, w, h } = p;
-    const L = 34, R = w - 10, T = 10, B = h - 20, pw = R - L, ph = B - T;
-    ctx.fillStyle = "#05070A"; ctx.fillRect(0, 0, w, h);
-
-    // Subtle shaded inconclusive band below the 6VEI-6ADG reference line
-    const threshY = B - ph * 0.48;
-    ctx.fillStyle = "rgba(255,255,255,0.045)";
-    ctx.fillRect(L, threshY, pw, B - threshY);
-
-    ctx.font = MONO; ctx.textAlign = "right"; ctx.textBaseline = "middle";
-    [[0, "Low"], [0.48, "Ref"], [1, "High"]].forEach(([frac, lbl]) => {
-      const y = B - frac * ph;
-      ctx.strokeStyle = frac === 0 ? "rgba(255,255,255,0.20)" : "rgba(255,255,255,0.08)";
-      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
-      ctx.fillStyle = frac === 0.48 ? "#E4EAF2" : "#8B94A4";
-      ctx.fillText(lbl, L - 6, y);
-    });
-
-    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#E4EAF2"; ctx.lineWidth = 1.3;
-    ctx.beginPath(); ctx.moveTo(L, threshY); ctx.lineTo(R, threshY); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = "#DCE4F2"; ctx.textAlign = "left";
-    ctx.fillText("6VEI–6ADG ref. (inconclusive below)", L + 6, threshY - 8);
-
-    const N = 128;
-    const pulse = REDUCED ? 0 : Math.sin(t * 1.5) * 0.04;
-    const peaks = [
-      { u: 0.67, s: 0.013, a: 0.68 + pulse },
-      { u: 0.75, s: 0.013, a: 0.56 - pulse * 0.6 }
-    ];
-    function sig(u) {
-      let v = 0.16 + 0.055 * Math.sin(u * 36 + t * 0.6) + 0.03 * Math.cos(u * 85);
-      for (const pk of peaks) v += pk.a * Math.exp(-((u - pk.u) ** 2) / (2 * pk.s * pk.s));
-      return Math.max(0.05, Math.min(0.95, v));
-    }
-
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const u = i / N, x = L + u * pw, y = B - sig(u) * ph;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = "#7CB7FF"; ctx.lineWidth = 1.75; ctx.stroke();
-
-    ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = "#E86352"; ctx.lineWidth = 1.1;
-    for (const pk of peaks) {
-      const x = L + pk.u * pw, yTop = B - sig(pk.u) * ph;
-      ctx.beginPath(); ctx.moveTo(x, threshY); ctx.lineTo(x, yTop); ctx.stroke();
-      ctx.fillStyle = "#E86352"; ctx.beginPath(); ctx.arc(x, yTop, 2.5, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
-    ctx.fillStyle = "#E86352"; ctx.textAlign = "left";
-    ctx.fillText("Inspect", L + 0.79 * pw, T + 9);
-
-    ctx.fillStyle = "#B4BCC8"; ctx.textBaseline = "top"; ctx.textAlign = "center";
-    [[0.06, "Res 1"], [0.33, "His132"], [0.71, "α10 region"], [0.95, "414"]].forEach(([u, lbl]) => {
-      ctx.fillText(lbl, L + u * pw, B + 5);
-    });
-  }
-
-  function render(now) {
-    if (activeId === "s-outcomes") drawCtrl(now * 0.001);
-  }
-  function loop(now) {
-    raf = 0;
-    if (!activeId || document.hidden) return;
-    if (GPU.soft && now - softLast < 55) { raf = requestAnimationFrame(loop); return; }
-    softLast = now;
-    render(now);
-    raf = requestAnimationFrame(loop);
-  }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
-  function start() {
-    if (!activeId) return;
-    render(performance.now());
-    if (!REDUCED && !document.hidden && !raf) raf = requestAnimationFrame(loop);
-  }
-  function setSlide(id) {
-    const next = id === "s-outcomes" ? id : "";
-    if (activeId === next) { if (next) render(performance.now()); return; }
-    activeId = next; stop();
-    if (activeId) start();
-  }
-  return { setSlide, start, stop };
-})();
-
 /* ───────────────────────── Slide Engine ───────────────────────── */
 const slides = $$(".slide"), MAIN = 10;
 const stageEl = $("#stage"), viewerEl = $("#viewer"), statusEl = $("#status");
@@ -1804,7 +1779,6 @@ function show(i) {
   try { history.replaceState(null, "", `#slide-${i + 1}`); } catch (e) {}
 
   Sky.setMode(s.id === "s-cover" ? "cover" : "");
-  Scopes.setSlide(s.id);
   scene(s.dataset.scene || "", s.id);
   MiniRig.activate(s.dataset.mini || "");
 }
@@ -2306,8 +2280,8 @@ const m = /slide-(\d+)/.exec(location.hash || "");
 show(m ? +m[1] - 1 : 0);
 window.addEventListener("hashchange", () => { jumpDrawer.hidden = true; const h = /slide-(\d+)/.exec(location.hash || ""); if (h) show(+h[1] - 1); });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { FluidBg.stop(); Sky.stop(); Scopes.stop(); Rig.stop(); MiniRig.stopLoop(); }
-  else { FluidBg.start(); Sky.start(); Scopes.start(); if (stageVisible) Rig.beginIdle(); MiniRig.startLoop(); }
+  if (document.hidden) { FluidBg.stop(); Sky.stop(); Rig.stop(); MiniRig.stopLoop(); }
+  else { FluidBg.start(); Sky.start(); if (stageVisible) Rig.beginIdle(); MiniRig.startLoop(); }
 });
 })();
 </script>
